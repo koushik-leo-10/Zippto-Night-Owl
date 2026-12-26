@@ -1,0 +1,2 @@
+On-Time Orders =
+CALCULATE([Delivered Orders], KEEPFILTERS(FactOrders[delivered_minutes] <= FactOrders[promised_minutes]))

@@ -1,0 +1,3 @@
+Customers in Frequency Segment =
+VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+RETURN COALESCE(SUMX(FrequencyBands, VAR Lo = FrequencyBands[MinOrders] VAR Hi = FrequencyBands[MaxOrders] RETURN COUNTROWS(FILTER(Customers, VAR N = [Delivered Orders] RETURN N >= Lo && N <= Hi))), 0)

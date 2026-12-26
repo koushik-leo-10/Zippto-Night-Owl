@@ -1,0 +1,86 @@
+check,passed
+SQL and CSV order count,True
+Calendar covers all enabled stores and dates,True
+Calendar unique,True
+Calendar only enabled stores,True
+Night counts match source orders,True
+Cost sheet matches SQL,True
+Hourly cost matches CSV,True
+Gross GMV,True
+Discounts,True
+Revenue,True
+Rider cost,True
+Packaging,True
+Fixed cost,True
+Margin,True
+Refund GMV,True
+total reconciles orders,True
+total reconciles gmv_u,True
+total reconciles refund_u,True
+total reconciles revenue_u,True
+total reconciles rider_u,True
+total reconciles packaging_u,True
+total reconciles fixed_u,True
+total reconciles margin_u,True
+period reconciles orders,True
+period reconciles gmv_u,True
+period reconciles refund_u,True
+period reconciles revenue_u,True
+period reconciles rider_u,True
+period reconciles packaging_u,True
+period reconciles fixed_u,True
+period reconciles margin_u,True
+city reconciles orders,True
+city reconciles gmv_u,True
+city reconciles refund_u,True
+city reconciles revenue_u,True
+city reconciles rider_u,True
+city reconciles packaging_u,True
+city reconciles fixed_u,True
+city reconciles margin_u,True
+hour reconciles orders,True
+hour reconciles gmv_u,True
+hour reconciles refund_u,True
+hour reconciles revenue_u,True
+hour reconciles rider_u,True
+hour reconciles packaging_u,True
+hour reconciles fixed_u,True
+hour reconciles margin_u,True
+hour_band reconciles orders,True
+hour_band reconciles gmv_u,True
+hour_band reconciles refund_u,True
+hour_band reconciles revenue_u,True
+hour_band reconciles rider_u,True
+hour_band reconciles packaging_u,True
+hour_band reconciles fixed_u,True
+hour_band reconciles margin_u,True
+city_period reconciles orders,True
+city_period reconciles gmv_u,True
+city_period reconciles refund_u,True
+city_period reconciles revenue_u,True
+city_period reconciles rider_u,True
+city_period reconciles packaging_u,True
+city_period reconciles fixed_u,True
+city_period reconciles margin_u,True
+city_hour_band reconciles orders,True
+city_hour_band reconciles gmv_u,True
+city_hour_band reconciles refund_u,True
+city_hour_band reconciles revenue_u,True
+city_hour_band reconciles rider_u,True
+city_hour_band reconciles packaging_u,True
+city_hour_band reconciles fixed_u,True
+city_hour_band reconciles margin_u,True
+city_hour reconciles orders,True
+city_hour reconciles gmv_u,True
+city_hour reconciles refund_u,True
+city_hour reconciles revenue_u,True
+city_hour reconciles rider_u,True
+city_hour reconciles packaging_u,True
+city_hour reconciles fixed_u,True
+city_hour reconciles margin_u,True
+Bengaluru margin,True
+Gurugram margin,True
+Hyderabad margin,True
+Mumbai margin,True
+Break-even target covers fixed costs,True
+SQL and Python break-even targets agree,True

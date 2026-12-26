@@ -1,0 +1,59 @@
+{
+  "pages": [
+    {
+      "page": "Executive Overview",
+      "slicers": 5,
+      "navigation": 8,
+      "data_visuals": 9,
+      "interaction_pairs": 117
+    },
+    {
+      "page": "Demand and Revenue",
+      "slicers": 5,
+      "navigation": 8,
+      "data_visuals": 9,
+      "interaction_pairs": 117
+    },
+    {
+      "page": "Unit Economics",
+      "slicers": 5,
+      "navigation": 8,
+      "data_visuals": 8,
+      "interaction_pairs": 96
+    },
+    {
+      "page": "Customer Behaviour",
+      "slicers": 5,
+      "navigation": 8,
+      "data_visuals": 8,
+      "interaction_pairs": 96
+    },
+    {
+      "page": "Delivery Operations",
+      "slicers": 5,
+      "navigation": 8,
+      "data_visuals": 8,
+      "interaction_pairs": 96
+    },
+    {
+      "page": "Experiment and Growth",
+      "slicers": 6,
+      "navigation": 8,
+      "data_visuals": 10,
+      "interaction_pairs": 150
+    }
+  ],
+  "drillthrough": {
+    "City": "e621be244ea9539ea406",
+    "Store": "d85682ff623c5c51ae18"
+  },
+  "tooltip_pages": {
+    "City": "eeebe78abf9a5890a5d9",
+    "Hourly": "a1c87f02651d5ad6a300",
+    "Period": "92c8af1b248d5c31bcd0",
+    "Customer": "4eb8b7e4817a54d2a03c",
+    "Delivery": "989b9d306d6f5dd39bc6",
+    "Experiment": "a2ffe4613f425e099ce5"
+  },
+  "notes": "Definitions authored in PBIR; Desktop behavior unverified."
+}

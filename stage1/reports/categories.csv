@@ -1,0 +1,11 @@
+﻿file,column,distinct,values_and_counts
+customers.csv,city,4,"{""Bengaluru"": 14374, ""Mumbai"": 12641, ""Gurugram"": 7527, ""Hyderabad"": 7458}"
+experiment_assignment.csv,experiment_group,2,"{""free_delivery"": 21098, ""control"": 20902}"
+orders.csv,city,13,"{""Bengaluru"": 80300, ""Mumbai"": 72839, ""Gurugram"": 42640, ""Hyderabad"": 42111, ""Bombay"": 15687, ""mumbai"": 15577, ""bengaluru "": 11624, ""Bangalore"": 11578, ""BLR"": 11501, ""Gurgaon"": 9228, ""gurugram"": 9088, ""hyderabad "": 9041, ""Hyd"": 9035}"
+orders.csv,source_system,2,"{""app"": 238025, ""legacy_pos"": 102224}"
+orders.csv,status,3,"{""DELIVERED"": 321328, ""REFUNDED"": 10128, ""CANCELLED"": 8793}"
+orders.csv,promo_code,2,"{""nan"": 280899, ""SAVE15"": 53726, ""NIGHT15"": 5624}"
+orders.csv,is_test,2,"{""False"": 339332, ""True"": 917}"
+riders.csv,city,4,"{""Bengaluru"": 60, ""Mumbai"": 60, ""Gurugram"": 60, ""Hyderabad"": 60}"
+stores.csv,city,4,"{""Bengaluru"": 7, ""Mumbai"": 7, ""Gurugram"": 7, ""Hyderabad"": 7}"
+stores.csv,night_enabled,2,"{""True"": 16, ""False"": 12}"

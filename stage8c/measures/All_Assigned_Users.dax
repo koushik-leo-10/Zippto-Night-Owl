@@ -1,0 +1,2 @@
+All Assigned Users =
+CALCULATE(COUNTROWS(FactAssignment), REMOVEFILTERS(DimCity), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimExperiment))

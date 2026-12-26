@@ -1,0 +1,2 @@
+Day Orders per Assigned User =
+IF([Experiment Scope Valid], DIVIDE([Day Orders], [Assigned Users by Group]), BLANK())

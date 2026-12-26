@@ -1,0 +1,2 @@
+Treatment Night Orders per Assigned User =
+CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")

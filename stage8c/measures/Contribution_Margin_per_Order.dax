@@ -1,0 +1,2 @@
+Contribution Margin per Order =
+DIVIDE([Contribution Margin], [Delivered Orders])

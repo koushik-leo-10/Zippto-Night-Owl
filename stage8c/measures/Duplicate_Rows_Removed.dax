@@ -1,0 +1,2 @@
+Duplicate Rows Removed =
+CALCULATE(SUM(Stage2RowFlow[removed_or_routed]), REMOVEFILTERS(Stage2RowFlow), Stage2RowFlow[step] IN {"exact_duplicate", "equivalent_order_id"})

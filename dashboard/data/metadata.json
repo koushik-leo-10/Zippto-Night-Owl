@@ -1,0 +1,25 @@
+{
+  "launch": "2026-09-28",
+  "origin": "2026-08-03",
+  "date_min": "2026-08-03",
+  "date_max": "2026-11-22",
+  "orders": 316981,
+  "users": 42000,
+  "zero_order_store_nights": 0,
+  "launch_margin_inr": 13398800.329599999,
+  "cost_sheet": {
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+  },
+  "source_sha256": {
+    "orders.csv": "6832ae02cc5120202800205b7055d3be008c2f9c27b5b7a4591f69f98a1e60b4",
+    "refunds.csv": "5f098d111e6219e49ba210d6bb7276b219d32f0bbf4aeda3f102c244a9016cda",
+    "customers.csv": "0a23b77c754c860b84f6fd2f014997a4b002f4bd6d4f5e0891eed5abdd3d4cbc",
+    "experiment_assignment.csv": "72cbae046ed0fb93437b8e310a28ac46a9b657123373cac92fcd49a7deaa0089",
+    "cost_sheet.json": "c08c768a3ce8b3bb4eba0849a4e957ba1713637b919b523d3d1278e5f4ebffb1",
+    "cost_rider_by_hour.csv": "d3c3245bddca4fbf20d52ff1928dc20d94cf619629d5b26d0cdee854d08a3b80",
+    "store_night_calendar.csv": "31a7e70da4b4e817ce791b0e0a2b2b1c06cd58e9968a4293713ff28ed392f616"
+  }
+}

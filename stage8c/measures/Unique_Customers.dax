@@ -1,0 +1,2 @@
+Unique Customers =
+CALCULATE(COALESCE(DISTINCTCOUNT(FactOrders[customer_id]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

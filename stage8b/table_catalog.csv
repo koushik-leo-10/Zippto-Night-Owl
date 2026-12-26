@@ -1,0 +1,23 @@
+﻿Table,Source,Grain,PrimaryKey,ForeignKeys,Transformations
+FactOrders,stage2/processed/orders.csv + assignment and hourly cost lookups,one delivered order,order_id,customer_id;store_id;rider_id;city;OrderDate;OrderHour;experiment_group,Parse explicit IST; verify existing period and launch flags; left join unique assignment and hourly cost.
+FactRefunds,stage2/processed/refunds.csv + assignment lookup,one refund row,order_id,original_order_id;customer_id;store_id;rider_id;original_order_city;OriginalOrderDate;OriginalOrderHour;experiment_group,Use original order attribution fields; left join assignment. Keep negative GMV.
+DimCustomer,stage2/processed/customers.csv,one customer,customer_id,,Type and check key; city already standardized.
+DimStore,stage2/processed/stores.csv,one store,store_id,,Type and check key; current eligibility flag only.
+DimRider,stage2/processed/riders.csv,one rider,rider_id,,Type and check key.
+DimCity,CityMapping standard_city,one canonical city,City,,Distinct canonical Stage 2 names.
+DimDate,FactOrders date range,one date,Date,,Complete Monday-based weeks; launch week is 1.
+DimTime,Generated 0–23,one local hour,Hour,,Four-hour bands match Stage 4 labels.
+DimExperiment,FactAssignment experiment_group,one group,experiment_group,,Distinct group labels.
+FactAssignment,stage2/processed/experiment_assignment.csv + customers,one assigned user,customer_id,customer_id;City;experiment_group,Preserve all assignments; left join customer home city.
+FactStoreNightCost,DimStore × launch dates + FactOrders + CostConfig,one enabled store and service date,store_id;ServiceDate,store_id;city;ServiceDate,Cross join enabled stores and dates; left join night counts; replace missing counts with zero.
+FactFixedCostAllocation,FactStoreNightCost × 0–3 + FactOrders,"one enabled store, date and night hour",store_id;ServiceDate;OrderHour,store_id;city;ServiceDate;OrderHour,Allocate occupied nights by hourly order share; split empty nights equally over four hours.
+CostRiderByHour,stage2/processed/cost_rider_by_hour.csv,one hour,hour,,Check 24 unique hours; staging lookup.
+CostConfig,stage2/processed/cost_sheet.json,one configuration row,,,Extract numeric parameters; disconnected staging.
+CityMapping,stage2/processed/city_mapping.csv,one raw spelling,raw_city,,Use Stage 2 mapping; cleaned facts already use canonical city.
+Stage4CalendarReference,stage4/store_night_calendar.csv,one saved store-night,store_id;service_date,,Reference only for snapshot reconciliation.
+ValidationChecks,Model queries and Stage4CalendarReference,one check,,,"Snapshot counts and dynamic key, calendar and cost checks."
+Stage5Statistics,stage5/statistical_results.csv,one metric,metric,,Optional disconnected full-population statistical reference.
+Stage5Weekly,stage5/dashboard_weekly.csv,one week and arm,week;arm,,Optional disconnected full-population statistical reference.
+Stage5WeeklyContrasts,stage5/weekly_contrasts.csv,one week,week,,Optional disconnected full-population statistical reference.
+Stage3MetricReference,stage3/final_metrics.csv,one question metric and segment,q_no;metric;segment,,Disconnected reference for reconciliation.
+Stage2RowFlow,stage2/audit/row_flow.csv,one cleaning step,step,,Disconnected reference for reconciliation.

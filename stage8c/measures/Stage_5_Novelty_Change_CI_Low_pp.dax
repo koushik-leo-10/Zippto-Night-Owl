@@ -1,0 +1,2 @@
+Stage 5 Novelty Change CI Low pp =
+IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_low]), BLANK())

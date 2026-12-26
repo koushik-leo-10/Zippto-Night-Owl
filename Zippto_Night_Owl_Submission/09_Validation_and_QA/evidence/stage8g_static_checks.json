@@ -1,0 +1,101 @@
+{
+  "scope": "Local static package checks only",
+  "checks": [
+    {
+      "check": "Slide sequence",
+      "passed": true,
+      "detail": "16 slides"
+    },
+    {
+      "check": "Source paths",
+      "passed": true,
+      "detail": "All referenced files exist"
+    },
+    {
+      "check": "Chart series lengths",
+      "passed": true,
+      "detail": "All bar series match"
+    },
+    {
+      "check": "Reference count",
+      "passed": true,
+      "detail": "6 SVGs"
+    },
+    {
+      "check": "01_executive_overview.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "01_executive_overview.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "02_demand_and_revenue.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "02_demand_and_revenue.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "03_unit_economics.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "03_unit_economics.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "04_customer_behaviour.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "04_customer_behaviour.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "05_delivery_operations.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "05_delivery_operations.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "06_experiment_and_growth.svg XML",
+      "passed": true,
+      "detail": "Parsed SVG XML"
+    },
+    {
+      "check": "06_experiment_and_growth.svg label",
+      "passed": true,
+      "detail": "Design preview label"
+    },
+    {
+      "check": "Layout bounds",
+      "passed": true,
+      "detail": "145 source visuals within reference canvas"
+    },
+    {
+      "check": "Margin additivity",
+      "passed": true,
+      "detail": "All equals Night plus Day"
+    },
+    {
+      "check": "Net GMV attribution",
+      "passed": true,
+      "detail": "Refunds are signed negative"
+    }
+  ],
+  "passed": true
+}

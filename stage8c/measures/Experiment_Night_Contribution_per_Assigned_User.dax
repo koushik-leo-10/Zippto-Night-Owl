@@ -1,0 +1,2 @@
+Experiment Night Contribution per Assigned User =
+IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE(CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = "Night")), [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())

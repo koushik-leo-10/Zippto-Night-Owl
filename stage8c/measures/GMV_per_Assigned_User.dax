@@ -1,0 +1,2 @@
+GMV per Assigned User =
+IF([Experiment Scope Valid], DIVIDE([Gross Merchandise Value], [Assigned Users by Group]), BLANK())

@@ -1,0 +1,2 @@
+Delivered Orders All Weeks =
+COALESCE(COUNTROWS(FactOrders), 0)

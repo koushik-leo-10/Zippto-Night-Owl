@@ -1,0 +1,146 @@
+﻿page,visual,type,title,x,y,width,height
+Delivery Operations,becdc7e42cb55231af98,textbox,ZIPPTO  /  NIGHT OWL     ·     Delivery Operations,24,16,1392,80
+Delivery Operations,f494607c9541501abaa8,cardVisual,On-time delivery,24.0,264,339.0,110
+Delivery Operations,3169fc6241ff5f668ddf,cardVisual,Delivery minutes,375.0,264,339.0,110
+Delivery Operations,39fd320437d756109078,cardVisual,Refund rate,726.0,264,339.0,110
+Delivery Operations,395f291e39535cf8a140,cardVisual,Rider cost · INR,1077.0,264,339.0,110
+Delivery Operations,c62ca3d7c12258d69f84,clusteredBarChart,On-time delivery by city,24,392.0,690,312.0
+Delivery Operations,44871fc06d2e55afb385,lineChart,Scheduled rider cost by hour · INR,726,392.0,690,312.0
+Delivery Operations,3951277f040e55af86f6,clusteredColumnChart,On-time delivery by period,24,716.0,690,312.0
+Delivery Operations,6683500d63d550f6aa60,clusteredBarChart,Refunded GMV share by city,726,716.0,690,312.0
+Delivery Operations,3a6f6bd2ff715493a112,slicer,City,24,148,205,104
+Delivery Operations,495bcb165ab4505a967d,slicer,Date range,241,148,265,104
+Delivery Operations,ed328dc4b36c56deb37c,slicer,Week,518,148,190,104
+Delivery Operations,476bffba085c5c1abeac,slicer,Hour,720,148,180,104
+Delivery Operations,0d4d4db3d05558d080af,slicer,Night or Day,912,148,170,104
+Delivery Operations,3502888380b758f2ae6a,actionButton,Home · Overview,24,100,180,42
+Delivery Operations,5070cd6a69b152a78463,actionButton,Demand,208,100,180,42
+Delivery Operations,069822f5888e549a90c1,actionButton,Economics,392,100,180,42
+Delivery Operations,cbf5ce47ceb559feb16e,actionButton,Customers,576,100,180,42
+Delivery Operations,45a9fed324025e41b8e4,actionButton,Operations,760,100,180,42
+Delivery Operations,da6ac2f84d35569b9f3e,actionButton,Experiment,944,100,180,42
+Delivery Operations,9e7c39cbe5e45fec849b,actionButton,Back,1128,100,140,42
+Delivery Operations,ea61ca0fee3d5797857c,actionButton,Reset filters,1272,100,140,42
+Delivery Operations,17608a726e9551e4b552,textbox,Filter scope,1094,148,322,104
+Customer Behaviour,476cc9f7deba5b4383bc,textbox,ZIPPTO  /  NIGHT OWL     ·     Customer Behaviour,24,16,1392,80
+Customer Behaviour,a36b6e15218953ac8845,cardVisual,Unique customers,24.0,264,339.0,110
+Customer Behaviour,7bd6607cef0451d3bfed,cardVisual,Night customers,375.0,264,339.0,110
+Customer Behaviour,3243742fd9ab5cb7b107,cardVisual,Night repeat,726.0,264,339.0,110
+Customer Behaviour,c8b345b8f0a059199882,cardVisual,Orders / customer,1077.0,264,339.0,110
+Customer Behaviour,fa9b0f40a0405a4dbda9,clusteredBarChart,Customers by order frequency,24,392.0,690,312.0
+Customer Behaviour,98c32a2e12f75608ad5b,clusteredBarChart,Customers by period behaviour,726,392.0,690,312.0
+Customer Behaviour,93fa954d7cdc57a897b0,lineChart,Active buyers by signup month,24,716.0,690,312.0
+Customer Behaviour,4f9af64b0ab1546d8613,clusteredBarChart,Night customers by city,726,716.0,690,312.0
+Customer Behaviour,d8c64d8c67595d5ba599,slicer,City,24,148,205,104
+Customer Behaviour,e281b9bfd18c5f8e922e,slicer,Date range,241,148,265,104
+Customer Behaviour,d70768ff88bd52048013,slicer,Week,518,148,190,104
+Customer Behaviour,ebc9f2179332588baa7c,slicer,Hour,720,148,180,104
+Customer Behaviour,56273b4c0fcf5fa6a9ea,slicer,Night or Day,912,148,170,104
+Customer Behaviour,96c4bc7a9f4250d996c2,actionButton,Home · Overview,24,100,180,42
+Customer Behaviour,d5f7687755ea5ad1a4f2,actionButton,Demand,208,100,180,42
+Customer Behaviour,0ac74239a89355e699fc,actionButton,Economics,392,100,180,42
+Customer Behaviour,47a67c886d5d5f08a4f2,actionButton,Customers,576,100,180,42
+Customer Behaviour,34625e988bb85733a20c,actionButton,Operations,760,100,180,42
+Customer Behaviour,58e0a1ce7b7f53528fec,actionButton,Experiment,944,100,180,42
+Customer Behaviour,75d09e916b11530dba9a,actionButton,Back,1128,100,140,42
+Customer Behaviour,4ec8b7c527715bb3ac7b,actionButton,Reset filters,1272,100,140,42
+Customer Behaviour,af44d35b1ffd5610a601,textbox,Filter scope,1094,148,322,104
+Experiment and Growth,e7fd13d48a40523aa2eb,textbox,ZIPPTO  /  NIGHT OWL     ·     Experiment and Growth,24,16,1392,80
+Experiment and Growth,5d6a55f15fa452ed8b95,cardVisual,Treatment users,24.0,264,222.0,110
+Experiment and Growth,0da2f060e0b7579aae35,cardVisual,Control users,258.0,264,222.0,110
+Experiment and Growth,c07c68706d2c545cbde4,cardVisual,Night order lift,492.0,264,222.0,110
+Experiment and Growth,2bb4cf727d305bf8977d,cardVisual,95% lift · low,726.0,264,222.0,110
+Experiment and Growth,8f6221ce32de57c4b119,cardVisual,95% lift · high,960.0,264,222.0,110
+Experiment and Growth,2075fffa69fc50c3b876,cardVisual,Holm-adjusted p,1194.0,264,222.0,110
+Experiment and Growth,e846227f34a3527a8165,lineChart,Night orders per assigned user · weekly,24,422.0,690,297.0
+Experiment and Growth,3e9523be2c0d550d8a56,lineChart,Weekly night-order lift,726,422.0,690,297.0
+Experiment and Growth,e5ec09dccb4e55409fb3,clusteredColumnChart,Night conversion by assigned group,24,731.0,690,297.0
+Experiment and Growth,7a21575bdf2152fb847d,clusteredColumnChart,Contribution per assigned user · INR,726,731.0,690,297.0
+Experiment and Growth,6f2e97f4a8f85adc9623,slicer,City,24,148,205,104
+Experiment and Growth,73b962b1dca656a995bf,slicer,Date range,241,148,265,104
+Experiment and Growth,913b6bf8b54a555db067,slicer,Week,518,148,190,104
+Experiment and Growth,362d554245a75bc795fa,slicer,Hour,720,148,180,104
+Experiment and Growth,1013fc0a05425dfbbf10,slicer,Night or Day,912,148,170,104
+Experiment and Growth,3a89773a9a6a5a32b24e,slicer,Experiment group,1094,148,322,104
+Experiment and Growth,bbdcd2b922ab5cb1b3e1,actionButton,Home · Overview,24,100,180,42
+Experiment and Growth,cd364924b23851a28a9a,actionButton,Demand,208,100,180,42
+Experiment and Growth,4fb00319f47b587ca2a5,actionButton,Economics,392,100,180,42
+Experiment and Growth,813b370569e35368bf3a,actionButton,Customers,576,100,180,42
+Experiment and Growth,35b389543f9e5e85b555,actionButton,Operations,760,100,180,42
+Experiment and Growth,299291ff08c55daa8d20,actionButton,Experiment,944,100,180,42
+Experiment and Growth,6e79c3d1ea1d5edb94e7,actionButton,Back,1128,100,140,42
+Experiment and Growth,f0d540bac10359678a3b,actionButton,Reset filters,1272,100,140,42
+Demand and Revenue,f11b5c5578ae5bfea569,textbox,ZIPPTO  /  NIGHT OWL     ·     Demand and Revenue,24,16,1392,80
+Demand and Revenue,96468901c6105c2185dc,cardVisual,Night order share,24.0,264,456.0,110
+Demand and Revenue,44a9563225ba572a8520,cardVisual,Active customers,492.0,264,456.0,110
+Demand and Revenue,04207f33e4815326a133,cardVisual,Orders / customer,960.0,264,456.0,110
+Demand and Revenue,5d81c0244be65c8e8f18,clusteredColumnChart,Orders by IST hour,24,392,456,312
+Demand and Revenue,2ab05e9dfdd65fd283c4,clusteredBarChart,Order share by period,492,392,456,312
+Demand and Revenue,7e5812b128d95db7bf89,lineChart,Weekly delivered orders,960,392,456,312
+Demand and Revenue,da7d7927fe97591ebf66,clusteredBarChart,Gross GMV by city · INR,24,716,456,312
+Demand and Revenue,06e39fe3377a5efa94d4,clusteredBarChart,AOV by city · INR,492,716,456,312
+Demand and Revenue,ccf05962acdf58eb9abc,clusteredColumnChart,Net revenue by period · INR,960,716,456,312
+Demand and Revenue,4a0447ebb3485c0cb9fb,slicer,City,24,148,205,104
+Demand and Revenue,7c07100c75cf59719c9a,slicer,Date range,241,148,265,104
+Demand and Revenue,d2222635bdab53df9085,slicer,Week,518,148,190,104
+Demand and Revenue,799c7b301b955a348449,slicer,Hour,720,148,180,104
+Demand and Revenue,64df02fc5b755ee5bce7,slicer,Night or Day,912,148,170,104
+Demand and Revenue,e3ab8e2128f950dba126,actionButton,Home · Overview,24,100,180,42
+Demand and Revenue,f2c44bbc72935e2b819f,actionButton,Demand,208,100,180,42
+Demand and Revenue,0b74c4123ba856ad9864,actionButton,Economics,392,100,180,42
+Demand and Revenue,bff808c0087a5e19b01a,actionButton,Customers,576,100,180,42
+Demand and Revenue,972db7a1dff55fdc8f5c,actionButton,Operations,760,100,180,42
+Demand and Revenue,b6b640ac7746536a9f81,actionButton,Experiment,944,100,180,42
+Demand and Revenue,f2e2cb47ae625fd1a1d8,actionButton,Back,1128,100,140,42
+Demand and Revenue,479d6a5f295b5287906e,actionButton,Reset filters,1272,100,140,42
+Demand and Revenue,1b5106ba6131522bab8f,textbox,Filter scope,1094,148,322,104
+Unit Economics,90dc061ea3a1529eabb1,textbox,ZIPPTO  /  NIGHT OWL     ·     Unit Economics,24,16,1392,80
+Unit Economics,7e83f588884f5008a5ab,cardVisual,Night margin · INR,24.0,264,339.0,110
+Unit Economics,c30425fb19fb5e90af97,cardVisual,Fixed night cost · INR,375.0,264,339.0,110
+Unit Economics,17eae18715045410addf,cardVisual,Break-even night orders,726.0,264,339.0,110
+Unit Economics,00c562b97b8e5a9ebca2,cardVisual,Additional orders,1077.0,264,339.0,110
+Unit Economics,29f90365d65555f5b274,waterfallChart,Revenue to contribution · INR,24,392.0,690,312.0
+Unit Economics,2249638df4955fa79d08,clusteredBarChart,Night margin per order by city · INR,726,392.0,690,312.0
+Unit Economics,c5536c1ede69590d9950,clusteredBarChart,Contribution by hour band · INR,24,716.0,690,312.0
+Unit Economics,cf1e18ac78a35e11b60f,clusteredColumnChart,Night and Day margin · INR,726,716.0,690,312.0
+Unit Economics,cd339a8cccd95baf9fa9,slicer,City,24,148,205,104
+Unit Economics,cde6994b1b1c59ee9c08,slicer,Date range,241,148,265,104
+Unit Economics,16b9ced9c6995e318e2b,slicer,Week,518,148,190,104
+Unit Economics,4a9a231ce9b9521daf1c,slicer,Hour,720,148,180,104
+Unit Economics,be5f83bba38a54ac9f45,slicer,Night or Day,912,148,170,104
+Unit Economics,fe960510dd065b9b8be2,actionButton,Home · Overview,24,100,180,42
+Unit Economics,0c60b24b70055595acd8,actionButton,Demand,208,100,180,42
+Unit Economics,933b13526fc751bb8725,actionButton,Economics,392,100,180,42
+Unit Economics,1e0ee43aa89c57eca99a,actionButton,Customers,576,100,180,42
+Unit Economics,527a74f3297250a99148,actionButton,Operations,760,100,180,42
+Unit Economics,821dd016adf85f878f03,actionButton,Experiment,944,100,180,42
+Unit Economics,52fb3a0b199c55579a30,actionButton,Back,1128,100,140,42
+Unit Economics,e75b9ae983c65edebd71,actionButton,Reset filters,1272,100,140,42
+Unit Economics,f79ed5adf1b95a79b4de,textbox,Filter scope,1094,148,322,104
+Executive Overview,663ea8d9c4e05ce0bed2,textbox,ZIPPTO  /  NIGHT OWL     ·     Executive Overview,24,16,1392,80
+Executive Overview,53d99735a7475fefaeb4,textbox,Full-launch snapshot · fixed,24,716,440,171
+Executive Overview,6391b307e030517ca0bd,cardVisual,Delivered orders,24.0,264,222.0,110
+Executive Overview,264cf94c127b559faf5f,cardVisual,Net GMV · INR,258.0,264,222.0,110
+Executive Overview,f44d66c7c6ca5ea8b91d,cardVisual,AOV · INR,492.0,264,222.0,110
+Executive Overview,4df8626e1a7957bdabe9,cardVisual,Margin / order · INR,726.0,264,222.0,110
+Executive Overview,c854d3b11a8d56c9aa4e,cardVisual,Night repeat,960.0,264,222.0,110
+Executive Overview,1e7e3779a9315378a032,cardVisual,On-time delivery,1194.0,264,222.0,110
+Executive Overview,45f6463c34b15f04b44b,clusteredColumnChart,Margin per order by period · INR,24,392,440,312
+Executive Overview,d1aaca0927b65ae8ba7b,lineChart,Weekly contribution · INR,476,392,940,312
+Executive Overview,34ad390e7d1b59da831a,tableEx,City performance · launch scope,476,716,940,312
+Executive Overview,03e98cdfc7145e1185f8,slicer,City,24,148,205,104
+Executive Overview,1aa34c7fb3ff58cc9f9b,slicer,Date range,241,148,265,104
+Executive Overview,b055571742d558179310,slicer,Week,518,148,190,104
+Executive Overview,242a219bdd6b52c9b055,slicer,Hour,720,148,180,104
+Executive Overview,a6613c174045512da938,slicer,Night or Day,912,148,170,104
+Executive Overview,926b5e883b975a159c59,actionButton,Home · Overview,24,100,180,42
+Executive Overview,1f1a677d11a85d8aa56e,actionButton,Demand,208,100,180,42
+Executive Overview,97f3de9d5f3253749a70,actionButton,Economics,392,100,180,42
+Executive Overview,cea107b3dcb259f9957b,actionButton,Customers,576,100,180,42
+Executive Overview,13cf4860707a5eb7b2e9,actionButton,Operations,760,100,180,42
+Executive Overview,80cdfb6a17795d57a0af,actionButton,Experiment,944,100,180,42
+Executive Overview,dffabca78dde585ea595,actionButton,Back,1128,100,140,42
+Executive Overview,c2bee4b326665aa0915f,actionButton,Reset filters,1272,100,140,42
+Executive Overview,003c42baf2965fc09a25,textbox,Filter scope,1094,148,322,104
+Executive Overview,75150b2a8db5525a8dc7,cardVisual,Night − Day AOV · INR,24,893,214,135
+Executive Overview,a7fafcd95b2859b182bb,cardVisual,Night − Day margin/order,244,893,214,135

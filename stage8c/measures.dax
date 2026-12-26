@@ -1,0 +1,377 @@
+DEFINE
+    /// All cleaned delivered orders, including pre-launch. Q1 uses this measure.
+    MEASURE 'FactOrders'[Delivered Orders All Weeks] =
+        COALESCE(COUNTROWS(FactOrders), 0)
+
+    /// Launch-period delivered orders, intersecting the current date filter.
+    MEASURE 'FactOrders'[Delivered Orders] =
+        CALCULATE([Delivered Orders All Weeks], KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Gross delivered merchandise value since launch.
+    MEASURE 'FactOrders'[Gross Merchandise Value] =
+        CALCULATE(COALESCE(SUM(FactOrders[gmv]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Discounts on delivered orders.
+    MEASURE 'FactOrders'[Discount Amount] =
+        CALCULATE(COALESCE(SUM(FactOrders[discount]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Delivery fees on delivered orders.
+    MEASURE 'FactOrders'[Delivery Fee Revenue] =
+        CALCULATE(COALESCE(SUM(FactOrders[delivery_fee]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Positive refunded GMV attributed to original order date, city and hour.
+    MEASURE 'FactOrders'[Refund Amount] =
+        -CALCULATE(COALESCE(SUM(FactRefunds[gmv]), 0), KEEPFILTERS(FactRefunds[original_order_since_launch] = TRUE()))
+
+    /// Merchandise value after attributed refunds.
+    MEASURE 'FactOrders'[Net GMV] =
+        [Gross Merchandise Value] - [Refund Amount]
+
+    /// Gross GMV per delivered order.
+    MEASURE 'FactOrders'[Average Order Value] =
+        DIVIDE([Gross Merchandise Value], [Delivered Orders])
+
+    /// 00:00–03:59:59 IST; 04:00 belongs to Day.
+    MEASURE 'FactOrders'[Night Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = "Night"))
+
+    /// All other local hours.
+    MEASURE 'FactOrders'[Day Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = "Day"))
+
+    /// Night orders divided by delivered orders in the selected scope.
+    MEASURE 'FactOrders'[Night Order Share] =
+        DIVIDE([Night Orders], [Delivered Orders])
+
+    /// Stage 4 base platform revenue plus delivery fees; excludes refund revenue reversals.
+    MEASURE 'FactOrders'[Net Revenue] =
+        ([Gross Merchandise Value] - [Discount Amount]) * SELECTEDVALUE(CostConfig[gross_margin_on_goods]) + [Delivery Fee Revenue]
+
+    /// Hourly rider cost summed over delivered orders.
+    MEASURE 'FactOrders'[Rider Cost] =
+        CALCULATE(COALESCE(SUM(FactOrders[RiderCostPerOrder]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Packaging cost per delivered order from CostConfig.
+    MEASURE 'FactOrders'[Packaging Cost] =
+        [Delivered Orders] * SELECTEDVALUE(CostConfig[packaging_cost_per_order])
+
+    /// Rider and packaging costs.
+    MEASURE 'FactOrders'[Total Variable Costs] =
+        [Rider Cost] + [Packaging Cost]
+
+    /// Fixed costs have no group, customer or rider allocation. Use experiment-specific measures for group economics.
+    MEASURE 'FactOrders'[Operational Cost Scope Valid] =
+        NOT (ISFILTERED(DimExperiment) || ISFILTERED(DimCustomer) || ISFILTERED(DimRider))
+
+    /// Internal helper, allocated by store-night and hour. Do not use directly for group comparisons.
+    MEASURE 'FactOrders'[Allocated Night Store Cost] =
+        COALESCE(SUM(FactFixedCostAllocation[AllocatedFixedCostINR]), 0)
+
+    /// Full footprint for selected dates, cities, stores and hours, including empty nights.
+    MEASURE 'FactOrders'[Night Store Cost] =
+        IF([Operational Cost Scope Valid], [Allocated Night Store Cost], BLANK())
+
+    /// Variable costs plus allocated night store costs.
+    MEASURE 'FactOrders'[Total Variable and Fixed Costs] =
+        IF([Operational Cost Scope Valid], [Total Variable Costs] + [Night Store Cost], BLANK())
+
+    /// Stage 4 base contribution after fixed night cost.
+    MEASURE 'FactOrders'[Contribution Margin] =
+        IF([Operational Cost Scope Valid], [Net Revenue] - [Total Variable and Fixed Costs], BLANK())
+
+    /// Contribution per delivered order. Blank for unsupported cost scope or zero orders.
+    MEASURE 'FactOrders'[Contribution Margin per Order] =
+        DIVIDE([Contribution Margin], [Delivered Orders])
+
+    /// Use DimCity[City] as the grouping field.
+    MEASURE 'FactOrders'[Contribution Margin by City] =
+        [Contribution Margin]
+
+    /// Use DimTime[HourBand] as the grouping field.
+    MEASURE 'FactOrders'[Contribution Margin by Hour Band] =
+        [Contribution Margin]
+
+    /// Customers with a delivered order in the selected launch scope.
+    MEASURE 'FactOrders'[Unique Customers] =
+        CALCULATE(COALESCE(DISTINCTCOUNT(FactOrders[customer_id]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Customers with at least one night order.
+    MEASURE 'FactOrders'[Night Customers] =
+        CALCULATE([Unique Customers], KEEPFILTERS(DimTime[Period] = "Night"))
+
+    /// Night customers with at least two selected night orders.
+    MEASURE 'FactOrders'[Night Repeat Customers] =
+        VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()), KEEPFILTERS(DimTime[Period] = "Night"))
+RETURN COALESCE(COUNTROWS(FILTER(Customers, [Night Orders] >= 2)), 0)
+
+    /// Repeat night customers divided by night customers.
+    MEASURE 'FactOrders'[Night Repeat Rate] =
+        DIVIDE([Night Repeat Customers], [Night Customers])
+
+    /// Orders per active customer in the selected scope.
+    MEASURE 'FactOrders'[Average Orders per Customer] =
+        DIVIDE([Delivered Orders], [Unique Customers])
+
+    /// Count active customers in selected nonoverlapping frequency bands.
+    MEASURE 'FactOrders'[Customers in Frequency Segment] =
+        VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+RETURN COALESCE(SUMX(FrequencyBands, VAR Lo = FrequencyBands[MinOrders] VAR Hi = FrequencyBands[MaxOrders] RETURN COUNTROWS(FILTER(Customers, VAR N = [Delivered Orders] RETURN N >= Lo && N <= Hi))), 0)
+
+    /// Delivered duration at or below the promised duration.
+    MEASURE 'FactOrders'[On-Time Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(FactOrders[delivered_minutes] <= FactOrders[promised_minutes]))
+
+    /// On-time delivered orders divided by delivered orders.
+    MEASURE 'FactOrders'[On-Time Delivery Percentage] =
+        DIVIDE([On-Time Orders], [Delivered Orders])
+
+    /// Refunded GMV divided by gross GMV, not a count-based refund rate.
+    MEASURE 'FactOrders'[Refund Rate] =
+        DIVIDE([Refund Amount], [Gross Merchandise Value])
+
+    /// Mean delivery duration in minutes for delivered orders.
+    MEASURE 'FactOrders'[Average Delivery Duration] =
+        CALCULATE(AVERAGE(FactOrders[delivered_minutes]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Experiment outcomes require a launch date and no store/rider filters.
+    MEASURE 'FactOrders'[Experiment Scope Valid] =
+        NOT (ISFILTERED(DimStore) || ISFILTERED(DimRider)) && CALCULATE(COUNTROWS(DimDate), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) > 0
+
+    /// Count assigned users, including those with zero orders.
+    MEASURE 'FactOrders'[Assigned Users by Group] =
+        IF([Experiment Scope Valid], COALESCE(COUNTROWS(FactAssignment), 0), BLANK())
+
+    /// Assigned users with at least one selected launch night order; all orders match assignments.
+    MEASURE 'FactOrders'[Users with at Least One Night Order] =
+        IF([Experiment Scope Valid], [Night Customers], BLANK())
+
+    /// Night orders in the selected assigned group.
+    MEASURE 'FactOrders'[Night Orders by Experiment Group] =
+        IF([Experiment Scope Valid], [Night Orders], BLANK())
+
+    /// Night orders divided by all assigned users in the group.
+    MEASURE 'FactOrders'[Night Orders per Assigned User] =
+        DIVIDE([Night Orders by Experiment Group], [Assigned Users by Group])
+
+    /// Share of assigned users with at least one selected night order.
+    MEASURE 'FactOrders'[Conversion Rate] =
+        DIVIDE([Users with at Least One Night Order], [Assigned Users by Group])
+
+    /// Gross GMV per assigned user.
+    MEASURE 'FactOrders'[GMV per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Gross Merchandise Value], [Assigned Users by Group]), BLANK())
+
+    /// Global assignment denominator for Stage 5 fixed-cost allocation.
+    MEASURE 'FactOrders'[All Assigned Users] =
+        CALCULATE(COUNTROWS(FactAssignment), REMOVEFILTERS(DimCity), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimExperiment))
+
+    /// Global fixed footprint for selected dates, allocated equally to all assigned users as in Stage 5.
+    MEASURE 'FactOrders'[Experiment Common Fixed Cost] =
+        CALCULATE([Allocated Night Store Cost], REMOVEFILTERS(DimCity), REMOVEFILTERS(DimStore), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimRider), REMOVEFILTERS(DimExperiment), REMOVEFILTERS(DimTime))
+
+    /// Stage 5 total contribution per assigned user. Time-of-day filtering is unsupported for this metric.
+    MEASURE 'FactOrders'[Contribution Margin per Assigned User] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())
+
+    /// Treatment sample size, ignoring group selection.
+    MEASURE 'FactOrders'[Treatment Assigned Users] =
+        CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control sample size, ignoring group selection.
+    MEASURE 'FactOrders'[Control Assigned Users] =
+        CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Treatment night demand per assigned user.
+    MEASURE 'FactOrders'[Treatment Night Orders per Assigned User] =
+        CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control night demand per assigned user.
+    MEASURE 'FactOrders'[Control Night Orders per Assigned User] =
+        CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Relative lift in night orders per assigned user.
+    MEASURE 'FactOrders'[Treatment vs Control Lift] =
+        VAR TreatmentValue = [Treatment Night Orders per Assigned User]
+VAR ControlValue = [Control Night Orders per Assigned User]
+RETURN IF(NOT ISBLANK(TreatmentValue) && NOT ISBLANK(ControlValue), DIVIDE(TreatmentValue - ControlValue, ABS(ControlValue)), BLANK())
+
+    /// Treatment night conversion.
+    MEASURE 'FactOrders'[Treatment Conversion Rate] =
+        CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control night conversion.
+    MEASURE 'FactOrders'[Control Conversion Rate] =
+        CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Absolute difference in proportions; multiply by 100 for percentage points.
+    MEASURE 'FactOrders'[Conversion Difference] =
+        IF(NOT ISBLANK([Treatment Conversion Rate]) && NOT ISBLANK([Control Conversion Rate]), [Treatment Conversion Rate] - [Control Conversion Rate], BLANK())
+
+    /// Relative change in night conversion.
+    MEASURE 'FactOrders'[Conversion Relative Lift] =
+        DIVIDE([Conversion Difference], ABS([Control Conversion Rate]))
+
+    /// Unpooled sample-variance standard error, matching Stage 5's ddof=1 calculation.
+    MEASURE 'FactOrders'[Conversion Difference SE] =
+        VAR TreatmentValue = [Treatment Conversion Rate] VAR ControlValue = [Control Conversion Rate]
+VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+RETURN IF(NT > 1 && NC > 1, SQRT(DIVIDE(TreatmentValue * (1-TreatmentValue), NT-1) + DIVIDE(ControlValue * (1-ControlValue), NC-1)), BLANK())
+
+    /// Lower 95% unpooled normal interval for absolute conversion difference.
+    MEASURE 'FactOrders'[Conversion Difference CI Low] =
+        IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] - 1.959963984540054 * [Conversion Difference SE], BLANK())
+
+    /// Upper 95% unpooled normal interval for absolute conversion difference.
+    MEASURE 'FactOrders'[Conversion Difference CI High] =
+        IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] + 1.959963984540054 * [Conversion Difference SE], BLANK())
+
+    /// Two-sided pooled two-proportion z test, unadjusted.
+    MEASURE 'FactOrders'[Conversion Z P Value] =
+        VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+VAR PooledRate = DIVIDE([Treatment Conversion Rate] * NT + [Control Conversion Rate] * NC, NT + NC)
+VAR SE = SQRT(PooledRate * (1-PooledRate) * (DIVIDE(1, NT) + DIVIDE(1, NC)))
+VAR Z = DIVIDE([Conversion Difference], SE)
+RETURN IF(NT > 0 && NC > 0 && SE > 0, 2 * NORM.S.DIST(-ABS(Z), TRUE()), BLANK())
+
+    /// Unadjusted 5% test only; use Stage 5 Holm p for the primary family.
+    MEASURE 'FactOrders'[Conversion Significant 05] =
+        IF(ISBLANK([Conversion Z P Value]), BLANK(), [Conversion Z P Value] < 0.05)
+
+    /// Variable contribution per assigned user before shared fixed cost.
+    MEASURE 'FactOrders'[Experiment Variable Margin per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]), BLANK())
+
+    /// Full experiment reference only; group comparison is already treatment versus control.
+    MEASURE 'FactOrders'[Stage 5 Snapshot Scope Valid] =
+        NOT (ISFILTERED(DimDate) || ISFILTERED(DimCity) || ISFILTERED(DimTime) || ISFILTERED(DimStore) || ISFILTERED(DimRider) || ISFILTERED(DimCustomer))
+
+    /// Select one Stage5Statistics metric to show its saved difference.
+    MEASURE 'FactOrders'[Stage 5 Reference Difference] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference]), BLANK())
+
+    /// Saved 95% lower difference interval, in the selected metric's units.
+    MEASURE 'FactOrders'[Stage 5 Reference CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_low]), BLANK())
+
+    /// Saved 95% upper difference interval.
+    MEASURE 'FactOrders'[Stage 5 Reference CI High] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_high]), BLANK())
+
+    /// Saved unadjusted test p-value.
+    MEASURE 'FactOrders'[Stage 5 Reference P Value] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[p_value]), BLANK())
+
+    /// Saved Holm-adjusted p-value for the primary family.
+    MEASURE 'FactOrders'[Stage 5 Reference Holm P] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[holm_p]), BLANK())
+
+    /// Saved relative lift, converted from percentage points to a fraction.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_pct]), 100), BLANK())
+
+    /// Saved lower relative-lift interval.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_low]), 100), BLANK())
+
+    /// Saved upper relative-lift interval.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_high]), 100), BLANK())
+
+    /// Saved weekly lift; group by disconnected Stage5WeeklyContrasts[week].
+    MEASURE 'FactOrders'[Stage 5 Weekly Reference Lift] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_pct]), 100), BLANK())
+
+    /// Late minus early lift in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[late_minus_early_lift_percentage_points]), BLANK())
+
+    /// Saved paired user-influence comparison of early and late lift.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change P] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_p]), BLANK())
+
+    /// Raw audit snapshot of removed exact and equivalent-ID duplicates; ignores report filters.
+    MEASURE 'FactOrders'[Duplicate Rows Removed] =
+        CALCULATE(SUM(Stage2RowFlow[removed_or_routed]), REMOVEFILTERS(Stage2RowFlow), Stage2RowFlow[step] IN {"exact_duplicate", "equivalent_order_id"})
+
+    /// Raw UTC count from Stage 3 reference; not derivable from cleaned orders.
+    MEASURE 'FactOrders'[UTC Raw Rows] =
+        CALCULATE(MAX(Stage3MetricReference[decimal_value_12dp]), REMOVEFILTERS(Stage3MetricReference), Stage3MetricReference[q_no] = 11, Stage3MetricReference[metric] = "utc_raw_rows")
+
+    /// Total launch orders per assigned user.
+    MEASURE 'FactOrders'[Total Orders per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Delivered Orders], [Assigned Users by Group]), BLANK())
+
+    /// Day orders per assigned user.
+    MEASURE 'FactOrders'[Day Orders per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Day Orders], [Assigned Users by Group]), BLANK())
+
+    /// Stage 5 exploratory night margin per assigned user, including equal share of common fixed cost.
+    MEASURE 'FactOrders'[Experiment Night Contribution per Assigned User] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE(CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = "Night")), [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())
+
+    /// Stage 5 total contribution divided by delivered orders in the selected group.
+    MEASURE 'FactOrders'[Experiment Contribution per Order] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Contribution Margin per Assigned User] * [Assigned Users by Group], [Delivered Orders]), BLANK())
+
+    /// Treatment minus control night orders per assigned user.
+    MEASURE 'FactOrders'[Night Orders Difference] =
+        IF(NOT ISBLANK([Treatment Night Orders per Assigned User]) && NOT ISBLANK([Control Night Orders per Assigned User]), [Treatment Night Orders per Assigned User] - [Control Night Orders per Assigned User], BLANK())
+
+    /// Saved full-experiment bootstrap lift lower bound.
+    MEASURE 'FactOrders'[Night Orders Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), 100), BLANK())
+
+    /// Saved full-experiment bootstrap lift upper bound.
+    MEASURE 'FactOrders'[Night Orders Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), 100), BLANK())
+
+    /// Saved full-experiment difference interval lower bound.
+    MEASURE 'FactOrders'[Night Orders Difference CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Saved full-experiment difference interval upper bound.
+    MEASURE 'FactOrders'[Night Orders Difference CI High] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Holm-adjusted p-value for the full primary family.
+    MEASURE 'FactOrders'[Night Orders Holm P] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[holm_p]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Full-experiment significance after Holm correction.
+    MEASURE 'FactOrders'[Night Orders Significant Holm 05] =
+        IF(ISBLANK([Night Orders Holm P]), BLANK(), [Night Orders Holm P] < 0.05)
+
+    /// Saved weekly lift interval lower bound; select a disconnected reference week.
+    MEASURE 'FactOrders'[Stage 5 Weekly Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_low]), 100), BLANK())
+
+    /// Saved weekly lift interval upper bound.
+    MEASURE 'FactOrders'[Stage 5 Weekly Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_high]), 100), BLANK())
+
+    /// Saved lower bound on late minus early lift, in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change CI Low pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_low]), BLANK())
+
+    /// Saved upper bound on late minus early lift, in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change CI High pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_high]), BLANK())
+
+    /// Eligible footprint count; date, city and store filters apply. Hour filters do not change the footprint.
+    MEASURE 'FactOrders'[Eligible Store Nights] =
+        COALESCE(COUNTROWS(FactStoreNightCost), 0)
+
+    /// Eligible store-nights with no night orders.
+    MEASURE 'FactOrders'[Zero Order Store Nights] =
+        CALCULATE([Eligible Store Nights], KEEPFILTERS(FactStoreNightCost[ZeroOrder] = TRUE()))
+
+    /// Assigned users with no orders in the selected launch scope.
+    MEASURE 'FactOrders'[Assigned Users without Orders] =
+        IF([Experiment Scope Valid], COALESCE(COUNTROWS(EXCEPT(VALUES(FactAssignment[customer_id]), CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())))), 0), BLANK())
+
+    /// Global cleaned-order duplicate ID check, ignoring report filters.
+    MEASURE 'FactOrders'[Duplicate Order IDs in Cleaned Data] =
+        CALCULATE(COUNTROWS(FactOrders) - DISTINCTCOUNT(FactOrders[order_id]), REMOVEFILTERS())
+
+EVALUATE
+    ROW("Launch delivered orders", [Delivered Orders])

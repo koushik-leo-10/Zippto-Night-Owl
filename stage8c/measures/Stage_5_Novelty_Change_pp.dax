@@ -1,0 +1,2 @@
+Stage 5 Novelty Change pp =
+IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[late_minus_early_lift_percentage_points]), BLANK())

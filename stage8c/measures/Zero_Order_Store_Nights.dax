@@ -1,0 +1,2 @@
+Zero Order Store Nights =
+CALCULATE([Eligible Store Nights], KEEPFILTERS(FactStoreNightCost[ZeroOrder] = TRUE()))

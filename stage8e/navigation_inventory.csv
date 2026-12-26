@@ -1,0 +1,53 @@
+﻿page,action,target,label,visual_id
+Delivery Operations,PageNavigation,Unit Economics,Economics,069822f5888e549a90c1
+Delivery Operations,PageNavigation,Executive Overview,Home · Overview,3502888380b758f2ae6a
+Delivery Operations,PageNavigation,Delivery Operations,Operations,45a9fed324025e41b8e4
+Delivery Operations,PageNavigation,Demand and Revenue,Demand,5070cd6a69b152a78463
+Delivery Operations,Back,,Back,9e7c39cbe5e45fec849b
+Delivery Operations,PageNavigation,Customer Behaviour,Customers,cbf5ce47ceb559feb16e
+Delivery Operations,PageNavigation,Experiment and Growth,Experiment,da6ac2f84d35569b9f3e
+Delivery Operations,ClearAllSlicers,,Reset filters,ea61ca0fee3d5797857c
+Customer Behaviour,PageNavigation,Unit Economics,Economics,0ac74239a89355e699fc
+Customer Behaviour,PageNavigation,Delivery Operations,Operations,34625e988bb85733a20c
+Customer Behaviour,PageNavigation,Customer Behaviour,Customers,47a67c886d5d5f08a4f2
+Customer Behaviour,ClearAllSlicers,,Reset filters,4ec8b7c527715bb3ac7b
+Customer Behaviour,PageNavigation,Experiment and Growth,Experiment,58e0a1ce7b7f53528fec
+Customer Behaviour,Back,,Back,75d09e916b11530dba9a
+Customer Behaviour,PageNavigation,Executive Overview,Home · Overview,96c4bc7a9f4250d996c2
+Customer Behaviour,PageNavigation,Demand and Revenue,Demand,d5f7687755ea5ad1a4f2
+Experiment and Growth,PageNavigation,Experiment and Growth,Experiment,299291ff08c55daa8d20
+Experiment and Growth,PageNavigation,Delivery Operations,Operations,35b389543f9e5e85b555
+Experiment and Growth,PageNavigation,Unit Economics,Economics,4fb00319f47b587ca2a5
+Experiment and Growth,Back,,Back,6e79c3d1ea1d5edb94e7
+Experiment and Growth,PageNavigation,Customer Behaviour,Customers,813b370569e35368bf3a
+Experiment and Growth,PageNavigation,Executive Overview,Home · Overview,bbdcd2b922ab5cb1b3e1
+Experiment and Growth,PageNavigation,Demand and Revenue,Demand,cd364924b23851a28a9a
+Experiment and Growth,ClearAllSlicers,,Reset filters,f0d540bac10359678a3b
+Demand and Revenue,PageNavigation,Unit Economics,Economics,0b74c4123ba856ad9864
+Demand and Revenue,ClearAllSlicers,,Reset filters,479d6a5f295b5287906e
+Demand and Revenue,PageNavigation,Delivery Operations,Operations,972db7a1dff55fdc8f5c
+Demand and Revenue,PageNavigation,Experiment and Growth,Experiment,b6b640ac7746536a9f81
+Demand and Revenue,PageNavigation,Customer Behaviour,Customers,bff808c0087a5e19b01a
+Demand and Revenue,PageNavigation,Executive Overview,Home · Overview,e3ab8e2128f950dba126
+Demand and Revenue,PageNavigation,Demand and Revenue,Demand,f2c44bbc72935e2b819f
+Demand and Revenue,Back,,Back,f2e2cb47ae625fd1a1d8
+Unit Economics,PageNavigation,Demand and Revenue,Demand,0c60b24b70055595acd8
+Unit Economics,PageNavigation,Customer Behaviour,Customers,1e0ee43aa89c57eca99a
+Unit Economics,PageNavigation,Delivery Operations,Operations,527a74f3297250a99148
+Unit Economics,Back,,Back,52fb3a0b199c55579a30
+Unit Economics,PageNavigation,Experiment and Growth,Experiment,821dd016adf85f878f03
+Unit Economics,PageNavigation,Unit Economics,Economics,933b13526fc751bb8725
+Unit Economics,ClearAllSlicers,,Reset filters,e75b9ae983c65edebd71
+Unit Economics,PageNavigation,Executive Overview,Home · Overview,fe960510dd065b9b8be2
+Executive Overview,PageNavigation,Delivery Operations,Operations,13cf4860707a5eb7b2e9
+Executive Overview,PageNavigation,Demand and Revenue,Demand,1f1a677d11a85d8aa56e
+Executive Overview,PageNavigation,Experiment and Growth,Experiment,80cdfb6a17795d57a0af
+Executive Overview,PageNavigation,Executive Overview,Home · Overview,926b5e883b975a159c59
+Executive Overview,PageNavigation,Unit Economics,Economics,97f3de9d5f3253749a70
+Executive Overview,ClearAllSlicers,,Reset filters,c2bee4b326665aa0915f
+Executive Overview,PageNavigation,Customer Behaviour,Customers,cea107b3dcb259f9957b
+Executive Overview,Back,,Back,dffabca78dde585ea595
+Store detail,Back,,Back,03dfe143f15f55bcbc6e
+Store detail,PageNavigation,Executive Overview,Home · Overview,2669cba418d25e1f98cd
+City detail,PageNavigation,Executive Overview,Home · Overview,3027a60378c35621a02c
+City detail,Back,,Back,c10a3f76ec9655409ea4

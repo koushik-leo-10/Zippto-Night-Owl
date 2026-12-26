@@ -1,0 +1,2 @@
+Discount Amount =
+CALCULATE(COALESCE(SUM(FactOrders[discount]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

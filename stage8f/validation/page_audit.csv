@@ -1,0 +1,15 @@
+﻿page,type,visuals,data_visuals,slicers,buttons,missing_alt_text,cross_filter_rules
+Delivery Operations,Main,23,8,5,8,0,96
+Customer Behaviour,Main,23,8,5,8,0,96
+Customer behaviour tooltip,Tooltip,4,3,0,0,0,0
+Experiment and Growth,Main,25,10,6,8,0,150
+Night and Day tooltip,Tooltip,4,3,0,0,0,0
+Delivery performance tooltip,Tooltip,4,3,0,0,0,0
+Demand and Revenue,Main,24,9,5,8,0,117
+Hourly profitability tooltip,Tooltip,4,3,0,0,0,0
+Unit Economics,Main,23,8,5,8,0,96
+Experiment outcomes tooltip,Tooltip,4,3,0,0,0,0
+Executive Overview,Main,27,11,5,8,0,117
+Store detail,Drillthrough,8,5,0,2,0,0
+City detail,Drillthrough,8,5,0,2,0,0
+City performance tooltip,Tooltip,4,3,0,0,0,0

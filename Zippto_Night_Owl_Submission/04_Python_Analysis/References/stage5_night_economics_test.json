@@ -1,0 +1,7 @@
+{
+  "night_contribution_per_user_difference": -12.477386681906788,
+  "ci_low": -14.155448192643668,
+  "ci_high": -10.799325171169908,
+  "p_value": 5.502783936403215e-48,
+  "note": "Exploratory, unadjusted Welch test; shared fixed cost allocated equally per assigned user."
+}

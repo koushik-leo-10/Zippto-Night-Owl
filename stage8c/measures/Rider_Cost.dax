@@ -1,0 +1,2 @@
+Rider Cost =
+CALCULATE(COALESCE(SUM(FactOrders[RiderCostPerOrder]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

@@ -1,0 +1,2 @@
+Delivery Fee Revenue =
+CALCULATE(COALESCE(SUM(FactOrders[delivery_fee]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

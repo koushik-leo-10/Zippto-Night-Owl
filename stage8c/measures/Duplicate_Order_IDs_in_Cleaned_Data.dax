@@ -1,0 +1,2 @@
+Duplicate Order IDs in Cleaned Data =
+CALCULATE(COUNTROWS(FactOrders) - DISTINCTCOUNT(FactOrders[order_id]), REMOVEFILTERS())

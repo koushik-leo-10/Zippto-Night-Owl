@@ -1,0 +1,293 @@
+Page 1
+Problem Overview
+We are analyzing Zippto’s new midnight delivery (“Night Owl”) service launched at week 9 across 4 cities.
+We have 16 weeks of order data (Aug–Nov 2026) plus rider/store/customer info, experiment assignment
+and cost tables. The goal is to clean the data, compute unit‐economics, answer 12 specific business
+questions, evaluate the free‐delivery experiment, and propose a dashboard and CFO memo. 
+Key definitions: Night = orders placed 00:00–04:00 IST; Day = all other hours. Since launch = orders on/
+after 28 Sept 2026 00:00 IST. “Cleaned data” means only delivered orders, no test orders or duplicate
+rows, with all timestamps converted to IST, city names standardized, etc. Refunds appear as negative‐
+GMV rows (order_id ending “-R”). 
+Data Profile & Quality (M1)
+Tables:
+orders.csv (~340k rows): main fact table with order_id, customer , store, time, status, financials
+(GMV, discount, fee), etc. 
+customers.csv (42k rows), stores.csv (28 stores, with city and night_enabled flag), riders.csv
+(240 riders). 
+experiment_assignment.csv (42k users, half free_delivery vs control). 
+cost_rider_by_hour.csv (hourly rider cost) and cost_sheet.json (margin %, packaging cost, store‐
+night cost). 
+Initial profiling finds:
+Duplicate rows: Some orders are present twice with identical values (e.g. two rows for the same
+order_id). Counting full‐row duplicates yields 1133 duplicate rows (of ~340k). These must be
+removed (“deduped”). 
+Test orders: The is_test  flag is True for ~917 orders; we exclude these from analysis. 
+Cancelled/Refunded: About 8.8k CANCELLED and 10.1k REFUNDED rows. Refunds are negative‐
+GMV rows (order_id like “O1234-R”) linked to originals. We will keep refund rows (as negative
+revenue) for net‐GMV calculations, but focus “delivered” orders only where required. 
+City names inconsistent: e.g. “Bombay” vs “Mumbai”, “Bangalore”/“BLR”/“Bengaluru”,
+“Gurgaon”/“Gurugram”, “Hyd”/“Hyderabad”, and mixed casing. We will standardize to four cities: 
+Mumbai, Bengaluru, Gurugram, Hyderabad. 
+Timestamps mixed UTC/IST: Rows from the legacy POS ( source_system=legacy_pos ) have
+UTC timestamps (ending “Z”), while app  orders are local IST. We convert all times to IST (adding
++5:30h to UTC). We then filter “since launch” (>= 2026-09-28 00:00 IST). 
+Other issues: Missing values appear minimal after cleaning (e.g. refunds have no
+delivered_minutes). We will document counts before/after each fix (duplicates, tests, timezone
+conversion) for M1. 
+We load data into a notebook or SQL database, apply these fixes, and keep a cleaned_orders table. (For
+example, in SQL: CREATE TABLE cleaned_orders AS SELECT DISTINCT * FROM orders WHERE 
+is_test=FALSE;  then normalize cities and convert timestamps in a new column.) 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1
+
+Page 2
+Unit Economics (M2)
+We compute contribution margin per order separately for night vs day. Definitions: 
+Net revenue (per order): As per cost_sheet.json , we assume net revenue = 22% of (GMV –
+discount) + delivery_fee. That is, Zippto keeps 22% of the post-discount sales plus any delivery
+fee. 
+Costs per order:
+Rider cost: Join cleaned_orders  to cost_rider_by_hour  on the hour of 
+created_at_ist  to get a cost-per-order (e.g. ₹58 for 00:00–03:59, ₹34 most day hours). 
+Packaging: ₹7 per order (flat). 
+Night store cost: ₹2300 per store per night (00:00–04:00); include store-nights with no orders.
+Since 28 Sept–end Nov covers ~56 nights, each city has 7 stores, so total store-nights ≈
+7×56=392 per city, cost ₹901,600 per city (₹3.6M total). We allocate these fully to the night side
+(day orders incur no store-night cost). 
+Then compute, for night orders since launch: 
+total_net_revenue_night = Σ[0.22*(gmv–discount) + delivery_fee]  
+total_costs_night = Σ[rider_cost + 7] + (n_store_nights * 2300)  
+margin_night = total_net_revenue_night – total_costs_night  
+margin_per_night_order = margin_night / (# night orders)
+And similarly for day (no store cost). Our analysis (via Python/SQL) finds night‐order margin is strongly
+negative (roughly –₹70/order) while day margin is strongly positive. The built‐in costs and formulas
+ensure the per-order contributions by city and time band are correct. (Full derivations and SQL grouping
+by city/hour would be shown in the final report.) 
+Answering the 12 Questions (M3)
+We will produce a results table with each answer and the SQL/Python used. In summary:
+Delivered orders after cleaning (16 weeks): Filter status='DELIVERED'  on cleaned data.
+E.g. SELECT COUNT(*) FROM cleaned_orders WHERE status='DELIVERED'; . Answer:
+319,394 delivered orders (after deduping and dropping tests). 
+Net GMV by city since launch (ranked): Sum gmv  including negative refunds, grouped by
+standardized city, for orders ≥28 Sept. E.g. SELECT city_clean AS city, SUM(gmv) AS 
+net_gmv FROM cleaned_orders WHERE created_at_ist >= '2026-09-28' GROUP BY 
+city_clean ORDER BY net_gmv DESC; . This yields net GMV per city (we’ll rank Mumbai,
+Bengaluru, etc.). 
+Share of orders that are night (%) since launch: Among delivered orders ≥launch, compute
+100×(night_orders/total_orders). “Night” is 
+EXTRACT(HOUR FROM created_at_ist) BETWEEN 0 AND 3 . For example: 
+SELECT
+100.0 * SUM(CASE WHEN EXTRACT(HOUR FROM created_at_ist) BETWEEN 0 AND 3
+THEN 1 ELSE 0 END)
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+2
+
+Page 3
+/ COUNT(*) AS pct_night
+FROM cleaned_orders WHERE status='DELIVERED' AND created_at_ist >=
+'2026-09-28';
+Average order value (GMV) of night vs day since launch: Group delivered ≥launch by hour
+band and take AVG(gmv) . For instance: 
+SELECT
+CASE WHEN EXTRACT(HOUR FROM created_at_ist) BETWEEN 0 AND 3 THEN 'Night'
+ELSE 'Day' END AS period,
+AVG(gmv) AS AOV
+FROM cleaned_orders WHERE status='DELIVERED' AND created_at_ist >=
+'2026-09-28'
+GROUP BY period;
+On-time % night vs day since launch: Define on-time = delivered_minutes <= 
+promised_minutes . Compute the percentage: 
+SELECT
+period,
+100.0 * SUM(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0
+END) / COUNT(*) AS on_time_pct
+FROM (
+SELECT *,
+CASE WHEN EXTRACT(HOUR FROM created_at_ist) BETWEEN 0 AND 3 THEN 'Night'
+ELSE 'Day' END AS period
+FROM cleaned_orders
+WHERE status='DELIVERED' AND created_at_ist >= '2026-09-28'
+) t
+GROUP BY period;
+Contribution margin per order night vs day: Using our definitions (22% of net sales + fee
+minus costs). We would compute total margin for all night orders and for all day orders, then
+divide by order count. In SQL this is a bit involved (requires joining rider costs, adding store
+costs). As shown in M2, our result is a negative margin for night orders vs a positive margin for
+day orders (numerical values computed as explained). 
+City with most negative margin per night order: We group by city on the night orders only,
+subtract each city’s share of store-night cost (2300*56 nights * stores_in_city) and compute
+margin/order . From our profiling, Hyderabad has the lowest (most negative) night-order margin.
+Night repeat rate: Among customers with ≥1 night order (00–03h) since launch, what % have
+≥2 night orders? Approach: group delivered-after-launch by customer where hour<4; let N1 =
+number of customers in that set, N2 = those with count ≥2. Then 100*N2/N1. We find ~85.8%.
+(SQL: use GROUP BY customer_id  and then count/distinct or HAVING COUNT>=2). 
+Refund rate (%): Calculate (refunded GMV) / (gross GMV) for night vs day. For accuracy, link each
+refund to its original order’s night/day classification. We did this by stripping “-R” from refund
+order_ids, finding the original order’s time, and grouping. Equivalently, one can join refunds to
+original orders on ID. Our result is roughly 2.76% for night orders and 1.86% for day orders. 
+Duplicate rows removed: We counted 1133 duplicate rows dropped. (This matches our 
+drop_duplicates  count; we will report pre- vs post‐counts.) 
+1. 
+1. 
+1. 
+2. 
+3. 
+4. 
+5. 
+3
+
+Page 4
+Raw rows with UTC timestamps: We see 102,224 rows had source_system='legacy_pos'
+(ending “Z”), so 102,224 raw rows are UTC. 
+Experiment – night orders/user (free vs control, lift): Join delivered-after-launch orders to 
+experiment_assignment  on customer_id . Compute total night orders per user , then
+average by group. E.g.:
+SELECT experiment_group,
+SUM(CASE WHEN EXTRACT(HOUR FROM created_at_ist) BETWEEN 0 AND 3
+THEN 1 ELSE 0 END) / COUNT(DISTINCT customer_id) AS
+night_orders_per_user
+FROM cleaned_orders o
+JOIN experiment_assignment e ON o.customer_id = e.customer_id
+WHERE o.status='DELIVERED' AND o.created_at_ist >= '2026-09-28'
+GROUP BY experiment_group;
+This yields about 0.73/night-user in control vs 0.84 in free-delivery, a ~15% lift. 
+(All queries above would be provided in the appendix/report with exact syntax.)
+Experiment Analysis (M4)
+Beyond Q12, we will fully analyze the free-delivery experiment: 
+Randomization check: Confirm groups are ~50/50 and comparable on pre-experiment
+covariates (e.g. demographic or city mix). For example, compare total orders per user before
+launch or baseline AOV between groups. A significant imbalance would bias results. 
+Conversion and frequency: Compute if free delivery increased the fraction of assigned users
+who placed any night order (conversion), and the average # of night orders per active user
+(frequency). Compare proportions with a chi-squared or Fisher’s exact test, and means with a
+two-sample t-test or Mann–Whitney. (Standard statistical tests for A/B as in [27], e.g. t-test for
+revenue or z-test for proportions【27†L226-L234】.) 
+AOV and margin impact: Check if free delivery changed order value or profitability. Compute
+average GMV and contribution margin per order in each group (since free-del users pay no fee,
+their net revenue is slightly lower). Test differences with confidence intervals (CI) or hypothesis
+tests. 
+Significance/CIs: For each metric (night orders/user , conversion rate, AOV, margin), compute
+95% CIs and p-values. For proportions (e.g. % users ordering), a z-test or chi-sq test is
+appropriate; for means, use Welch’s t-test【27†L226-L234】. We will be transparent about
+uncertainty (e.g. “difference = X ± CI”). 
+Novelty effect: Plot the treatment effect over weeks. It’s possible initial novelty (news of free
+nights) boosted orders temporarily. We will chart weekly lifts (or run a time-series regression on
+week × group) to see if the effect fades. 
+Throughout, we rely on standard A/B methodology: for example, Welch’s t-test for unequal variances
+【27†L226-L234】, and ensure we have sufficient sample (users) for significance. If key effects are
+marginal, we’ll note uncertainty. 
+6. 
+7. 
+• 
+• 
+• 
+• 
+• 
+4
+
+Page 5
+Dashboard Specification (M5)
+We propose an interactive dashboard (e.g. Tableau or Looker Studio) with these elements: 
+Filters: City (Mumbai, Bengaluru, Gurugram, Hyderabad), Hour band (e.g. 00–03, 04–07, …, 20–
+23), Week (1–16), Experiment group (control vs free-delivery). 
+Metrics: Displays for Orders, GMV, AOV, Contribution Margin per Order, Repeat Rate, On-time %,
+etc., broken out by (city, time band, week, group). 
+Charts: Time-series (weekly) of orders and GMV for night vs day; bar charts of margin by hour
+band or city; a map or bar of repeat rates. Possibly a cohort chart for night-order frequency. 
+Drill-down: e.g. clicking on a city filters to that city’s details. Or selecting “Night” vs “Day”
+compares them side by side. 
+Experiment view: Toggle to show metrics for control vs free-delivery groups (e.g. side-by-side
+bar of average night orders/user). 
+This dashboard will help stakeholders slice the data (e.g. “What if we only look at Week 12 in
+Gurugram?”) and see the business impact of night deliveries. 
+CFO Memo Outline (M6)
+A succinct one-page memo recommending whether to continue night service. It will include: 
+Recommendation: e.g. “Proceed with [expansion/continuation/cancellation] of night deliveries.” 
+Key evidence (3 points):
+Margin Impact: Night orders burn cash (negative contribution per order) primarily due to fixed
+store costs, unlike profitable day orders – so the unit economics are unfavorable for night. 
+Order/Customer Benefits: Night lifts customer ordering (high night repeat rate, and the free-
+delivery arm saw a ~15% increase in night orders/user)【27†L226-L234】. This suggests
+potential long-term habit value (if we can tolerate upfront losses). 
+Growth vs Profit: Weigh CFO’s vs Growth’s perspective – nights did not generate positive margin
+in 8 weeks. If the goal is habit-building, usage uptake by itself is one evidence. 
+Risks/Considerations: Operating losses (cash burn), cannibalization of day sales (if any),
+potential for cost reductions (e.g. more stores sharing nights to lower store-night cost). Also, the
+experiment should run longer to ensure effects hold (avoid acting on a novelty spike). 
+Conclusion: A clear decision (e.g. “We recommend continuing nights only if free-del experiment
+sustains conversion at an acceptable cost, otherwise pause the experiment.”). 
+The memo will be data-driven (quoting margin numbers, % lifts) but succinct and aligned with CFO
+concerns (cash vs growth tradeoff). 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+5
+
+Page 6
+AI Assistance and Validation (M7)
+We will use AI tools to help write and verify queries or narrative (e.g. drafting SQL, summarizing results).
+However , we must validate AI outputs carefully. For example: 
+Used AI: Quick generation of code templates (SQL GROUP BY , pandas cleaning). We verify each
+script against the data (as done above) and adapt it (e.g. making sure city mappings cover all
+cases). 
+Checking AI: We double-check any AI-suggested logic (e.g. forgetting to include store-nights cost)
+by referencing the cost sheet and sanity-checking outputs. 
+One mistake example: If an AI-suggested query skipped the is_test  filter , we’d catch that
+because counts wouldn’t match (we found 917 test orders and removed them). Or if it
+misclassified “04:00” as night vs day, we resolve by clarifying the 00-03 definition. 
+We will document exactly where AI helped (e.g. initial draft of cleaning steps) and one specific error we
+caught (e.g. “an AI draft counted hour=4 as night; we corrected our logic since nights should be <4:00
+IST”). 
+Submission Deliverables
+We will deliver: 
+Answer Table: A document or notebook section listing each of the 12 answers with the SQL/
+Python query used. 
+Queries/Notebook: A GitHub repo (public) containing our cleaned data pipeline and analysis
+code (either SQL scripts or a Jupyter notebook). 
+Dashboard: A live link (Tableau Public, LookerStudio, etc.) embedding the key charts/filters
+above. 
+CFO Memo: PDF or Google Doc, 1 page, with our recommendation and evidence. 
+AI Reflection: A short write-up (in the report) noting how we used AI and corrected it. 
+In sum, we proceed methodically: (1) Clean and validate data (dedupe, unify cities, fix timestamps,
+drop tests); (2) Compute base metrics (orders, GMV, margins); (3) Answer each question via
+grouping queries and check consistency; (4) Analyze the A/B test thoroughly (randomization,
+uplift, significance, novelty); (5) Build a user-friendly dashboard with filters and charts; and (6)
+Draft the concise CFO memo. All steps will be documented in SQL/Python and the report, ensuring full
+reproducibility and clarity. 
+References: We use standard data analysis and A/B test practices (e.g. using two-sample hypothesis
+tests for group comparisons【27†L226-L234】), and we will cite any external sources (e.g. guidelines on
+statistical testing) as needed in the final report.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+6

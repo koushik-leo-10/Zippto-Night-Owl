@@ -1,0 +1,419 @@
+[
+  {
+    "number": 1,
+    "title": "Zippto Night Owl",
+    "layout": "Cover",
+    "copy": [
+      "Are late-night orders making or losing money?",
+      "Executive decision brief",
+      "Launch cohort · 28 Sep–22 Nov 2026 · IST"
+    ],
+    "sources": [
+      "output/pdf/zippto_night_owl_final_report.pdf"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "Introduce the decision. The analysis uses project exports."
+  },
+  {
+    "number": 2,
+    "title": "Night demand must cover the cost of staying open",
+    "layout": "Headline and two text columns",
+    "copy": [
+      "Night runs from 00:00 to before 04:00 IST. Day covers all other hours.",
+      "Measure demand and repeat purchasing, then assess contribution after fixed night-store costs.",
+      "Evaluate whether free delivery improves outcomes for assigned users."
+    ],
+    "sources": [
+      "stage7_report.py",
+      "stage8c/definitions_and_scope.md"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": ""
+  },
+  {
+    "number": 3,
+    "title": "The launch analysis covers eight weeks",
+    "layout": "Two scope panels",
+    "copy": [
+      "316,981 cleaned delivered orders across all 16 weeks.",
+      "173,726 delivered orders since launch across four cities.",
+      "42,000 users assigned to the experiment."
+    ],
+    "sources": [
+      "stage3/q01.csv",
+      "stage4/revenue_waterfall.csv",
+      "stage5/dashboard_groups.csv"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "The 16-week count answers Q1. The launch window starts 28 September 2026 at 00:00 IST."
+  },
+  {
+    "number": 4,
+    "title": "Cleaning separated refunds from delivered orders",
+    "layout": "Sequential row-flow table",
+    "copy": [
+      "340,249 raw rows",
+      "Removed 1,133 exact duplicates and 2,569 equivalent repeated IDs.",
+      "Excluded 900 test and 8,661 cancelled rows after deduplication.",
+      "Routed 10,005 refunds separately. Converted legacy_pos UTC timestamps to IST."
+    ],
+    "sources": [
+      "stage2/audit/row_flow.csv",
+      "stage2/audit/data_quality.md"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "Row flow is sequential. Raw issue counts in the quality audit can overlap."
+  },
+  {
+    "number": 5,
+    "title": "Contribution deducts costs from platform revenue",
+    "layout": "Formula and definitions",
+    "copy": [
+      "Net GMV = gross GMV less attributed refunded GMV.",
+      "Platform revenue = 22% × (GMV − discounts). Net revenue adds delivery fees.",
+      "Contribution = net revenue less rider, packaging and fixed night-store costs.",
+      "Base revenue excludes refund revenue reversals."
+    ],
+    "sources": [
+      "stage2/processed/cost_sheet.json",
+      "stage4/revenue_waterfall.csv"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "Net GMV and net revenue are distinct. Refund reversals appear in the separate Stage 4 sensitivity."
+  },
+  {
+    "number": 6,
+    "title": "Launch GMV reached ₹97.00M",
+    "layout": "Two tables with labelled balances",
+    "copy": [
+      "Gross GMV ₹97,003,805.44; refunded GMV ₹1,882,781.03.",
+      "Net GMV ₹95,121,024.41.",
+      "Platform revenue ₹20,898,376.33 plus fees ₹2,505,470.00 gives net revenue ₹23,403,846.33.",
+      "Contribution after listed costs ₹13,398,800.33."
+    ],
+    "sources": [
+      "stage4/revenue_waterfall.csv"
+    ],
+    "visual": {
+      "type": "table",
+      "columns": [
+        "Measure",
+        "INR"
+      ],
+      "rows": [
+        [
+          "Gross GMV",
+          97003805.44
+        ],
+        [
+          "Discounts",
+          2011185.76
+        ],
+        [
+          "Net sales",
+          94992619.68
+        ],
+        [
+          "Platform revenue",
+          20898376.3296
+        ],
+        [
+          "Delivery fees",
+          2505470.0
+        ],
+        [
+          "Net revenue",
+          23403846.3296
+        ],
+        [
+          "Rider costs",
+          6728164.0
+        ],
+        [
+          "Packaging",
+          1216082.0
+        ],
+        [
+          "Fixed night costs",
+          2060800.0
+        ],
+        [
+          "Contribution",
+          13398800.3296
+        ]
+      ]
+    },
+    "speaker_notes": "Use a table or two linked bridges. Net GMV is a separate merchandise measure and does not feed platform revenue directly."
+  },
+  {
+    "number": 7,
+    "title": "Night orders lost ₹21.52 each after fixed costs",
+    "layout": "Two-period comparison",
+    "copy": [
+      "Night: 29,343 orders, 16.89% of launch orders.",
+      "Night AOV ₹475.08 and contribution per order −₹21.52.",
+      "Day: 144,383 orders, AOV ₹575.30 and contribution per order ₹97.17.",
+      "Night contribution −₹631,513.43."
+    ],
+    "sources": [
+      "stage4/profitability_period.csv",
+      "stage3/q03.csv"
+    ],
+    "visual": {
+      "type": "bar",
+      "labels": [
+        "Night",
+        "Day"
+      ],
+      "values": [
+        -21.521774515216578,
+        97.17427785265578
+      ],
+      "unit": "INR per order"
+    },
+    "speaker_notes": ""
+  },
+  {
+    "number": 8,
+    "title": "Every city had negative night contribution per order",
+    "layout": "Ranked horizontal bars",
+    "copy": [
+      "Hyderabad: −₹52.14 per night order.",
+      "Gurugram: −₹50.65 per night order.",
+      "Mumbai: −₹9.41 per night order.",
+      "Bengaluru: −₹1.77 per night order."
+    ],
+    "sources": [
+      "stage4/profitability_city_period.csv"
+    ],
+    "visual": {
+      "type": "bar",
+      "labels": [
+        "Hyderabad",
+        "Gurugram",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "values": [
+        -52.143089,
+        -50.654696,
+        -9.408401,
+        -1.769188
+      ],
+      "unit": "INR per night order"
+    },
+    "speaker_notes": "Each city incurred ₹515,200 fixed cost in the observed footprint. Hyderabad had the lowest margin per order."
+  },
+  {
+    "number": 9,
+    "title": "Fixed night costs exceed variable contribution",
+    "layout": "Cost bridge and break-even callout",
+    "copy": [
+      "Night net revenue ₹3,336,581.57 less rider ₹1,701,894.00 and packaging ₹205,401.00.",
+      "Variable contribution ₹1,429,286.57 less fixed cost ₹2,060,800.00.",
+      "Break-even 42,308 night orders versus 29,343 observed.",
+      "Highest contribution per order by four-hour band was ₹98.88 at 12:00–15:59."
+    ],
+    "sources": [
+      "stage4/revenue_waterfall.csv",
+      "stage4/break_even.csv",
+      "stage4/profitability_hour_band.csv"
+    ],
+    "visual": {
+      "type": "bar",
+      "labels": [
+        "00-03",
+        "04-07",
+        "08-11",
+        "12-15",
+        "16-19",
+        "20-23"
+      ],
+      "values": [
+        -21.521775,
+        98.444577,
+        97.476608,
+        98.878646,
+        97.477409,
+        95.174639
+      ],
+      "unit": "INR per order"
+    },
+    "speaker_notes": "Break-even holds observed variable contribution per order and fixed footprint constant. It is a sensitivity, not a forecast."
+  },
+  {
+    "number": 10,
+    "title": "Most night customers ordered at night more than once",
+    "layout": "Large percentage and denominator",
+    "copy": [
+      "7,687 of 8,968 night customers repeated.",
+      "Night repeat rate 85.72%.",
+      "Observed repeat purchasing does not establish long-term retention or causality."
+    ],
+    "sources": [
+      "stage3/q08.csv"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "Repeat means at least two night orders during the observed launch period."
+  },
+  {
+    "number": 11,
+    "title": "Night delivery was more often on time, with a higher refund share",
+    "layout": "Two paired comparisons",
+    "copy": [
+      "On time: Night 80.31%, Day 66.58%.",
+      "Refunded GMV share: Night 2.72%, Day 1.81%.",
+      "On time means delivered duration at or below the promise. Refunds follow the original order."
+    ],
+    "sources": [
+      "stage3/q05.csv",
+      "stage3/q09.csv"
+    ],
+    "visual": {
+      "type": "paired_panels",
+      "labels": [
+        "On time",
+        "Refunded GMV share"
+      ],
+      "series": {
+        "Night": [
+          80.31216985311659,
+          2.718752410706824
+        ],
+        "Day": [
+          66.58401612378188,
+          1.8103980846462957
+        ]
+      },
+      "unit": "percent"
+    },
+    "speaker_notes": "Use separate panels with clearly named denominators."
+  },
+  {
+    "number": 12,
+    "title": "Free delivery increased night orders per assigned user",
+    "layout": "Two bars and confidence interval",
+    "copy": [
+      "Treatment 0.747 vs control 0.650 night orders per assigned user.",
+      "Lift 14.85% with 95% bootstrap CI 9.99%–19.75%. Holm p 1.5e-09.",
+      "21,098 treatment and 20,902 control users. Include users with zero orders.",
+      "Night conversion difference 0.35 percentage points, unadjusted p 0.377."
+    ],
+    "sources": [
+      "stage5/dashboard_groups.csv",
+      "stage5/statistical_results.csv"
+    ],
+    "visual": {
+      "type": "bar",
+      "labels": [
+        "Free delivery",
+        "Control"
+      ],
+      "values": [
+        0.74670584889563,
+        0.6501291742416994
+      ],
+      "unit": "night orders per assigned user"
+    },
+    "speaker_notes": "Assignment is randomized at user level. The conversion difference was not statistically significant."
+  },
+  {
+    "number": 13,
+    "title": "Demand lift declined and profitability remains a concern",
+    "layout": "Early/late comparison and margin callout",
+    "copy": [
+      "Night-order lift was 22.37% in weeks 1–4 and 7.46% in weeks 5–8.",
+      "Change -14.91 percentage points, 95% CI -20.22 to -9.61.",
+      "Total contribution per assigned user differed by −₹7.47. Unadjusted 95% CI −₹13.53 to −₹1.23. Holm p 0.122.",
+      "Exploratory night contribution difference −₹12.48 per assigned user."
+    ],
+    "sources": [
+      "stage5/novelty_tests.json",
+      "stage5/statistical_results.csv",
+      "stage5/night_economics_test.json"
+    ],
+    "visual": {
+      "type": "bar",
+      "labels": [
+        "Weeks 1–4",
+        "Weeks 5–8"
+      ],
+      "values": [
+        22.372313484295915,
+        7.459495589923448
+      ],
+      "unit": "relative lift, percent"
+    },
+    "speaker_notes": "The decline is consistent with a diminishing effect. It does not establish a novelty mechanism. The total contribution result does not pass Holm adjustment at 0.05."
+  },
+  {
+    "number": 14,
+    "title": "Continue night operations with changes and pause broad free delivery",
+    "layout": "Decision and pilot plan",
+    "copy": [
+      "Test concentrated night coverage and rider utilization using city-level economics.",
+      "Trial targeted fee offers with contribution per assigned user as a guardrail.",
+      "Monitor on-time delivery and refunded GMV. Recalculate break-even for the pilot footprint."
+    ],
+    "sources": [
+      "output/pdf/zippto_cfo_memo.pdf",
+      "stage4/break_even.csv",
+      "stage5/statistical_results.csv"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "This is a proposed pilot, not a forecast of the effect of operational changes."
+  },
+  {
+    "number": 15,
+    "title": "The decision depends on cost and experiment assumptions",
+    "layout": "Risk register",
+    "copy": [
+      "Historical store activation and closure dates are unavailable. The cost calendar assumes enabled stores operate each launch night.",
+      "Base platform revenue excludes refund reversals. Review the Stage 4 refund sensitivity before committing capital.",
+      "Experiment findings apply to assigned users. Longer-term retention and the reason for declining lift remain uncertain.",
+      "Power BI Desktop verification, refresh and DAX execution remain pending. No PBIX exists."
+    ],
+    "sources": [
+      "stage8b/store_night_cost.md",
+      "stage4/break_even.csv",
+      "stage5/novelty_tests.json",
+      "stage8f/known_issues.md"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": ""
+  },
+  {
+    "number": 16,
+    "title": "Decision requested: approve a targeted utilization pilot",
+    "layout": "Closing decision with appendix references",
+    "copy": [
+      "Approve a limited pilot with contribution and service guardrails.",
+      "Review city economics and customer outcomes before expanding coverage.",
+      "Appendix references: Stage 3 business questions, Stage 4 unit economics, Stage 5 experiment and Stage 7 CFO memo."
+    ],
+    "sources": [
+      "output/pdf/zippto_cfo_memo.pdf",
+      "output/pdf/zippto_night_owl_final_report.pdf"
+    ],
+    "visual": {
+      "type": "text"
+    },
+    "speaker_notes": "All figures come from local analytical exports. No Power BI screenshots are included."
+  }
+]

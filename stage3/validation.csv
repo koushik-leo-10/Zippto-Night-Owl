@@ -1,0 +1,36 @@
+question,check,passed
+1,delivered row count,True
+2,Bengaluru gross,True
+2,Bengaluru refunds,True
+2,Bengaluru net,True
+2,Mumbai gross,True
+2,Mumbai refunds,True
+2,Mumbai net,True
+2,Gurugram gross,True
+2,Gurugram refunds,True
+2,Gurugram net,True
+2,Hyderabad gross,True
+2,Hyderabad refunds,True
+2,Hyderabad net,True
+3,night share,True
+4,Day AOV,True
+4,Night AOV,True
+5,Day on-time,True
+5,Night on-time,True
+6,Day margin/order,True
+6,Night margin/order,True
+7,Hyderabad margin/order,True
+7,Gurugram margin/order,True
+7,Mumbai margin/order,True
+7,Bengaluru margin/order,True
+8,repeat rate,True
+9,Day refund rate,True
+9,Night refund rate,True
+10,exact duplicates,True
+10,equivalent IDs,True
+10,all duplicates,True
+11,UTC suffix count,True
+12,control orders/user,True
+12,lift,True
+12,free_delivery orders/user,True
+12,lift,True

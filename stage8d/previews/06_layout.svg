@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#F2F5F8"/>
+<rect x="24" y="16" width="1392" height="80" rx="10" fill="#0A0F1E"/>
+<text x="44" y="50" font-family="Segoe UI,Arial" font-size="27" font-weight="bold" fill="white">Experiment and Growth</text>
+<text x="44" y="77" font-family="Segoe UI,Arial" font-size="15" fill="#C7D0DD">All assigned users  /  Lift: weeks 1–4 22.37% → weeks 5–8 7.46% · full-sample reference</text>
+<rect x="24.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="48.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Treatment users</text>
+<text x="48.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="258.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="270.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="282.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Control users</text>
+<text x="282.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="492.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="504.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="516.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night order lift</text>
+<text x="516.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="726.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="750.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Lift CI low</text>
+<text x="750.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="960.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="972.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="984.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Lift CI high</text>
+<text x="984.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="1194.0" y="112" width="222.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="1206.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="1218.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Holm p-value</text>
+<text x="1218.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="24" y="270.0" width="690" height="297.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36" y="283.0" width="4" height="22" rx="2" fill="#00C4B4"/>
+<text x="48" y="300.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night orders per assigned user · weekly</text>
+<text x="48" y="323.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">lineChart</text>
+<text x="48" y="347.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Treatment Night Orders per Assigned User, Control Night Orders per …</text>
+<rect x="726" y="270.0" width="690" height="297.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738" y="283.0" width="4" height="22" rx="2" fill="#FF5722"/>
+<text x="750" y="300.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Weekly night-order lift</text>
+<text x="750" y="323.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">lineChart</text>
+<text x="750" y="347.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Treatment vs Control Lift</text>
+<rect x="24" y="579.0" width="690" height="297.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36" y="592.0" width="4" height="22" rx="2" fill="#00C4B4"/>
+<text x="48" y="609.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night conversion by assigned group</text>
+<text x="48" y="632.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">clusteredColumnChart</text>
+<text x="48" y="656.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Conversion Rate</text>
+<rect x="726" y="579.0" width="690" height="297.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738" y="592.0" width="4" height="22" rx="2" fill="#FF5722"/>
+<text x="750" y="609.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Contribution per assigned user · INR</text>
+<text x="750" y="632.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">clusteredColumnChart</text>
+<text x="750" y="656.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Contribution Margin per Assigned User</text>
+<text x="24" y="896" font-family="Arial" font-size="11" fill="#475569">Layout preview · not a Power BI render</text></svg>

@@ -1,0 +1,2 @@
+Conversion Rate =
+DIVIDE([Users with at Least One Night Order], [Assigned Users by Group])

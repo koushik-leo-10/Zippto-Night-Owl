@@ -1,0 +1,2 @@
+Contribution Margin =
+IF([Operational Cost Scope Valid], [Net Revenue] - [Total Variable and Fixed Costs], BLANK())

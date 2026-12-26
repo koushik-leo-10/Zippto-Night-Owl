@@ -1,0 +1,2 @@
+Allocated Night Store Cost =
+COALESCE(SUM(FactFixedCostAllocation[AllocatedFixedCostINR]), 0)

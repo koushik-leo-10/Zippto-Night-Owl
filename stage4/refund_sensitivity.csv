@@ -1,0 +1,3 @@
+order_period,orders,refund_inr,margin_inr,assumed_revenue_reversal_inr,scenario_margin_inr,scenario_margin_per_order_inr
+Day,144383,-1503782.75,14030313.7592,-330832.205,13699481.5542,94.88292634312903
+Night,29343,-378998.28,-631513.4296,-83379.6216,-714893.0512,-24.363325195106157

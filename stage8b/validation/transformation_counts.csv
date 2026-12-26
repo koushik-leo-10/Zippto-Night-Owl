@@ -1,0 +1,19 @@
+step,before,expected_after,actual_after,status,reason
+exact_duplicate,340249,339116,339116,PASS,Stage 2 recorded flow arithmetic; dispositions are checked separately
+equivalent_order_id,339116,336547,336547,PASS,Stage 2 recorded flow arithmetic; dispositions are checked separately
+test,336547,335647,335647,PASS,Stage 2 recorded flow arithmetic; dispositions are checked separately
+cancelled,335647,326986,326986,PASS,Stage 2 recorded flow arithmetic; dispositions are checked separately
+split_refunds_to_separate_table,326986,316981,316981,PASS,Stage 2 recorded flow arithmetic; dispositions are checked separately
+ledger exact_duplicate,340249,1133,1133,PASS,Disjoint raw-row disposition
+ledger equivalent_order_id,340249,2569,2569,PASS,Disjoint raw-row disposition
+ledger test,340249,900,900,PASS,Disjoint raw-row disposition
+ledger cancelled,340249,8661,8661,PASS,Disjoint raw-row disposition
+ledger refund,340249,10005,10005,PASS,Disjoint raw-row disposition
+ledger delivered,340249,316981,316981,PASS,Disjoint raw-row disposition
+orders assignment left join,316981,316981,316981,PASS,No row loss or multiplication
+refund assignment left join,10005,10005,10005,PASS,Original refund rows preserved
+assignment customer left join,42000,42000,42000,PASS,Retain all assigned users
+hour cost left join,316981,316981,316981,PASS,One cost per order hour
+store-night grid,16,896,896,PASS,Enabled stores cross launch dates
+store-night count join,896,896,896,PASS,Left join retains zero-order nights
+hourly allocation slots,896,3584,3584,PASS,Four night hours per store-night

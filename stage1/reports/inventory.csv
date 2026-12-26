@@ -1,0 +1,8 @@
+﻿file,rows,columns
+cost_rider_by_hour.csv,24,2
+customers.csv,42000,3
+experiment_assignment.csv,42000,3
+orders.csv,340249,15
+riders.csv,240,2
+stores.csv,28,3
+cost_sheet.json,1,4

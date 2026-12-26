@@ -1,0 +1,15 @@
+{
+  "tables": 23,
+  "columns": 162,
+  "measures": 125,
+  "direct_visual_measures": 52,
+  "reachable_measures": 76,
+  "unreferenced_measures": 49,
+  "relationships": 24,
+  "multiple_active_paths": 0,
+  "visuals": 185,
+  "missing_alt_text_nontextbox": 0,
+  "semantic_model_unchanged": true,
+  "runtime_performance": "NOT RUN",
+  "rendering": "NOT RUN"
+}

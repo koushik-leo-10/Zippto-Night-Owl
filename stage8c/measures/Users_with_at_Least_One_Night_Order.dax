@@ -1,0 +1,2 @@
+Users with at Least One Night Order =
+IF([Experiment Scope Valid], [Night Customers], BLANK())

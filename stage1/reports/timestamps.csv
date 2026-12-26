@@ -1,0 +1,4 @@
+﻿file,column,nonmissing,parse_failures,min_parsed,max_parsed,ends_Z,note
+customers.csv,signup_date,42000,0,2025-06-30 00:00:00+00:00,2026-08-03 00:00:00+00:00,0,"UTC parser treats naive values as UTC here; ranges are diagnostic only, not IST conversion"
+experiment_assignment.csv,assigned_at,42000,0,2026-09-28 00:00:00+00:00,2026-09-28 00:00:00+00:00,0,"UTC parser treats naive values as UTC here; ranges are diagnostic only, not IST conversion"
+orders.csv,created_at,340249,0,2026-08-03 00:30:34+00:00,2026-11-23 04:33:26+00:00,102224,"UTC parser treats naive values as UTC here; ranges are diagnostic only, not IST conversion"

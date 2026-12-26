@@ -1,0 +1,52 @@
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+dashboard/.streamlit/secrets.toml
+*.pem
+*.key
+*.pfx
+credentials.json
+service-account*.json
+
+# Python & Virtual Environments
+.venv/
+venv/
+dashboard/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local / Temporary & Generated Artifacts
+tmp/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large Local Databases & Uncached Binary Exports
+*.sqlite
+*.sqlite3
+*.db
+*.abf
+*.pbix
+*.pbit
+
+# Power BI Local User State
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Optional: uncomment before pushing to a PUBLIC repository if source CSVs are restricted
+# stage1/original/orders.csv
+# stage1/original/customers.csv
+# stage1/original/experiment_assignment.csv
+# stage2/processed/orders.csv
+# stage2/processed/customers.csv
+# stage2/processed/experiment_assignment.csv
+# stage2/processed/refunds.csv
+# stage2/audit/row_disposition.csv

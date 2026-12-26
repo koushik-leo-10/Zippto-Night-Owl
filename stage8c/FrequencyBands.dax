@@ -1,0 +1,10 @@
+FrequencyBands =
+DATATABLE (
+    "Band", STRING, "MinOrders", INTEGER, "MaxOrders", INTEGER,
+    {
+        { "1", 1, 1 },
+        { "2–3", 2, 3 },
+        { "4–5", 4, 5 },
+        { "6+", 6, 2147483647 }
+    }
+)

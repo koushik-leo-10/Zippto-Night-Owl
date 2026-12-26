@@ -1,0 +1,186 @@
+﻿page,page_type,visual_id,type,title,x,y,width,height,tab_order,alt_text,fields,measures,tooltip
+Delivery Operations,Main,069822f5888e549a90c1,actionButton,Economics,392,100,180,42,4000,True,,,False
+Delivery Operations,Main,0d4d4db3d05558d080af,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Delivery Operations,Main,17608a726e9551e4b552,textbox,textbox,1094,148,322,104,15000,False,,,False
+Delivery Operations,Main,3169fc6241ff5f668ddf,cardVisual,Delivery minutes,375.0,264,339.0,110,17000,True,FactOrders.Average Delivery Duration,Average Delivery Duration,True
+Delivery Operations,Main,3502888380b758f2ae6a,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Delivery Operations,Main,3951277f040e55af86f6,clusteredColumnChart,On-time delivery by period,24,716.0,690,312.0,22000,True,DimTime.Period; FactOrders.On-Time Delivery Percentage,On-Time Delivery Percentage,True
+Delivery Operations,Main,395f291e39535cf8a140,cardVisual,Rider cost · INR,1077.0,264,339.0,110,19000,True,FactOrders.Rider Cost,Rider Cost,True
+Delivery Operations,Main,39fd320437d756109078,cardVisual,Refund rate,726.0,264,339.0,110,18000,True,FactOrders.Refund Rate,Refund Rate,True
+Delivery Operations,Main,3a6f6bd2ff715493a112,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Delivery Operations,Main,44871fc06d2e55afb385,lineChart,Scheduled rider cost by hour · INR,726,392.0,690,312.0,21000,True,DimTime.Hour; FactOrders.Scheduled Rider Cost per Order,Interactive Chart Title 44871fc06d2e55afb385; Scheduled Rider Cost per Order,True
+Delivery Operations,Main,45a9fed324025e41b8e4,actionButton,Operations,760,100,180,42,6000,True,,,False
+Delivery Operations,Main,476bffba085c5c1abeac,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Delivery Operations,Main,495bcb165ab4505a967d,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Delivery Operations,Main,5070cd6a69b152a78463,actionButton,Demand,208,100,180,42,3000,True,,,False
+Delivery Operations,Main,6683500d63d550f6aa60,clusteredBarChart,Refunded GMV share by city,726,716.0,690,312.0,23000,True,DimCity.City; FactOrders.Refund Rate,Refund Rate,True
+Delivery Operations,Main,9e7c39cbe5e45fec849b,actionButton,Back,1128,100,140,42,8000,True,,,False
+Delivery Operations,Main,becdc7e42cb55231af98,textbox,textbox,24,16,1392,80,1000,False,,,False
+Delivery Operations,Main,c62ca3d7c12258d69f84,clusteredBarChart,On-time delivery by city,24,392.0,690,312.0,20000,True,DimCity.City; FactOrders.On-Time Delivery Percentage,On-Time Delivery Percentage,True
+Delivery Operations,Main,cbf5ce47ceb559feb16e,actionButton,Customers,576,100,180,42,5000,True,,,False
+Delivery Operations,Main,da6ac2f84d35569b9f3e,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Delivery Operations,Main,ea61ca0fee3d5797857c,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Delivery Operations,Main,ed328dc4b36c56deb37c,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Delivery Operations,Main,f494607c9541501abaa8,cardVisual,On-time delivery,24.0,264,339.0,110,16000,True,FactOrders.On-Time Delivery Percentage,On-Time Delivery Percentage,True
+Customer Behaviour,Main,0ac74239a89355e699fc,actionButton,Economics,392,100,180,42,4000,True,,,False
+Customer Behaviour,Main,3243742fd9ab5cb7b107,cardVisual,Night repeat,726.0,264,339.0,110,18000,True,FactOrders.Night Repeat Rate,Night Repeat Rate,True
+Customer Behaviour,Main,34625e988bb85733a20c,actionButton,Operations,760,100,180,42,6000,True,,,False
+Customer Behaviour,Main,476cc9f7deba5b4383bc,textbox,textbox,24,16,1392,80,1000,False,,,False
+Customer Behaviour,Main,47a67c886d5d5f08a4f2,actionButton,Customers,576,100,180,42,5000,True,,,False
+Customer Behaviour,Main,4ec8b7c527715bb3ac7b,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Customer Behaviour,Main,4f9af64b0ab1546d8613,clusteredBarChart,Night customers by city,726,716.0,690,312.0,23000,True,DimCity.City; FactOrders.Night Customers,Night Customers,True
+Customer Behaviour,Main,56273b4c0fcf5fa6a9ea,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Customer Behaviour,Main,58e0a1ce7b7f53528fec,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Customer Behaviour,Main,75d09e916b11530dba9a,actionButton,Back,1128,100,140,42,8000,True,,,False
+Customer Behaviour,Main,7bd6607cef0451d3bfed,cardVisual,Night customers,375.0,264,339.0,110,17000,True,FactOrders.Night Customers,Night Customers,True
+Customer Behaviour,Main,93fa954d7cdc57a897b0,lineChart,Active buyers by signup month,24,716.0,690,312.0,22000,True,DimCustomer.SignupMonth; FactOrders.Unique Customers,Interactive Chart Title 93fa954d7cdc57a897b0; Unique Customers,True
+Customer Behaviour,Main,96c4bc7a9f4250d996c2,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Customer Behaviour,Main,98c32a2e12f75608ad5b,clusteredBarChart,Customers by period behaviour,726,392.0,690,312.0,21000,True,CustomerPeriodSegments.Segment; FactOrders.Customers by Period Segment,Customers by Period Segment,True
+Customer Behaviour,Main,a36b6e15218953ac8845,cardVisual,Unique customers,24.0,264,339.0,110,16000,True,FactOrders.Unique Customers,Unique Customers,True
+Customer Behaviour,Main,af44d35b1ffd5610a601,textbox,textbox,1094,148,322,104,15000,False,,,False
+Customer Behaviour,Main,c8b345b8f0a059199882,cardVisual,Orders / customer,1077.0,264,339.0,110,19000,True,FactOrders.Average Orders per Customer,Average Orders per Customer,True
+Customer Behaviour,Main,d5f7687755ea5ad1a4f2,actionButton,Demand,208,100,180,42,3000,True,,,False
+Customer Behaviour,Main,d70768ff88bd52048013,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Customer Behaviour,Main,d8c64d8c67595d5ba599,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Customer Behaviour,Main,e281b9bfd18c5f8e922e,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Customer Behaviour,Main,ebc9f2179332588baa7c,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Customer Behaviour,Main,fa9b0f40a0405a4dbda9,clusteredBarChart,Customers by order frequency,24,392.0,690,312.0,20000,True,FrequencyBands.Band; FactOrders.Customers in Frequency Segment,Customers in Frequency Segment,True
+Customer behaviour tooltip,Tooltip,0d65a0fb576259a8834a,cardVisual,Unique Customers,12,94,148,170,2000,True,FactOrders.Unique Customers,Unique Customers,False
+Customer behaviour tooltip,Tooltip,664b2d5bc34f5555896d,textbox,textbox,12,8,456,78,1000,False,,,False
+Customer behaviour tooltip,Tooltip,cde480ff9bcc5fa283c6,cardVisual,Night Customers,166,94,148,170,3000,True,FactOrders.Night Customers,Night Customers,False
+Customer behaviour tooltip,Tooltip,e477248fe866589580c5,cardVisual,Night Repeat Rate,320,94,148,170,4000,True,FactOrders.Night Repeat Rate,Night Repeat Rate,False
+Experiment and Growth,Main,0da2f060e0b7579aae35,cardVisual,Control users,258.0,264,222.0,110,17000,True,FactOrders.Control Assigned Users,Control Assigned Users,True
+Experiment and Growth,Main,1013fc0a05425dfbbf10,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Experiment and Growth,Main,2075fffa69fc50c3b876,cardVisual,Holm-adjusted p,1194.0,264,222.0,110,21000,True,FactOrders.Night Orders Holm P,Night Orders Holm P,True
+Experiment and Growth,Main,299291ff08c55daa8d20,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Experiment and Growth,Main,2bb4cf727d305bf8977d,cardVisual,95% lift · low,726.0,264,222.0,110,19000,True,FactOrders.Night Orders Lift CI Low,Night Orders Lift CI Low,True
+Experiment and Growth,Main,35b389543f9e5e85b555,actionButton,Operations,760,100,180,42,6000,True,,,False
+Experiment and Growth,Main,362d554245a75bc795fa,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Experiment and Growth,Main,3a89773a9a6a5a32b24e,slicer,Experiment group,1094,148,322,104,15000,True,DimExperiment.experiment_group,,False
+Experiment and Growth,Main,3e9523be2c0d550d8a56,lineChart,Weekly night-order lift,726,422.0,690,297.0,23000,True,DimDate.WeekSinceLaunch; FactOrders.Treatment vs Control Lift,Interactive Chart Title 3e9523be2c0d550d8a56; Treatment vs Control Lift,True
+Experiment and Growth,Main,4fb00319f47b587ca2a5,actionButton,Economics,392,100,180,42,4000,True,,,False
+Experiment and Growth,Main,5d6a55f15fa452ed8b95,cardVisual,Treatment users,24.0,264,222.0,110,16000,True,FactOrders.Treatment Assigned Users,Treatment Assigned Users,True
+Experiment and Growth,Main,6e79c3d1ea1d5edb94e7,actionButton,Back,1128,100,140,42,8000,True,,,False
+Experiment and Growth,Main,6f2e97f4a8f85adc9623,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Experiment and Growth,Main,73b962b1dca656a995bf,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Experiment and Growth,Main,7a21575bdf2152fb847d,clusteredColumnChart,Contribution per assigned user · INR,726,731.0,690,297.0,25000,True,DimExperiment.experiment_group; FactOrders.Contribution Margin per Assigned User,Contribution Margin per Assigned User,True
+Experiment and Growth,Main,813b370569e35368bf3a,actionButton,Customers,576,100,180,42,5000,True,,,False
+Experiment and Growth,Main,8f6221ce32de57c4b119,cardVisual,95% lift · high,960.0,264,222.0,110,20000,True,FactOrders.Night Orders Lift CI High,Night Orders Lift CI High,True
+Experiment and Growth,Main,913b6bf8b54a555db067,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Experiment and Growth,Main,bbdcd2b922ab5cb1b3e1,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Experiment and Growth,Main,c07c68706d2c545cbde4,cardVisual,Night order lift,492.0,264,222.0,110,18000,True,FactOrders.Treatment vs Control Lift,Treatment vs Control Lift,True
+Experiment and Growth,Main,cd364924b23851a28a9a,actionButton,Demand,208,100,180,42,3000,True,,,False
+Experiment and Growth,Main,e5ec09dccb4e55409fb3,clusteredColumnChart,Night conversion by assigned group,24,731.0,690,297.0,24000,True,DimExperiment.experiment_group; FactOrders.Conversion Rate,Conversion Rate,True
+Experiment and Growth,Main,e7fd13d48a40523aa2eb,textbox,textbox,24,16,1392,80,1000,False,,,False
+Experiment and Growth,Main,e846227f34a3527a8165,lineChart,Night orders per assigned user · weekly,24,422.0,690,297.0,22000,True,DimDate.WeekSinceLaunch; FactOrders.Treatment Night Orders per Assigned User; FactOrders.Control Night Orders per Assigned User,Control Night Orders per Assigned User; Interactive Chart Title e846227f34a3527a8165; Treatment Night Orders per Assigned User,True
+Experiment and Growth,Main,f0d540bac10359678a3b,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Night and Day tooltip,Tooltip,0ac8c7a5f9d55e9abdfd,cardVisual,Delivered Orders,12,94,148,170,2000,True,FactOrders.Delivered Orders,Delivered Orders,False
+Night and Day tooltip,Tooltip,188e36ffb76c50e99669,cardVisual,Average Order Value,166,94,148,170,3000,True,FactOrders.Average Order Value,Average Order Value,False
+Night and Day tooltip,Tooltip,2225cf01991452ddbce1,cardVisual,Contribution Margin per Order,320,94,148,170,4000,True,FactOrders.Contribution Margin per Order,Contribution Margin per Order,False
+Night and Day tooltip,Tooltip,b11a08d483735eb28343,textbox,textbox,12,8,456,78,1000,False,,,False
+Delivery performance tooltip,Tooltip,5065d7a64d955af7ac3e,cardVisual,Refund Rate,320,94,148,170,4000,True,FactOrders.Refund Rate,Refund Rate,False
+Delivery performance tooltip,Tooltip,60b5c4c8924c5706bd88,cardVisual,Average Delivery Duration,166,94,148,170,3000,True,FactOrders.Average Delivery Duration,Average Delivery Duration,False
+Delivery performance tooltip,Tooltip,7ee3d3dd037b56e28017,textbox,textbox,12,8,456,78,1000,False,,,False
+Delivery performance tooltip,Tooltip,cdeeb51502025ad18a34,cardVisual,On-Time Delivery Percentage,12,94,148,170,2000,True,FactOrders.On-Time Delivery Percentage,On-Time Delivery Percentage,False
+Demand and Revenue,Main,04207f33e4815326a133,cardVisual,Orders / customer,960.0,264,456.0,110,18000,True,FactOrders.Average Orders per Customer,Average Orders per Customer,True
+Demand and Revenue,Main,06e39fe3377a5efa94d4,clusteredBarChart,AOV by city · INR,492,716,456,312,23000,True,DimCity.City; FactOrders.Average Order Value,Average Order Value,True
+Demand and Revenue,Main,0b74c4123ba856ad9864,actionButton,Economics,392,100,180,42,4000,True,,,False
+Demand and Revenue,Main,1b5106ba6131522bab8f,textbox,textbox,1094,148,322,104,15000,False,,,False
+Demand and Revenue,Main,2ab05e9dfdd65fd283c4,clusteredBarChart,Order share by period,492,392,456,312,20000,True,DimTime.Period; FactOrders.Order Share by Period,Order Share by Period,True
+Demand and Revenue,Main,44a9563225ba572a8520,cardVisual,Active customers,492.0,264,456.0,110,17000,True,FactOrders.Unique Customers,Unique Customers,True
+Demand and Revenue,Main,479d6a5f295b5287906e,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Demand and Revenue,Main,4a0447ebb3485c0cb9fb,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Demand and Revenue,Main,5d81c0244be65c8e8f18,clusteredColumnChart,Orders by IST hour,24,392,456,312,19000,True,DimTime.Hour; FactOrders.Delivered Orders,Delivered Orders,True
+Demand and Revenue,Main,64df02fc5b755ee5bce7,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Demand and Revenue,Main,799c7b301b955a348449,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Demand and Revenue,Main,7c07100c75cf59719c9a,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Demand and Revenue,Main,7e5812b128d95db7bf89,lineChart,Weekly delivered orders,960,392,456,312,21000,True,DimDate.WeekSinceLaunch; FactOrders.Delivered Orders,Delivered Orders; Interactive Chart Title 7e5812b128d95db7bf89,True
+Demand and Revenue,Main,96468901c6105c2185dc,cardVisual,Night order share,24.0,264,456.0,110,16000,True,FactOrders.Night Order Share,Night Order Share,True
+Demand and Revenue,Main,972db7a1dff55fdc8f5c,actionButton,Operations,760,100,180,42,6000,True,,,False
+Demand and Revenue,Main,b6b640ac7746536a9f81,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Demand and Revenue,Main,bff808c0087a5e19b01a,actionButton,Customers,576,100,180,42,5000,True,,,False
+Demand and Revenue,Main,ccf05962acdf58eb9abc,clusteredColumnChart,Net revenue by period · INR,960,716,456,312,24000,True,DimTime.Period; FactOrders.Net Revenue,Net Revenue,True
+Demand and Revenue,Main,d2222635bdab53df9085,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Demand and Revenue,Main,da7d7927fe97591ebf66,clusteredBarChart,Gross GMV by city · INR,24,716,456,312,22000,True,DimCity.City; FactOrders.Gross Merchandise Value,Gross Merchandise Value,True
+Demand and Revenue,Main,e3ab8e2128f950dba126,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Demand and Revenue,Main,f11b5c5578ae5bfea569,textbox,textbox,24,16,1392,80,1000,False,,,False
+Demand and Revenue,Main,f2c44bbc72935e2b819f,actionButton,Demand,208,100,180,42,3000,True,,,False
+Demand and Revenue,Main,f2e2cb47ae625fd1a1d8,actionButton,Back,1128,100,140,42,8000,True,,,False
+Hourly profitability tooltip,Tooltip,26cc3b1a6c1a5578b6f0,cardVisual,Contribution Margin,166,94,148,170,3000,True,FactOrders.Contribution Margin,Contribution Margin,False
+Hourly profitability tooltip,Tooltip,b17bf361103953d1bb64,cardVisual,Rider Cost,320,94,148,170,4000,True,FactOrders.Rider Cost,Rider Cost,False
+Hourly profitability tooltip,Tooltip,be9db81538a55bd08ce9,cardVisual,Delivered Orders,12,94,148,170,2000,True,FactOrders.Delivered Orders,Delivered Orders,False
+Hourly profitability tooltip,Tooltip,ef7b341b90035f65a9e5,textbox,textbox,12,8,456,78,1000,False,,,False
+Unit Economics,Main,00c562b97b8e5a9ebca2,cardVisual,Additional orders,1077.0,264,339.0,110,19000,True,FactOrders.Additional Night Orders to Break Even,Additional Night Orders to Break Even,True
+Unit Economics,Main,0c60b24b70055595acd8,actionButton,Demand,208,100,180,42,3000,True,,,False
+Unit Economics,Main,16b9ced9c6995e318e2b,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Unit Economics,Main,17eae18715045410addf,cardVisual,Break-even night orders,726.0,264,339.0,110,18000,True,FactOrders.Break-even Night Orders,Break-even Night Orders,True
+Unit Economics,Main,1e0ee43aa89c57eca99a,actionButton,Customers,576,100,180,42,5000,True,,,False
+Unit Economics,Main,2249638df4955fa79d08,clusteredBarChart,Night margin per order by city · INR,726,392.0,690,312.0,21000,True,DimCity.City; FactOrders.Night Margin per Order,Night Margin per Order,True
+Unit Economics,Main,29f90365d65555f5b274,waterfallChart,Revenue to contribution · INR,24,392.0,690,312.0,20000,True,CostBridge.Step; FactOrders.Waterfall Amount,Waterfall Amount,True
+Unit Economics,Main,4a9a231ce9b9521daf1c,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Unit Economics,Main,527a74f3297250a99148,actionButton,Operations,760,100,180,42,6000,True,,,False
+Unit Economics,Main,52fb3a0b199c55579a30,actionButton,Back,1128,100,140,42,8000,True,,,False
+Unit Economics,Main,7e83f588884f5008a5ab,cardVisual,Night margin · INR,24.0,264,339.0,110,16000,True,FactOrders.Night Contribution Margin,Night Contribution Margin,True
+Unit Economics,Main,821dd016adf85f878f03,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Unit Economics,Main,90dc061ea3a1529eabb1,textbox,textbox,24,16,1392,80,1000,False,,,False
+Unit Economics,Main,933b13526fc751bb8725,actionButton,Economics,392,100,180,42,4000,True,,,False
+Unit Economics,Main,be5f83bba38a54ac9f45,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Unit Economics,Main,c30425fb19fb5e90af97,cardVisual,Fixed night cost · INR,375.0,264,339.0,110,17000,True,FactOrders.Night Store Cost,Night Store Cost,True
+Unit Economics,Main,c5536c1ede69590d9950,clusteredBarChart,Contribution by hour band · INR,24,716.0,690,312.0,22000,True,DimTime.HourBand; FactOrders.Contribution Margin,Contribution Margin; Interactive Margin Color,True
+Unit Economics,Main,cd339a8cccd95baf9fa9,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Unit Economics,Main,cde6994b1b1c59ee9c08,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Unit Economics,Main,cf1e18ac78a35e11b60f,clusteredColumnChart,Night and Day margin · INR,726,716.0,690,312.0,23000,True,DimTime.Period; FactOrders.Contribution Margin,Contribution Margin; Interactive Margin Color,True
+Unit Economics,Main,e75b9ae983c65edebd71,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Unit Economics,Main,f79ed5adf1b95a79b4de,textbox,textbox,1094,148,322,104,15000,False,,,False
+Unit Economics,Main,fe960510dd065b9b8be2,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Experiment outcomes tooltip,Tooltip,50560773363257028f35,cardVisual,Assigned Users by Group,12,94,148,170,2000,True,FactOrders.Assigned Users by Group,Assigned Users by Group,False
+Experiment outcomes tooltip,Tooltip,5f8cb395e0bc5af09e10,cardVisual,Conversion Rate,166,94,148,170,3000,True,FactOrders.Conversion Rate,Conversion Rate,False
+Experiment outcomes tooltip,Tooltip,6305c16479fa5ad3b37e,textbox,textbox,12,8,456,78,1000,False,,,False
+Experiment outcomes tooltip,Tooltip,bdab65c838fe50f6a00d,cardVisual,Night Orders per Assigned User,320,94,148,170,4000,True,FactOrders.Night Orders per Assigned User,Night Orders per Assigned User,False
+Executive Overview,Main,003c42baf2965fc09a25,textbox,textbox,1094,148,322,104,15000,False,,,False
+Executive Overview,Main,03e98cdfc7145e1185f8,slicer,City,24,148,205,104,10000,True,DimCity.City,,False
+Executive Overview,Main,13cf4860707a5eb7b2e9,actionButton,Operations,760,100,180,42,6000,True,,,False
+Executive Overview,Main,1aa34c7fb3ff58cc9f9b,slicer,Date range,241,148,265,104,11000,True,DimDate.Date,,False
+Executive Overview,Main,1e7e3779a9315378a032,cardVisual,On-time delivery,1194.0,264,222.0,110,21000,True,FactOrders.On-Time Delivery Percentage,On-Time Delivery Percentage,True
+Executive Overview,Main,1f1a677d11a85d8aa56e,actionButton,Demand,208,100,180,42,3000,True,,,False
+Executive Overview,Main,242a219bdd6b52c9b055,slicer,Hour,720,148,180,104,13000,True,DimTime.Hour,,False
+Executive Overview,Main,264cf94c127b559faf5f,cardVisual,Net GMV · INR,258.0,264,222.0,110,17000,True,FactOrders.Net GMV,Net GMV,True
+Executive Overview,Main,34ad390e7d1b59da831a,tableEx,City performance · launch scope,476,716,940,312,25000,True,DimCity.City; FactOrders.Delivered Orders; FactOrders.Net GMV; FactOrders.Contribution Margin; FactOrders.Contribution Margin per Order,Contribution Margin; Contribution Margin per Order; Delivered Orders; Net GMV,True
+Executive Overview,Main,45f6463c34b15f04b44b,clusteredColumnChart,Margin per order by period · INR,24,392,440,312,22000,True,DimTime.Period; FactOrders.Contribution Margin per Order,Contribution Margin per Order; Interactive Margin Color,True
+Executive Overview,Main,4df8626e1a7957bdabe9,cardVisual,Margin / order · INR,726.0,264,222.0,110,19000,True,FactOrders.Contribution Margin per Order,Contribution Margin per Order,True
+Executive Overview,Main,53d99735a7475fefaeb4,textbox,textbox,24,716,440,171,24000,False,,,False
+Executive Overview,Main,6391b307e030517ca0bd,cardVisual,Delivered orders,24.0,264,222.0,110,16000,True,FactOrders.Delivered Orders,Delivered Orders,True
+Executive Overview,Main,663ea8d9c4e05ce0bed2,textbox,textbox,24,16,1392,80,1000,False,,,False
+Executive Overview,Main,75150b2a8db5525a8dc7,cardVisual,Night − Day AOV · INR,24,893,214,135,26000,True,FactOrders.Night vs Day AOV Difference,Night vs Day AOV Difference,False
+Executive Overview,Main,80cdfb6a17795d57a0af,actionButton,Experiment,944,100,180,42,7000,True,,,False
+Executive Overview,Main,926b5e883b975a159c59,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Executive Overview,Main,97f3de9d5f3253749a70,actionButton,Economics,392,100,180,42,4000,True,,,False
+Executive Overview,Main,a6613c174045512da938,slicer,Night or Day,912,148,170,104,14000,True,DimTime.Period,,False
+Executive Overview,Main,a7fafcd95b2859b182bb,cardVisual,Night − Day margin/order,244,893,214,135,27000,True,FactOrders.Night vs Day Margin per Order Difference,Night vs Day Margin per Order Difference,False
+Executive Overview,Main,b055571742d558179310,slicer,Week,518,148,190,104,12000,True,DimDate.WeekSinceLaunch,,False
+Executive Overview,Main,c2bee4b326665aa0915f,actionButton,Reset filters,1272,100,140,42,9000,True,,,False
+Executive Overview,Main,c854d3b11a8d56c9aa4e,cardVisual,Night repeat,960.0,264,222.0,110,20000,True,FactOrders.Night Repeat Rate,Night Repeat Rate,True
+Executive Overview,Main,cea107b3dcb259f9957b,actionButton,Customers,576,100,180,42,5000,True,,,False
+Executive Overview,Main,d1aaca0927b65ae8ba7b,lineChart,Weekly contribution · INR,476,392,940,312,23000,True,DimDate.WeekSinceLaunch; FactOrders.Contribution Margin,Contribution Margin; Interactive Chart Title d1aaca0927b65ae8ba7b,True
+Executive Overview,Main,dffabca78dde585ea595,actionButton,Back,1128,100,140,42,8000,True,,,False
+Executive Overview,Main,f44d66c7c6ca5ea8b91d,cardVisual,AOV · INR,492.0,264,222.0,110,18000,True,FactOrders.Average Order Value,Average Order Value,True
+Store detail,Drillthrough,03dfe143f15f55bcbc6e,actionButton,Back,212,100,180,42,3000,True,,,False
+Store detail,Drillthrough,2669cba418d25e1f98cd,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+Store detail,Drillthrough,4d0e1eedb1795d4e9f57,cardVisual,Contribution Margin per Order,1074,160,336,100,7000,True,FactOrders.Contribution Margin per Order,Contribution Margin per Order,False
+Store detail,Drillthrough,6bd12cf9bbb25b17a480,textbox,textbox,24,12,1392,80,1000,False,,,False
+Store detail,Drillthrough,a5cb542871415f3c87c1,tableEx,Daily and hourly detail · INR,24,284,1392,584,8000,True,DimDate.Date; DimTime.Hour; FactOrders.Delivered Orders; FactOrders.Net GMV; FactOrders.Rider Cost; FactOrders.Night Store Cost; FactOrders.Contribution Margin; FactOrders.On-Time Delivery Percentage,Contribution Margin; Delivered Orders; Net GMV; Night Store Cost; On-Time Delivery Percentage; Rider Cost,False
+Store detail,Drillthrough,d964f4ca91cc5598ad89,cardVisual,Contribution Margin,724,160,336,100,6000,True,FactOrders.Contribution Margin,Contribution Margin,False
+Store detail,Drillthrough,de5258b0f46951acbee6,cardVisual,Delivered Orders,24,160,336,100,4000,True,FactOrders.Delivered Orders,Delivered Orders,False
+Store detail,Drillthrough,e13506d903f05604b9a7,cardVisual,Net GMV,374,160,336,100,5000,True,FactOrders.Net GMV,Net GMV,False
+City detail,Drillthrough,3027a60378c35621a02c,actionButton,Home · Overview,24,100,180,42,2000,True,,,False
+City detail,Drillthrough,53649938df9656cbbb2a,textbox,textbox,24,12,1392,80,1000,False,,,False
+City detail,Drillthrough,81202f5af1645bd29b4f,cardVisual,Contribution Margin per Order,1074,160,336,100,7000,True,FactOrders.Contribution Margin per Order,Contribution Margin per Order,False
+City detail,Drillthrough,adbee8433faf559eb79e,cardVisual,Net GMV,374,160,336,100,5000,True,FactOrders.Net GMV,Net GMV,False
+City detail,Drillthrough,b175d6d324b8562d89bc,tableEx,Store performance · right-click a store for detail,24,284,1392,584,8000,True,DimStore.store_id; FactOrders.Interactive City Store Delivered Orders; FactOrders.Interactive City Store Net GMV; FactOrders.Interactive City Store Contribution Margin; FactOrders.Interactive City Store Contribution Margin per Order; FactOrders.Interactive City Store On-Time Delivery Percentage,Interactive City Store Contribution Margin; Interactive City Store Contribution Margin per Order; Interactive City Store Delivered Orders; Interactive City Store Net GMV; Interactive City Store On-Time Delivery Percentage,False
+City detail,Drillthrough,c10a3f76ec9655409ea4,actionButton,Back,212,100,180,42,3000,True,,,False
+City detail,Drillthrough,d5b2de93b3325430b43c,cardVisual,Delivered Orders,24,160,336,100,4000,True,FactOrders.Delivered Orders,Delivered Orders,False
+City detail,Drillthrough,dbbcd263d5ec503f82d1,cardVisual,Contribution Margin,724,160,336,100,6000,True,FactOrders.Contribution Margin,Contribution Margin,False
+City performance tooltip,Tooltip,411682d13fb354e688f1,cardVisual,Contribution Margin per Order,320,94,148,170,4000,True,FactOrders.Contribution Margin per Order,Contribution Margin per Order,False
+City performance tooltip,Tooltip,b46a6217cbf558e7b95a,textbox,textbox,12,8,456,78,1000,False,,,False
+City performance tooltip,Tooltip,cefdb76e9398509b8db0,cardVisual,Net GMV,166,94,148,170,3000,True,FactOrders.Net GMV,Net GMV,False
+City performance tooltip,Tooltip,d004589104115cd2bf89,cardVisual,Delivered Orders,12,94,148,170,2000,True,FactOrders.Delivered Orders,Delivered Orders,False

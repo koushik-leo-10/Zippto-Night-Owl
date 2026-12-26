@@ -1,0 +1,2 @@
+Night Order Share =
+DIVIDE([Night Orders], [Delivered Orders])

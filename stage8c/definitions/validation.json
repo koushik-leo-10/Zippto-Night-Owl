@@ -1,0 +1,26 @@
+[
+  [
+    "Eligible Store Nights",
+    "COALESCE(COUNTROWS(FactStoreNightCost), 0)",
+    "#,0",
+    "Eligible footprint count; date, city and store filters apply. Hour filters do not change the footprint."
+  ],
+  [
+    "Zero Order Store Nights",
+    "CALCULATE([Eligible Store Nights], KEEPFILTERS(FactStoreNightCost[ZeroOrder] = TRUE()))",
+    "#,0",
+    "Eligible store-nights with no night orders."
+  ],
+  [
+    "Assigned Users without Orders",
+    "IF([Experiment Scope Valid], COALESCE(COUNTROWS(EXCEPT(VALUES(FactAssignment[customer_id]), CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())))), 0), BLANK())",
+    "#,0",
+    "Assigned users with no orders in the selected launch scope."
+  ],
+  [
+    "Duplicate Order IDs in Cleaned Data",
+    "CALCULATE(COUNTROWS(FactOrders) - DISTINCTCOUNT(FactOrders[order_id]), REMOVEFILTERS())",
+    "#,0",
+    "Global cleaned-order duplicate ID check, ignoring report filters."
+  ]
+]

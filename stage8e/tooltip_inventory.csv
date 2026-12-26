@@ -1,0 +1,53 @@
+﻿page,visual_id,visual_type,tooltip_page
+Delivery Operations,3169fc6241ff5f668ddf,cardVisual,Delivery performance tooltip
+Delivery Operations,3951277f040e55af86f6,clusteredColumnChart,Delivery performance tooltip
+Delivery Operations,395f291e39535cf8a140,cardVisual,Delivery performance tooltip
+Delivery Operations,39fd320437d756109078,cardVisual,Delivery performance tooltip
+Delivery Operations,44871fc06d2e55afb385,lineChart,Hourly profitability tooltip
+Delivery Operations,6683500d63d550f6aa60,clusteredBarChart,City performance tooltip
+Delivery Operations,c62ca3d7c12258d69f84,clusteredBarChart,City performance tooltip
+Delivery Operations,f494607c9541501abaa8,cardVisual,Delivery performance tooltip
+Customer Behaviour,3243742fd9ab5cb7b107,cardVisual,Customer behaviour tooltip
+Customer Behaviour,4f9af64b0ab1546d8613,clusteredBarChart,City performance tooltip
+Customer Behaviour,7bd6607cef0451d3bfed,cardVisual,Customer behaviour tooltip
+Customer Behaviour,93fa954d7cdc57a897b0,lineChart,Customer behaviour tooltip
+Customer Behaviour,98c32a2e12f75608ad5b,clusteredBarChart,Customer behaviour tooltip
+Customer Behaviour,a36b6e15218953ac8845,cardVisual,Customer behaviour tooltip
+Customer Behaviour,c8b345b8f0a059199882,cardVisual,Customer behaviour tooltip
+Customer Behaviour,fa9b0f40a0405a4dbda9,clusteredBarChart,Customer behaviour tooltip
+Experiment and Growth,0da2f060e0b7579aae35,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,2075fffa69fc50c3b876,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,2bb4cf727d305bf8977d,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,3e9523be2c0d550d8a56,lineChart,Experiment outcomes tooltip
+Experiment and Growth,5d6a55f15fa452ed8b95,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,7a21575bdf2152fb847d,clusteredColumnChart,Experiment outcomes tooltip
+Experiment and Growth,8f6221ce32de57c4b119,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,c07c68706d2c545cbde4,cardVisual,Experiment outcomes tooltip
+Experiment and Growth,e5ec09dccb4e55409fb3,clusteredColumnChart,Experiment outcomes tooltip
+Experiment and Growth,e846227f34a3527a8165,lineChart,Experiment outcomes tooltip
+Demand and Revenue,04207f33e4815326a133,cardVisual,Night and Day tooltip
+Demand and Revenue,06e39fe3377a5efa94d4,clusteredBarChart,City performance tooltip
+Demand and Revenue,2ab05e9dfdd65fd283c4,clusteredBarChart,Night and Day tooltip
+Demand and Revenue,44a9563225ba572a8520,cardVisual,Night and Day tooltip
+Demand and Revenue,5d81c0244be65c8e8f18,clusteredColumnChart,Hourly profitability tooltip
+Demand and Revenue,7e5812b128d95db7bf89,lineChart,Night and Day tooltip
+Demand and Revenue,96468901c6105c2185dc,cardVisual,Night and Day tooltip
+Demand and Revenue,ccf05962acdf58eb9abc,clusteredColumnChart,Night and Day tooltip
+Demand and Revenue,da7d7927fe97591ebf66,clusteredBarChart,City performance tooltip
+Unit Economics,00c562b97b8e5a9ebca2,cardVisual,Hourly profitability tooltip
+Unit Economics,17eae18715045410addf,cardVisual,Hourly profitability tooltip
+Unit Economics,2249638df4955fa79d08,clusteredBarChart,City performance tooltip
+Unit Economics,29f90365d65555f5b274,waterfallChart,Hourly profitability tooltip
+Unit Economics,7e83f588884f5008a5ab,cardVisual,Hourly profitability tooltip
+Unit Economics,c30425fb19fb5e90af97,cardVisual,Hourly profitability tooltip
+Unit Economics,c5536c1ede69590d9950,clusteredBarChart,Hourly profitability tooltip
+Unit Economics,cf1e18ac78a35e11b60f,clusteredColumnChart,Hourly profitability tooltip
+Executive Overview,1e7e3779a9315378a032,cardVisual,Night and Day tooltip
+Executive Overview,264cf94c127b559faf5f,cardVisual,Night and Day tooltip
+Executive Overview,34ad390e7d1b59da831a,tableEx,City performance tooltip
+Executive Overview,45f6463c34b15f04b44b,clusteredColumnChart,Night and Day tooltip
+Executive Overview,4df8626e1a7957bdabe9,cardVisual,Night and Day tooltip
+Executive Overview,6391b307e030517ca0bd,cardVisual,Night and Day tooltip
+Executive Overview,c854d3b11a8d56c9aa4e,cardVisual,Night and Day tooltip
+Executive Overview,d1aaca0927b65ae8ba7b,lineChart,Night and Day tooltip
+Executive Overview,f44d66c7c6ca5ea8b91d,cardVisual,Night and Day tooltip

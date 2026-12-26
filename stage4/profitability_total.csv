@@ -1,0 +1,2 @@
+scope,orders,gmv_inr,refund_inr,net_gmv_inr,discount_inr,sales_inr,platform_inr,fee_inr,revenue_inr,rider_inr,packaging_inr,fixed_inr,margin_inr,variable_margin_inr,revenue_per_order_inr,cost_per_order_inr,margin_per_order_inr
+all,173726,97003805.44,-1882781.03,95121024.41,2011185.76,94992619.68,20898376.3296,2505470.0,23403846.3296,6728164.0,1216082.0,2060800.0,13398800.3296,15459600.3296,134.717005,57.590954,77.126051

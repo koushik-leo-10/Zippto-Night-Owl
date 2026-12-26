@@ -1,0 +1,2 @@
+Night Orders by Experiment Group =
+IF([Experiment Scope Valid], [Night Orders], BLANK())

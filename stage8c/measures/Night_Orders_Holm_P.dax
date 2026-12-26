@@ -1,0 +1,2 @@
+Night Orders Holm P =
+IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[holm_p]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())

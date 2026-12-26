@@ -1,0 +1,42 @@
+[
+  {
+    "item": "README.md",
+    "status": "PASS"
+  },
+  {
+    "item": "cost_rider_by_hour.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "cost_sheet.json",
+    "status": "PASS"
+  },
+  {
+    "item": "customers.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "experiment_assignment.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "orders.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "questions.md",
+    "status": "PASS"
+  },
+  {
+    "item": "riders.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "stores.csv",
+    "status": "PASS"
+  },
+  {
+    "item": "Brief extracted text",
+    "status": "PASS"
+  }
+]

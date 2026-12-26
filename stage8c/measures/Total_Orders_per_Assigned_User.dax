@@ -1,0 +1,2 @@
+Total Orders per Assigned User =
+IF([Experiment Scope Valid], DIVIDE([Delivered Orders], [Assigned Users by Group]), BLANK())

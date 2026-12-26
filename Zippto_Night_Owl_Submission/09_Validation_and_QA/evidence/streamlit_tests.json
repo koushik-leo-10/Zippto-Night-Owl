@@ -1,0 +1,5 @@
+{
+  "scope": "Streamlit automated tests on temporary copy",
+  "exit_code": 0,
+  "summary": "test_empty_and_overhead (test_metrics.DashboardTests.test_empty_and_overhead) ... ok\ntest_experiment_includes_zero_order_users (test_metrics.DashboardTests.test_experiment_includes_zero_order_users) ... ok\ntest_full_launch_reconciles (test_metrics.DashboardTests.test_full_launch_reconciles) ... ok\ntest_grouped_totals (test_metrics.DashboardTests.test_grouped_totals) ... ok\ntest_no_group_filter_leak (test_metrics.DashboardTests.test_no_group_filter_leak) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 19.768s\n\nOK"
+}

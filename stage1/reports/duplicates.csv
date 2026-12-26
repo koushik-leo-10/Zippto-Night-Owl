@@ -1,0 +1,8 @@
+﻿file,full_row_duplicates,rows_in_duplicate_sets,candidate_key,duplicate_key_rows,null_key_rows
+cost_rider_by_hour.csv,0,0,hour,0.0,0.0
+customers.csv,0,0,customer_id,0.0,0.0
+experiment_assignment.csv,0,0,customer_id,0.0,0.0
+orders.csv,1133,2266,order_id,3702.0,0.0
+riders.csv,0,0,rider_id,0.0,0.0
+stores.csv,0,0,store_id,0.0,0.0
+cost_sheet.json,0,0,—,,

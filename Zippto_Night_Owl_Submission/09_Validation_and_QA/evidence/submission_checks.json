@@ -1,0 +1,40 @@
+{
+  "scope": "Local file integrity and package checks",
+  "checks": [
+    {
+      "check": "Manifest files exist",
+      "status": "PASS",
+      "detail": "395 entries, 0 missing"
+    },
+    {
+      "check": "Copied files match source",
+      "status": "PASS",
+      "detail": "0 mismatches"
+    },
+    {
+      "check": "Notebook outputs removed",
+      "status": "PASS",
+      "detail": "2 notebooks"
+    },
+    {
+      "check": "No record-level data bundles",
+      "status": "PASS",
+      "detail": "No raw order or customer files or parquet"
+    },
+    {
+      "check": "PBIP present",
+      "status": "PASS",
+      "detail": "Project definition exists"
+    },
+    {
+      "check": "No PBIX claim",
+      "status": "PASS",
+      "detail": "No PBIX found"
+    },
+    {
+      "check": "Folder structure",
+      "status": "PASS",
+      "detail": "Ten submission sections"
+    }
+  ]
+}

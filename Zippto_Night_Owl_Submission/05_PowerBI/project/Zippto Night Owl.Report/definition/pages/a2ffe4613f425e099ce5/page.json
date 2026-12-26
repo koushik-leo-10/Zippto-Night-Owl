@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a2ffe4613f425e099ce5",
+  "displayName": "Experiment outcomes tooltip",
+  "displayOption": "FitToPage",
+  "width": 480,
+  "height": 280,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "Tooltipa2ffe4613f425e099ce5",
+    "type": "Tooltip"
+  }
+}

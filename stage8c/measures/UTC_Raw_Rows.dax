@@ -1,0 +1,2 @@
+UTC Raw Rows =
+CALCULATE(MAX(Stage3MetricReference[decimal_value_12dp]), REMOVEFILTERS(Stage3MetricReference), Stage3MetricReference[q_no] = 11, Stage3MetricReference[metric] = "utc_raw_rows")

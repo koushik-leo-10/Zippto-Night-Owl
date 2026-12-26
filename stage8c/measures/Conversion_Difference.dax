@@ -1,0 +1,2 @@
+Conversion Difference =
+IF(NOT ISBLANK([Treatment Conversion Rate]) && NOT ISBLANK([Control Conversion Rate]), [Treatment Conversion Rate] - [Control Conversion Rate], BLANK())

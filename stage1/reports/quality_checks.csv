@@ -1,0 +1,16 @@
+﻿check,count
+raw_rows,340249
+full_row_duplicates,1133
+test_rows,917
+refund_suffix_rows,10128
+negative_gmv_rows,10128
+negative_gmv_without_refund_suffix,0
+utc_Z_rows,102224
+legacy_pos_rows,102224
+legacy_without_Z,0
+nonlegacy_with_Z,0
+unmapped_nonmissing_city_rows,0
+city_differs_from_store_after_diagnostic_mapping,0
+delivered_missing_actual_minutes,0
+enabled_stores,16
+total_stores,28

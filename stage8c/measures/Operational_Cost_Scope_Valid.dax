@@ -1,0 +1,2 @@
+Operational Cost Scope Valid =
+NOT (ISFILTERED(DimExperiment) || ISFILTERED(DimCustomer) || ISFILTERED(DimRider))

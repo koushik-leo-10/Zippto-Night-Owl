@@ -1,0 +1,10 @@
+﻿role,foreground,background,ratio,normal_text_4_5,non_text_3
+header text,#FFFFFF,#0A0F1E,19.09,True,True
+header subtitle,#C7D0DD,#0A0F1E,12.27,True,True
+navigation text,#FFFFFF,#263349,12.71,True,True
+active navigation text,#0A0F1E,#FF5722,6.03,True,True
+original teal mark,#00C4B4,#FFFFFF,2.2,False,False
+review teal mark,#007E75,#FFFFFF,4.95,True,True
+orange mark,#FF5722,#FFFFFF,3.16,False,True
+negative mark,#FF4C4C,#FFFFFF,3.29,False,True
+body text,#334155,#FFFFFF,10.35,True,True

@@ -1,0 +1,2 @@
+Assigned Users by Group =
+IF([Experiment Scope Valid], COALESCE(COUNTROWS(FactAssignment), 0), BLANK())

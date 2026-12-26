@@ -1,0 +1,2 @@
+Treatment Conversion Rate =
+CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")

@@ -1,0 +1,2 @@
+Conversion Difference CI High =
+IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] + 1.959963984540054 * [Conversion Difference SE], BLANK())

@@ -1,0 +1,2 @@
+Average Order Value =
+DIVIDE([Gross Merchandise Value], [Delivered Orders])

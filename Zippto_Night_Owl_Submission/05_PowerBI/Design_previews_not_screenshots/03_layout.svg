@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#F2F5F8"/>
+<rect x="24" y="16" width="1392" height="80" rx="10" fill="#0A0F1E"/>
+<text x="44" y="50" font-family="Segoe UI,Arial" font-size="27" font-weight="bold" fill="white">Unit Economics</text>
+<text x="44" y="77" font-family="Segoe UI,Arial" font-size="15" fill="#C7D0DD">Contribution after listed costs  /  Fixed costs include eligible empty store-nights</text>
+<rect x="24.0" y="112" width="339.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="48.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night margin · INR</text>
+<text x="48.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="375.0" y="112" width="339.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="387.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="399.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Fixed night cost · INR</text>
+<text x="399.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="726.0" y="112" width="339.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="750.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Break-even night orders</text>
+<text x="750.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="1077.0" y="112" width="339.0" height="110" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="1089.0" y="125" width="4" height="22" rx="2" fill="#007E75"/>
+<text x="1101.0" y="142" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Additional orders</text>
+<text x="1101.0" y="165" font-family="Segoe UI,Arial" font-size="13" fill="#475569">cardVisual</text>
+<rect x="24" y="240.0" width="690" height="312.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36" y="253.0" width="4" height="22" rx="2" fill="#00C4B4"/>
+<text x="48" y="270.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Revenue to contribution · INR</text>
+<text x="48" y="293.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">waterfallChart</text>
+<text x="48" y="317.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Waterfall Amount</text>
+<rect x="726" y="240.0" width="690" height="312.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738" y="253.0" width="4" height="22" rx="2" fill="#FF4C4C"/>
+<text x="750" y="270.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night margin per order by city · INR</text>
+<text x="750" y="293.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">clusteredBarChart</text>
+<text x="750" y="317.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Night Margin per Order</text>
+<rect x="24" y="564.0" width="690" height="312.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="36" y="577.0" width="4" height="22" rx="2" fill="#00C4B4"/>
+<text x="48" y="594.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Contribution by hour band · INR</text>
+<text x="48" y="617.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">clusteredBarChart</text>
+<text x="48" y="641.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Contribution Margin</text>
+<rect x="726" y="564.0" width="690" height="312.0" rx="8" fill="white" stroke="#DCE2EA"/>
+<rect x="738" y="577.0" width="4" height="22" rx="2" fill="#FF5722"/>
+<text x="750" y="594.0" font-family="Segoe UI,Arial" font-size="16" font-weight="bold" fill="#0A0F1E">Night and Day margin · INR</text>
+<text x="750" y="617.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">clusteredColumnChart</text>
+<text x="750" y="641.0" font-family="Segoe UI,Arial" font-size="13" fill="#475569">Contribution Margin</text>
+<text x="24" y="896" font-family="Arial" font-size="11" fill="#475569">Layout preview · not a Power BI render</text></svg>

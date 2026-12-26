@@ -1,0 +1,2 @@
+Stage 5 Weekly Reference Lift =
+IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_pct]), 100), BLANK())

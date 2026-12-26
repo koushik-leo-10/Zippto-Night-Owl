@@ -1,0 +1,2 @@
+Experiment Variable Margin per Assigned User =
+IF([Experiment Scope Valid], DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]), BLANK())

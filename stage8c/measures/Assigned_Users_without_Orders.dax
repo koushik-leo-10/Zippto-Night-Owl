@@ -1,0 +1,2 @@
+Assigned Users without Orders =
+IF([Experiment Scope Valid], COALESCE(COUNTROWS(EXCEPT(VALUES(FactAssignment[customer_id]), CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())))), 0), BLANK())

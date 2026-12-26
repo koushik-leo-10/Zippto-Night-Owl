@@ -1,0 +1,13 @@
+Issue,Rows affected,Cleaning method,Before,After
+Exact duplicate rows,1133,Keep first identical row,1133,0
+Equivalent repeated IDs after exact removal,2569,Verify normalized fields; prefer app then earliest raw line,2569,0
+Conflicting IDs after alignment,0,Stop for review if business fields differ,0,0
+Nonstandard city labels,102359,"Trim, case-fold and map to canonical city",102359,0
+UTC timestamps,102224,Convert legacy_pos UTC to Asia/Kolkata; localize app IST,102224,0
+Invalid timestamps,0,Strict source-specific parsing,0,0
+Test rows,917,Exclude after deduplication,917,0
+Cancelled rows,8793,Exclude from delivered and refund outputs,8793,0
+Refund rows,10128,Route to refunds; link to delivered original,10128,10005
+Missing promo codes,280899,Retain null as no recorded promotion,280899,259991
+Missing delivery minutes,18921,Exclude non-delivered events; retain measured durations,18921,0
+Unmatched customer IDs,917,Exclude test customer; validate remaining references,917,0

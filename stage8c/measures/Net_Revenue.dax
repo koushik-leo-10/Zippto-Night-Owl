@@ -1,0 +1,2 @@
+Net Revenue =
+([Gross Merchandise Value] - [Discount Amount]) * SELECTEDVALUE(CostConfig[gross_margin_on_goods]) + [Delivery Fee Revenue]

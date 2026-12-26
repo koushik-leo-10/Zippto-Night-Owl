@@ -1,0 +1,2 @@
+Experiment Common Fixed Cost =
+CALCULATE([Allocated Night Store Cost], REMOVEFILTERS(DimCity), REMOVEFILTERS(DimStore), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimRider), REMOVEFILTERS(DimExperiment), REMOVEFILTERS(DimTime))

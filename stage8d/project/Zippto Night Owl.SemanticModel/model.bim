@@ -1,0 +1,3275 @@
+{
+  "name": "Zippto Night Owl",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultMode": "import",
+    "tables": [
+      {
+        "name": "FactOrders",
+        "lineageTag": "d6a967cb-e098-5e67-b6d4-7f3aa36c1efd",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none",
+            "lineageTag": "74dbef4b-2a73-5903-90d8-3e85493822a5"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "dcd83f86-35f2-5c13-b34e-f32bfb3ebd93"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "b7ea4c2d-164e-5e9c-9d86-ff6354b027d5"
+          },
+          {
+            "name": "rider_id",
+            "dataType": "string",
+            "sourceColumn": "rider_id",
+            "summarizeBy": "none",
+            "lineageTag": "b4112fdd-ea63-5890-b5c3-2c544769a752"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "d089f0b3-1c28-52c1-94cd-2c853ade28b1"
+          },
+          {
+            "name": "created_at_ist",
+            "dataType": "string",
+            "sourceColumn": "created_at_ist",
+            "summarizeBy": "none",
+            "lineageTag": "944cee17-18b7-57b4-a1e9-499335c517dd"
+          },
+          {
+            "name": "source_system",
+            "dataType": "string",
+            "sourceColumn": "source_system",
+            "summarizeBy": "none",
+            "lineageTag": "95f8b645-5c42-59c9-98a8-92244d964f23"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "77ec68bc-4deb-56b0-aca5-6139df10118f"
+          },
+          {
+            "name": "gmv",
+            "dataType": "decimal",
+            "sourceColumn": "gmv",
+            "summarizeBy": "none",
+            "lineageTag": "2d203e03-1123-5087-ae99-bf7f6979ac8f"
+          },
+          {
+            "name": "discount",
+            "dataType": "decimal",
+            "sourceColumn": "discount",
+            "summarizeBy": "none",
+            "lineageTag": "dbbf0cbe-20f0-5c34-bd98-34b59486ac90"
+          },
+          {
+            "name": "delivery_fee",
+            "dataType": "decimal",
+            "sourceColumn": "delivery_fee",
+            "summarizeBy": "none",
+            "lineageTag": "e02de3b6-f009-5c66-85a3-34660d84695b"
+          },
+          {
+            "name": "promo_code",
+            "dataType": "string",
+            "sourceColumn": "promo_code",
+            "summarizeBy": "none",
+            "lineageTag": "21bb762f-c338-5e37-8611-ac10e8f2dfd1"
+          },
+          {
+            "name": "promised_minutes",
+            "dataType": "int64",
+            "sourceColumn": "promised_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "d0a2b8ac-ae9d-555c-a87a-cde0b1a828fe"
+          },
+          {
+            "name": "delivered_minutes",
+            "dataType": "int64",
+            "sourceColumn": "delivered_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "648aa890-9d70-5449-b1df-220752f82266"
+          },
+          {
+            "name": "order_period",
+            "dataType": "string",
+            "sourceColumn": "order_period",
+            "summarizeBy": "none",
+            "lineageTag": "f5788b4b-52b8-5c1b-9938-71c1366c41e8"
+          },
+          {
+            "name": "is_since_launch",
+            "dataType": "boolean",
+            "sourceColumn": "is_since_launch",
+            "summarizeBy": "none",
+            "lineageTag": "81ddb544-2ed2-5c23-b9a3-f639e30e3ed2"
+          },
+          {
+            "name": "OrderDateTimeIST",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDateTimeIST",
+            "summarizeBy": "none",
+            "lineageTag": "dc26c112-f22f-5a71-a18b-ffc032d88bcf"
+          },
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none",
+            "lineageTag": "0ebb3688-1b6a-5cb7-bc1a-d68cb55785db"
+          },
+          {
+            "name": "OrderTime",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderTime",
+            "summarizeBy": "none",
+            "lineageTag": "3234c83e-0230-5f13-bf60-12d852ef0f00"
+          },
+          {
+            "name": "OrderHour",
+            "dataType": "int64",
+            "sourceColumn": "OrderHour",
+            "summarizeBy": "none",
+            "lineageTag": "c639321c-513a-57aa-98ba-38f0cc2e64e2"
+          },
+          {
+            "name": "experiment_group",
+            "dataType": "string",
+            "sourceColumn": "experiment_group",
+            "summarizeBy": "none",
+            "lineageTag": "70aecee4-360a-599e-82a7-aba03baee755"
+          },
+          {
+            "name": "RiderCostPerOrder",
+            "dataType": "decimal",
+            "sourceColumn": "RiderCostPerOrder",
+            "summarizeBy": "none",
+            "lineageTag": "685e1148-ea42-57cf-92a6-c094e6950552"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactOrders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    fnIst = (v as nullable text) as datetime =>",
+                "    let",
+                "        s = if v=null then error \"Missing IST timestamp\" else v,",
+                "        valid = Text.Length(s)>=20 and List.Contains({\"+0530\",\"+05:30\"},Text.Range(s,19)) and Text.Middle(s,10,1)=\"T\",",
+                "        result = if valid then DateTime.FromText(Text.Start(s,19),",
+                "            [Format=\"yyyy-MM-ddTHH:mm:ss\",Culture=\"en-US\"])",
+                "            else error \"Expected cleaned IST timestamp with +0530 or +05:30\"",
+                "    in result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    CostRiderByHour = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/cost_rider_by_hour.csv\",",
+                "            {{\"hour\",Int64.Type},{\"rider_cost_per_order\",Currency.Type}}),{\"hour\"})",
+                "    in if List.Sort(T[hour])<>{0..23} then error \"Expected all 24 hours\" else T,",
+                "    FactOrders = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/orders.csv\",{",
+                "            {\"order_id\",type text},{\"customer_id\",type text},{\"store_id\",type text},{\"rider_id\",type text},",
+                "            {\"city\",type text},{\"created_at_ist\",type text},{\"source_system\",type text},{\"status\",type text},",
+                "            {\"gmv\",Currency.Type},{\"discount\",Currency.Type},{\"delivery_fee\",Currency.Type},{\"promo_code\",type text},",
+                "            {\"promised_minutes\",Int64.Type},{\"delivered_minutes\",Int64.Type},{\"order_period\",type text},",
+                "            {\"is_since_launch\",type logical}}),{\"order_id\"}),",
+                "        Status = if Table.RowCount(Table.SelectRows(T,each [status]<>\"DELIVERED\"))>0",
+                "            then error \"Unexpected non-delivered row in cleaned orders\" else T,",
+                "        Local = Table.AddColumn(Status,\"OrderDateTimeIST\",each fnIst([created_at_ist]),type datetime),",
+                "        Date = Table.AddColumn(Local,\"OrderDate\",each Date.From([OrderDateTimeIST]),type date),",
+                "        Time = Table.AddColumn(Date,\"OrderTime\",each Time.From([OrderDateTimeIST]),type time),",
+                "        Hour = Table.AddColumn(Time,\"OrderHour\",each Time.Hour([OrderTime]),Int64.Type),",
+                "        Period = Table.AddColumn(Hour,\"PeriodCheck\",each if [OrderHour]<4 then \"Night\" else \"Day\",type text),",
+                "        Launch = Table.AddColumn(Period,\"LaunchCheck\",each [OrderDateTimeIST]>=#datetime(2026,9,28,0,0,0),type logical),",
+                "        Check = if Table.RowCount(Table.SelectRows(Launch,each [PeriodCheck]<>[order_period] or",
+                "            [LaunchCheck]<>[is_since_launch]))>0 then error \"Order classification mismatch\" else Launch,",
+                "        A = Table.NestedJoin(Check,{\"customer_id\"},FactAssignment,{\"customer_id\"},\"Assignment\",JoinKind.LeftOuter),",
+                "        Group = Table.ExpandTableColumn(A,\"Assignment\",{\"experiment_group\"},{\"experiment_group\"}),",
+                "        H = Table.NestedJoin(Group,{\"OrderHour\"},CostRiderByHour,{\"hour\"},\"HourlyCost\",JoinKind.LeftOuter),",
+                "        Cost = Table.ExpandTableColumn(H,\"HourlyCost\",{\"rider_cost_per_order\"},{\"RiderCostPerOrder\"}),",
+                "        Result = if Table.RowCount(Table.SelectRows(Cost,each [experiment_group]=null or [RiderCostPerOrder]=null))>0",
+                "            then error \"Missing assignment or hourly cost\" else Table.RemoveColumns(Cost,{\"PeriodCheck\",\"LaunchCheck\"})",
+                "    in Result",
+                "in",
+                "    FactOrders"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delivered Orders All Weeks",
+            "expression": "COALESCE(COUNTROWS(FactOrders), 0)",
+            "formatString": "#,0",
+            "description": "All cleaned delivered orders, including pre-launch. Q1 uses this measure.",
+            "lineageTag": "946d21d1-c105-5ee9-84df-cc42c4d86036"
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": "CALCULATE([Delivered Orders All Weeks], KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "#,0",
+            "description": "Launch-period delivered orders, intersecting the current date filter.",
+            "lineageTag": "54115488-43da-5af1-b9f0-33050f9dc8c7"
+          },
+          {
+            "name": "Gross Merchandise Value",
+            "expression": "CALCULATE(COALESCE(SUM(FactOrders[gmv]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "₹#,0.00",
+            "description": "Gross delivered merchandise value since launch.",
+            "lineageTag": "ee68ef1b-9d6e-538a-8f1f-a042b43f0533"
+          },
+          {
+            "name": "Discount Amount",
+            "expression": "CALCULATE(COALESCE(SUM(FactOrders[discount]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "₹#,0.00",
+            "description": "Discounts on delivered orders.",
+            "lineageTag": "8a2e63fa-ec61-55a7-a6ec-41091775b938"
+          },
+          {
+            "name": "Delivery Fee Revenue",
+            "expression": "CALCULATE(COALESCE(SUM(FactOrders[delivery_fee]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "₹#,0.00",
+            "description": "Delivery fees on delivered orders.",
+            "lineageTag": "cf4dbb47-70b9-5714-8232-6abc54452656"
+          },
+          {
+            "name": "Refund Amount",
+            "expression": "-CALCULATE(COALESCE(SUM(FactRefunds[gmv]), 0), KEEPFILTERS(FactRefunds[original_order_since_launch] = TRUE()))",
+            "formatString": "₹#,0.00",
+            "description": "Positive refunded GMV attributed to original order date, city and hour.",
+            "lineageTag": "d3786983-c276-5744-9cd1-74dcbf42ca45"
+          },
+          {
+            "name": "Net GMV",
+            "expression": "[Gross Merchandise Value] - [Refund Amount]",
+            "formatString": "₹#,0.00",
+            "description": "Merchandise value after attributed refunds.",
+            "lineageTag": "a1b63b77-999a-5018-8a53-e1f82a3d6043"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Gross Merchandise Value], [Delivered Orders])",
+            "formatString": "₹#,0.00",
+            "description": "Gross GMV per delivered order.",
+            "lineageTag": "8cac4069-6b96-53b3-87ad-a4290a5fd6f6"
+          },
+          {
+            "name": "Night Orders",
+            "expression": "CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+            "formatString": "#,0",
+            "description": "00:00–03:59:59 IST; 04:00 belongs to Day.",
+            "lineageTag": "09e5933f-50bf-5d4e-bfbd-9fe918cd30d0"
+          },
+          {
+            "name": "Day Orders",
+            "expression": "CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = \"Day\"))",
+            "formatString": "#,0",
+            "description": "All other local hours.",
+            "lineageTag": "abbd5d47-d67a-5373-9c12-6af1b2876222"
+          },
+          {
+            "name": "Night Order Share",
+            "expression": "DIVIDE([Night Orders], [Delivered Orders])",
+            "formatString": "0.00%",
+            "description": "Night orders divided by delivered orders in the selected scope.",
+            "lineageTag": "3aa2a32e-5248-59ce-bd27-d3ad5f1f4356"
+          },
+          {
+            "name": "Net Revenue",
+            "expression": "([Gross Merchandise Value] - [Discount Amount]) * SELECTEDVALUE(CostConfig[gross_margin_on_goods]) + [Delivery Fee Revenue]",
+            "formatString": "₹#,0.00",
+            "description": "Stage 4 base platform revenue plus delivery fees; excludes refund revenue reversals.",
+            "lineageTag": "2c3dd9e3-44b4-5e05-b00b-4891a8303bc2"
+          },
+          {
+            "name": "Rider Cost",
+            "expression": "CALCULATE(COALESCE(SUM(FactOrders[RiderCostPerOrder]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "₹#,0.00",
+            "description": "Hourly rider cost summed over delivered orders.",
+            "lineageTag": "f74b19fb-06c6-5871-aaf5-08784e34875d"
+          },
+          {
+            "name": "Packaging Cost",
+            "expression": "[Delivered Orders] * SELECTEDVALUE(CostConfig[packaging_cost_per_order])",
+            "formatString": "₹#,0.00",
+            "description": "Packaging cost per delivered order from CostConfig.",
+            "lineageTag": "8ad1f0dc-a910-5808-b08b-c9fe14caf0d9"
+          },
+          {
+            "name": "Total Variable Costs",
+            "expression": "[Rider Cost] + [Packaging Cost]",
+            "formatString": "₹#,0.00",
+            "description": "Rider and packaging costs.",
+            "lineageTag": "9f16025e-a34a-5bc9-9896-a508c378e6cf"
+          },
+          {
+            "name": "Operational Cost Scope Valid",
+            "expression": "NOT (ISFILTERED(DimExperiment) || ISFILTERED(DimCustomer) || ISFILTERED(DimRider))",
+            "formatString": "General",
+            "description": "Fixed costs have no group, customer or rider allocation. Use experiment-specific measures for group economics.",
+            "lineageTag": "ce32970f-20fa-572d-9afb-a25410c8ad71"
+          },
+          {
+            "name": "Allocated Night Store Cost",
+            "expression": "COALESCE(SUM(FactFixedCostAllocation[AllocatedFixedCostINR]), 0)",
+            "formatString": "₹#,0.00",
+            "description": "Internal helper, allocated by store-night and hour. Do not use directly for group comparisons.",
+            "lineageTag": "4d690694-9a39-5d3e-aaea-d06593aec9e4"
+          },
+          {
+            "name": "Night Store Cost",
+            "expression": "IF([Operational Cost Scope Valid], [Allocated Night Store Cost], BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Full footprint for selected dates, cities, stores and hours, including empty nights.",
+            "lineageTag": "d9f2f671-43c7-5e7e-b33d-845a81af270b"
+          },
+          {
+            "name": "Total Variable and Fixed Costs",
+            "expression": "IF([Operational Cost Scope Valid], [Total Variable Costs] + [Night Store Cost], BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Variable costs plus allocated night store costs.",
+            "lineageTag": "333e392d-533c-5101-9001-80912f45d281"
+          },
+          {
+            "name": "Contribution Margin",
+            "expression": "IF([Operational Cost Scope Valid], [Net Revenue] - [Total Variable and Fixed Costs], BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Stage 4 base contribution after fixed night cost.",
+            "lineageTag": "c6a64644-e074-5b8e-8484-48fdcae8f01a"
+          },
+          {
+            "name": "Contribution Margin per Order",
+            "expression": "DIVIDE([Contribution Margin], [Delivered Orders])",
+            "formatString": "₹#,0.00",
+            "description": "Contribution per delivered order. Blank for unsupported cost scope or zero orders.",
+            "lineageTag": "6dc06a9a-e829-5911-9edb-cd72f18fb6b2"
+          },
+          {
+            "name": "Contribution Margin by City",
+            "expression": "[Contribution Margin]",
+            "formatString": "₹#,0.00",
+            "description": "Use DimCity[City] as the grouping field.",
+            "lineageTag": "4a416ed1-2a59-5fac-a783-60c7662eb7db"
+          },
+          {
+            "name": "Contribution Margin by Hour Band",
+            "expression": "[Contribution Margin]",
+            "formatString": "₹#,0.00",
+            "description": "Use DimTime[HourBand] as the grouping field.",
+            "lineageTag": "3e112391-b5ae-5499-b407-052d2e5bca12"
+          },
+          {
+            "name": "Unique Customers",
+            "expression": "CALCULATE(COALESCE(DISTINCTCOUNT(FactOrders[customer_id]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "#,0",
+            "description": "Customers with a delivered order in the selected launch scope.",
+            "lineageTag": "8db76eb1-6695-581c-866d-a5a1f3b865e8"
+          },
+          {
+            "name": "Night Customers",
+            "expression": "CALCULATE([Unique Customers], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+            "formatString": "#,0",
+            "description": "Customers with at least one night order.",
+            "lineageTag": "c8469f5c-5dbe-5e3f-b9a9-7a8713585370"
+          },
+          {
+            "name": "Night Repeat Customers",
+            "expression": "VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()), KEEPFILTERS(DimTime[Period] = \"Night\"))\nRETURN COALESCE(COUNTROWS(FILTER(Customers, [Night Orders] >= 2)), 0)",
+            "formatString": "#,0",
+            "description": "Night customers with at least two selected night orders.",
+            "lineageTag": "a12d014a-3096-5f83-9f3a-15c3c5fa95ff"
+          },
+          {
+            "name": "Night Repeat Rate",
+            "expression": "DIVIDE([Night Repeat Customers], [Night Customers])",
+            "formatString": "0.00%",
+            "description": "Repeat night customers divided by night customers.",
+            "lineageTag": "48216a7d-9149-5c0e-ac7c-e9e2282820f7"
+          },
+          {
+            "name": "Average Orders per Customer",
+            "expression": "DIVIDE([Delivered Orders], [Unique Customers])",
+            "formatString": "0.00",
+            "description": "Orders per active customer in the selected scope.",
+            "lineageTag": "8719b42c-6c4d-5baf-b2e7-ec3831214a48"
+          },
+          {
+            "name": "Customers in Frequency Segment",
+            "expression": "VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))\nRETURN COALESCE(SUMX(FrequencyBands, VAR Lo = FrequencyBands[MinOrders] VAR Hi = FrequencyBands[MaxOrders] RETURN COUNTROWS(FILTER(Customers, VAR N = [Delivered Orders] RETURN N >= Lo && N <= Hi))), 0)",
+            "formatString": "#,0",
+            "description": "Count active customers in selected nonoverlapping frequency bands.",
+            "lineageTag": "74467d4b-a069-5b3b-b88f-22c551a4e17c"
+          },
+          {
+            "name": "On-Time Orders",
+            "expression": "CALCULATE([Delivered Orders], KEEPFILTERS(FactOrders[delivered_minutes] <= FactOrders[promised_minutes]))",
+            "formatString": "#,0",
+            "description": "Delivered duration at or below the promised duration.",
+            "lineageTag": "e8844aba-1f96-5dce-b7bb-249928755d7d"
+          },
+          {
+            "name": "On-Time Delivery Percentage",
+            "expression": "DIVIDE([On-Time Orders], [Delivered Orders])",
+            "formatString": "0.00%",
+            "description": "On-time delivered orders divided by delivered orders.",
+            "lineageTag": "83e032f2-6029-51ac-958b-0692bb0cc619"
+          },
+          {
+            "name": "Refund Rate",
+            "expression": "DIVIDE([Refund Amount], [Gross Merchandise Value])",
+            "formatString": "0.00%",
+            "description": "Refunded GMV divided by gross GMV, not a count-based refund rate.",
+            "lineageTag": "575bbb19-afb5-5a75-9c50-677d4028cdf4"
+          },
+          {
+            "name": "Average Delivery Duration",
+            "expression": "CALCULATE(AVERAGE(FactOrders[delivered_minutes]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+            "formatString": "0.00",
+            "description": "Mean delivery duration in minutes for delivered orders.",
+            "lineageTag": "138f85e1-51f4-5d94-be9e-4b684c9bd703"
+          },
+          {
+            "name": "Experiment Scope Valid",
+            "expression": "NOT (ISFILTERED(DimStore) || ISFILTERED(DimRider)) && CALCULATE(COUNTROWS(DimDate), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) > 0",
+            "formatString": "General",
+            "description": "Experiment outcomes require a launch date and no store/rider filters.",
+            "lineageTag": "c996f7fd-347f-5636-b97e-4c760aefe3cd"
+          },
+          {
+            "name": "Assigned Users by Group",
+            "expression": "IF([Experiment Scope Valid], COALESCE(COUNTROWS(FactAssignment), 0), BLANK())",
+            "formatString": "#,0",
+            "description": "Count assigned users, including those with zero orders.",
+            "lineageTag": "0ea7f0c7-f8bf-5606-bed3-28e2f55c4635"
+          },
+          {
+            "name": "Users with at Least One Night Order",
+            "expression": "IF([Experiment Scope Valid], [Night Customers], BLANK())",
+            "formatString": "#,0",
+            "description": "Assigned users with at least one selected launch night order; all orders match assignments.",
+            "lineageTag": "95b8217c-3d6f-5dd1-8aa2-3c67c683314c"
+          },
+          {
+            "name": "Night Orders by Experiment Group",
+            "expression": "IF([Experiment Scope Valid], [Night Orders], BLANK())",
+            "formatString": "#,0",
+            "description": "Night orders in the selected assigned group.",
+            "lineageTag": "e63716a1-9471-5895-b245-e7971405bcf7"
+          },
+          {
+            "name": "Night Orders per Assigned User",
+            "expression": "DIVIDE([Night Orders by Experiment Group], [Assigned Users by Group])",
+            "formatString": "0.000000",
+            "description": "Night orders divided by all assigned users in the group.",
+            "lineageTag": "99f3cfb1-a83e-5e26-8ef2-810131dd917d"
+          },
+          {
+            "name": "Conversion Rate",
+            "expression": "DIVIDE([Users with at Least One Night Order], [Assigned Users by Group])",
+            "formatString": "0.00%",
+            "description": "Share of assigned users with at least one selected night order.",
+            "lineageTag": "4ae0302d-431b-5723-b547-bdd72fffc02e"
+          },
+          {
+            "name": "GMV per Assigned User",
+            "expression": "IF([Experiment Scope Valid], DIVIDE([Gross Merchandise Value], [Assigned Users by Group]), BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Gross GMV per assigned user.",
+            "lineageTag": "0a069431-c1e3-503e-b243-a3a12ba51d48"
+          },
+          {
+            "name": "All Assigned Users",
+            "expression": "CALCULATE(COUNTROWS(FactAssignment), REMOVEFILTERS(DimCity), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimExperiment))",
+            "formatString": "#,0",
+            "description": "Global assignment denominator for Stage 5 fixed-cost allocation.",
+            "lineageTag": "804d60f4-d8ad-5fd5-823d-b7261146dccc"
+          },
+          {
+            "name": "Experiment Common Fixed Cost",
+            "expression": "CALCULATE([Allocated Night Store Cost], REMOVEFILTERS(DimCity), REMOVEFILTERS(DimStore), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimRider), REMOVEFILTERS(DimExperiment), REMOVEFILTERS(DimTime))",
+            "formatString": "₹#,0.00",
+            "description": "Global fixed footprint for selected dates, allocated equally to all assigned users as in Stage 5.",
+            "lineageTag": "9c2b1b4c-5418-5df1-807a-bfb6c80cfba4"
+          },
+          {
+            "name": "Contribution Margin per Assigned User",
+            "expression": "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Stage 5 total contribution per assigned user. Time-of-day filtering is unsupported for this metric.",
+            "lineageTag": "11d9dfa1-d1cf-560f-b78c-14d2ceb9b627"
+          },
+          {
+            "name": "Treatment Assigned Users",
+            "expression": "CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+            "formatString": "#,0",
+            "description": "Treatment sample size, ignoring group selection.",
+            "lineageTag": "f06c5e9d-b413-5c1e-9372-3bd3d7646ec3"
+          },
+          {
+            "name": "Control Assigned Users",
+            "expression": "CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+            "formatString": "#,0",
+            "description": "Control sample size, ignoring group selection.",
+            "lineageTag": "78310ffe-ef8c-5222-812c-ca5830c225ad"
+          },
+          {
+            "name": "Treatment Night Orders per Assigned User",
+            "expression": "CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+            "formatString": "0.000000",
+            "description": "Treatment night demand per assigned user.",
+            "lineageTag": "1ef3908b-d338-5d2a-9186-f1a87c1fa147"
+          },
+          {
+            "name": "Control Night Orders per Assigned User",
+            "expression": "CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+            "formatString": "0.000000",
+            "description": "Control night demand per assigned user.",
+            "lineageTag": "5238db19-6698-5320-9d3e-16dab2126c5f"
+          },
+          {
+            "name": "Treatment vs Control Lift",
+            "expression": "VAR TreatmentValue = [Treatment Night Orders per Assigned User]\nVAR ControlValue = [Control Night Orders per Assigned User]\nRETURN IF(NOT ISBLANK(TreatmentValue) && NOT ISBLANK(ControlValue), DIVIDE(TreatmentValue - ControlValue, ABS(ControlValue)), BLANK())",
+            "formatString": "0.00%",
+            "description": "Relative lift in night orders per assigned user.",
+            "lineageTag": "028c2b6e-ab83-5ded-98d9-16fc95bae266"
+          },
+          {
+            "name": "Treatment Conversion Rate",
+            "expression": "CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+            "formatString": "0.00%",
+            "description": "Treatment night conversion.",
+            "lineageTag": "a8ef086e-02d8-5cbb-ae15-795f65d7cc8c"
+          },
+          {
+            "name": "Control Conversion Rate",
+            "expression": "CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+            "formatString": "0.00%",
+            "description": "Control night conversion.",
+            "lineageTag": "d13fed57-39f4-5671-8fa3-7455fdcd422c"
+          },
+          {
+            "name": "Conversion Difference",
+            "expression": "IF(NOT ISBLANK([Treatment Conversion Rate]) && NOT ISBLANK([Control Conversion Rate]), [Treatment Conversion Rate] - [Control Conversion Rate], BLANK())",
+            "formatString": "0.00%",
+            "description": "Absolute difference in proportions; multiply by 100 for percentage points.",
+            "lineageTag": "cbce63b8-30b5-55e2-af20-c7ead8038565"
+          },
+          {
+            "name": "Conversion Relative Lift",
+            "expression": "DIVIDE([Conversion Difference], ABS([Control Conversion Rate]))",
+            "formatString": "0.00%",
+            "description": "Relative change in night conversion.",
+            "lineageTag": "9eb36df8-76c4-58b0-8b6e-2958460a02e2"
+          },
+          {
+            "name": "Conversion Difference SE",
+            "expression": "VAR TreatmentValue = [Treatment Conversion Rate] VAR ControlValue = [Control Conversion Rate]\nVAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]\nRETURN IF(NT > 1 && NC > 1, SQRT(DIVIDE(TreatmentValue * (1-TreatmentValue), NT-1) + DIVIDE(ControlValue * (1-ControlValue), NC-1)), BLANK())",
+            "formatString": "0.000000",
+            "description": "Unpooled sample-variance standard error, matching Stage 5's ddof=1 calculation.",
+            "lineageTag": "5c3963be-28b0-5f5a-b651-1060c82c9d7b"
+          },
+          {
+            "name": "Conversion Difference CI Low",
+            "expression": "IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] - 1.959963984540054 * [Conversion Difference SE], BLANK())",
+            "formatString": "0.00%",
+            "description": "Lower 95% unpooled normal interval for absolute conversion difference.",
+            "lineageTag": "4e7a327d-124a-59d9-84ad-08c5e32ef10b"
+          },
+          {
+            "name": "Conversion Difference CI High",
+            "expression": "IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] + 1.959963984540054 * [Conversion Difference SE], BLANK())",
+            "formatString": "0.00%",
+            "description": "Upper 95% unpooled normal interval for absolute conversion difference.",
+            "lineageTag": "cccb9250-7b90-513f-8c6c-101521976e73"
+          },
+          {
+            "name": "Conversion Z P Value",
+            "expression": "VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]\nVAR PooledRate = DIVIDE([Treatment Conversion Rate] * NT + [Control Conversion Rate] * NC, NT + NC)\nVAR SE = SQRT(PooledRate * (1-PooledRate) * (DIVIDE(1, NT) + DIVIDE(1, NC)))\nVAR Z = DIVIDE([Conversion Difference], SE)\nRETURN IF(NT > 0 && NC > 0 && SE > 0, 2 * NORM.S.DIST(-ABS(Z), TRUE()), BLANK())",
+            "formatString": "0.000000E+00",
+            "description": "Two-sided pooled two-proportion z test, unadjusted.",
+            "lineageTag": "0c99a72e-2321-5c3d-a431-380382bd2b2f"
+          },
+          {
+            "name": "Conversion Significant 05",
+            "expression": "IF(ISBLANK([Conversion Z P Value]), BLANK(), [Conversion Z P Value] < 0.05)",
+            "formatString": "General",
+            "description": "Unadjusted 5% test only; use Stage 5 Holm p for the primary family.",
+            "lineageTag": "48534d73-264d-5468-8033-199ebe291287"
+          },
+          {
+            "name": "Experiment Variable Margin per Assigned User",
+            "expression": "IF([Experiment Scope Valid], DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]), BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Variable contribution per assigned user before shared fixed cost.",
+            "lineageTag": "62c348b5-1f3d-5157-a472-19aa9b161356"
+          },
+          {
+            "name": "Stage 5 Snapshot Scope Valid",
+            "expression": "NOT (ISFILTERED(DimDate) || ISFILTERED(DimCity) || ISFILTERED(DimTime) || ISFILTERED(DimStore) || ISFILTERED(DimRider) || ISFILTERED(DimCustomer))",
+            "formatString": "General",
+            "description": "Full experiment reference only; group comparison is already treatment versus control.",
+            "lineageTag": "58d64b64-d659-54c0-baff-b2529a5ad6df"
+          },
+          {
+            "name": "Stage 5 Reference Difference",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference]), BLANK())",
+            "formatString": "0.000000",
+            "description": "Select one Stage5Statistics metric to show its saved difference.",
+            "lineageTag": "4935b5c7-c957-58e7-81d4-f73990668197"
+          },
+          {
+            "name": "Stage 5 Reference CI Low",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_low]), BLANK())",
+            "formatString": "0.000000",
+            "description": "Saved 95% lower difference interval, in the selected metric's units.",
+            "lineageTag": "a1f330f9-33b8-5447-870f-b7cdbbd6a3f4"
+          },
+          {
+            "name": "Stage 5 Reference CI High",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_high]), BLANK())",
+            "formatString": "0.000000",
+            "description": "Saved 95% upper difference interval.",
+            "lineageTag": "d5ec0bfe-8995-5489-becb-4c9c451c6e7e"
+          },
+          {
+            "name": "Stage 5 Reference P Value",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[p_value]), BLANK())",
+            "formatString": "0.000000E+00",
+            "description": "Saved unadjusted test p-value.",
+            "lineageTag": "73eeb770-0258-5fe9-abc3-497f03d37bcd"
+          },
+          {
+            "name": "Stage 5 Reference Holm P",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[holm_p]), BLANK())",
+            "formatString": "0.000000E+00",
+            "description": "Saved Holm-adjusted p-value for the primary family.",
+            "lineageTag": "1d913cb6-837e-5405-9088-0dd006e55002"
+          },
+          {
+            "name": "Stage 5 Reference Lift",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_pct]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved relative lift, converted from percentage points to a fraction.",
+            "lineageTag": "7719fb14-da75-5b9e-8f09-501ec1541771"
+          },
+          {
+            "name": "Stage 5 Reference Lift CI Low",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_low]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved lower relative-lift interval.",
+            "lineageTag": "b3e7ee48-5721-50ad-848b-79d588f517e5"
+          },
+          {
+            "name": "Stage 5 Reference Lift CI High",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_high]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved upper relative-lift interval.",
+            "lineageTag": "ad8a461c-b431-50e5-a25e-f9c94c54e78b"
+          },
+          {
+            "name": "Stage 5 Weekly Reference Lift",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_pct]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved weekly lift; group by disconnected Stage5WeeklyContrasts[week].",
+            "lineageTag": "f6699feb-9834-52d6-b953-bb2d7a820636"
+          },
+          {
+            "name": "Stage 5 Novelty Change pp",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[late_minus_early_lift_percentage_points]), BLANK())",
+            "formatString": "0.00",
+            "description": "Late minus early lift in percentage points.",
+            "lineageTag": "38c1662f-d1f6-5685-ba75-0c8574bd6942"
+          },
+          {
+            "name": "Stage 5 Novelty Change P",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_p]), BLANK())",
+            "formatString": "0.000000E+00",
+            "description": "Saved paired user-influence comparison of early and late lift.",
+            "lineageTag": "f98ba262-7919-5eeb-a345-fdf131e59db1"
+          },
+          {
+            "name": "Duplicate Rows Removed",
+            "expression": "CALCULATE(SUM(Stage2RowFlow[removed_or_routed]), REMOVEFILTERS(Stage2RowFlow), Stage2RowFlow[step] IN {\"exact_duplicate\", \"equivalent_order_id\"})",
+            "formatString": "#,0",
+            "description": "Raw audit snapshot of removed exact and equivalent-ID duplicates; ignores report filters.",
+            "lineageTag": "60eeb10c-6224-5ff8-9a8c-d0da1413c0f4"
+          },
+          {
+            "name": "UTC Raw Rows",
+            "expression": "CALCULATE(MAX(Stage3MetricReference[decimal_value_12dp]), REMOVEFILTERS(Stage3MetricReference), Stage3MetricReference[q_no] = 11, Stage3MetricReference[metric] = \"utc_raw_rows\")",
+            "formatString": "#,0",
+            "description": "Raw UTC count from Stage 3 reference; not derivable from cleaned orders.",
+            "lineageTag": "af86adff-774f-54ec-b8bd-f0b800edf2fe"
+          },
+          {
+            "name": "Total Orders per Assigned User",
+            "expression": "IF([Experiment Scope Valid], DIVIDE([Delivered Orders], [Assigned Users by Group]), BLANK())",
+            "formatString": "0.000000",
+            "description": "Total launch orders per assigned user.",
+            "lineageTag": "b479b2dc-5434-5abd-bd43-a1111725c2e6"
+          },
+          {
+            "name": "Day Orders per Assigned User",
+            "expression": "IF([Experiment Scope Valid], DIVIDE([Day Orders], [Assigned Users by Group]), BLANK())",
+            "formatString": "0.000000",
+            "description": "Day orders per assigned user.",
+            "lineageTag": "031b6999-03ba-596b-a353-52ff255e0565"
+          },
+          {
+            "name": "Experiment Night Contribution per Assigned User",
+            "expression": "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE(CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = \"Night\")), [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Stage 5 exploratory night margin per assigned user, including equal share of common fixed cost.",
+            "lineageTag": "6cc73273-fa1c-5e9d-b75d-a1800122e2f7"
+          },
+          {
+            "name": "Experiment Contribution per Order",
+            "expression": "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Contribution Margin per Assigned User] * [Assigned Users by Group], [Delivered Orders]), BLANK())",
+            "formatString": "₹#,0.00",
+            "description": "Stage 5 total contribution divided by delivered orders in the selected group.",
+            "lineageTag": "d028a1dc-48bb-5ac1-86f1-1721d94d3f48"
+          },
+          {
+            "name": "Night Orders Difference",
+            "expression": "IF(NOT ISBLANK([Treatment Night Orders per Assigned User]) && NOT ISBLANK([Control Night Orders per Assigned User]), [Treatment Night Orders per Assigned User] - [Control Night Orders per Assigned User], BLANK())",
+            "formatString": "0.000000",
+            "description": "Treatment minus control night orders per assigned user.",
+            "lineageTag": "acab7939-6d13-51e0-9883-357e57b413d5"
+          },
+          {
+            "name": "Night Orders Lift CI Low",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved full-experiment bootstrap lift lower bound.",
+            "lineageTag": "a6378680-a7a2-557b-b234-00ae444ff3fc"
+          },
+          {
+            "name": "Night Orders Lift CI High",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved full-experiment bootstrap lift upper bound.",
+            "lineageTag": "4214e635-83da-53cb-9798-6612fd4222a4"
+          },
+          {
+            "name": "Night Orders Difference CI Low",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+            "formatString": "0.000000",
+            "description": "Saved full-experiment difference interval lower bound.",
+            "lineageTag": "b8cae78d-115b-5df4-894a-d80a7e05cac7"
+          },
+          {
+            "name": "Night Orders Difference CI High",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+            "formatString": "0.000000",
+            "description": "Saved full-experiment difference interval upper bound.",
+            "lineageTag": "040b6e2b-2005-5f8d-b85a-13b6f0704f77"
+          },
+          {
+            "name": "Night Orders Holm P",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[holm_p]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+            "formatString": "0.000000E+00",
+            "description": "Holm-adjusted p-value for the full primary family.",
+            "lineageTag": "76c4416f-fa4b-5e18-88e1-cadb657a0261"
+          },
+          {
+            "name": "Night Orders Significant Holm 05",
+            "expression": "IF(ISBLANK([Night Orders Holm P]), BLANK(), [Night Orders Holm P] < 0.05)",
+            "formatString": "General",
+            "description": "Full-experiment significance after Holm correction.",
+            "lineageTag": "16132d36-a916-5acb-bab9-296f406c4963"
+          },
+          {
+            "name": "Stage 5 Weekly Lift CI Low",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_low]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved weekly lift interval lower bound; select a disconnected reference week.",
+            "lineageTag": "eb4bedea-62ba-55b1-8487-6e670fc75b64"
+          },
+          {
+            "name": "Stage 5 Weekly Lift CI High",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_high]), 100), BLANK())",
+            "formatString": "0.00%",
+            "description": "Saved weekly lift interval upper bound.",
+            "lineageTag": "2479c90b-6322-5649-834c-645f44e22b23"
+          },
+          {
+            "name": "Stage 5 Novelty Change CI Low pp",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_low]), BLANK())",
+            "formatString": "0.00",
+            "description": "Saved lower bound on late minus early lift, in percentage points.",
+            "lineageTag": "23859cc1-b727-5da9-8bd1-48c2045201a8"
+          },
+          {
+            "name": "Stage 5 Novelty Change CI High pp",
+            "expression": "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_high]), BLANK())",
+            "formatString": "0.00",
+            "description": "Saved upper bound on late minus early lift, in percentage points.",
+            "lineageTag": "bf6854f0-3fff-5aca-ad84-655d672fa814"
+          },
+          {
+            "name": "Eligible Store Nights",
+            "expression": "COALESCE(COUNTROWS(FactStoreNightCost), 0)",
+            "formatString": "#,0",
+            "description": "Eligible footprint count; date, city and store filters apply. Hour filters do not change the footprint.",
+            "lineageTag": "4f6109ad-2bfa-535a-95c1-f8f89ee3f252"
+          },
+          {
+            "name": "Zero Order Store Nights",
+            "expression": "CALCULATE([Eligible Store Nights], KEEPFILTERS(FactStoreNightCost[ZeroOrder] = TRUE()))",
+            "formatString": "#,0",
+            "description": "Eligible store-nights with no night orders.",
+            "lineageTag": "dd84f653-db3e-5aa2-bb5c-8a9b2c4a99c2"
+          },
+          {
+            "name": "Assigned Users without Orders",
+            "expression": "IF([Experiment Scope Valid], COALESCE(COUNTROWS(EXCEPT(VALUES(FactAssignment[customer_id]), CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())))), 0), BLANK())",
+            "formatString": "#,0",
+            "description": "Assigned users with no orders in the selected launch scope.",
+            "lineageTag": "27ee8968-415a-54ff-acda-d0783f4fd816"
+          },
+          {
+            "name": "Duplicate Order IDs in Cleaned Data",
+            "expression": "CALCULATE(COUNTROWS(FactOrders) - DISTINCTCOUNT(FactOrders[order_id]), REMOVEFILTERS())",
+            "formatString": "#,0",
+            "description": "Global cleaned-order duplicate ID check, ignoring report filters.",
+            "lineageTag": "60734e40-1ffc-5da5-b9a2-8ac50f10aceb"
+          },
+          {
+            "name": "Night Only Customers",
+            "expression": "VAR People = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) RETURN COALESCE(COUNTROWS(FILTER(People, [Night Orders] > 0 && [Day Orders] = 0)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "de2303bd-c9a9-5993-9f7e-d4a5f4b2b152",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Day Only Customers",
+            "expression": "VAR People = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) RETURN COALESCE(COUNTROWS(FILTER(People, [Day Orders] > 0 && [Night Orders] = 0)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "a6d1d320-0e12-5db3-96d3-78f5b883c9ac",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Mixed Period Customers",
+            "expression": "VAR People = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) RETURN COALESCE(COUNTROWS(FILTER(People, [Night Orders] > 0 && [Day Orders] > 0)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "fdaa6e94-7d62-54a7-8cb8-376c89505743",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Night Contribution Margin",
+            "expression": "CALCULATE([Contribution Margin], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "ed6f5e6c-3f65-531c-af09-366f16da26bc",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Day Contribution Margin",
+            "expression": "CALCULATE([Contribution Margin], KEEPFILTERS(DimTime[Period] = \"Day\"))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "ea2fc50a-d44d-59b9-824d-757c26fc6496",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Night Variable Contribution",
+            "expression": "CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "435c5aef-471e-5900-b575-66dff0a4cb18",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Break-even Night Orders",
+            "expression": "IF([Operational Cost Scope Valid] && NOT ISFILTERED(DimTime), VAR N = [Night Orders] VAR V = DIVIDE([Night Variable Contribution], N) VAR F = CALCULATE([Night Store Cost], KEEPFILTERS(DimTime[Period] = \"Night\")) RETURN IF(V > 0, ROUNDUP(DIVIDE(F, V), 0), BLANK()), BLANK())",
+            "formatString": "#,0",
+            "lineageTag": "4fafd27d-7104-5178-a76a-607bcc820e11",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Additional Night Orders to Break Even",
+            "expression": "IF(NOT ISBLANK([Break-even Night Orders]), MAX(0, [Break-even Night Orders] - [Night Orders]), BLANK())",
+            "formatString": "#,0",
+            "lineageTag": "41c01407-87d2-5908-93d3-6b65301e8176",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Scheduled Rider Cost per Order",
+            "expression": "LOOKUPVALUE(CostRiderByHour[rider_cost_per_order], CostRiderByHour[hour], SELECTEDVALUE(DimTime[Hour]))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "6d0ca566-6c81-51c5-906a-753a782e48b8",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Customers by Period Segment",
+            "expression": "SWITCH(SELECTEDVALUE(CustomerPeriodSegments[Segment]), \"Night only\", [Night Only Customers], \"Day only\", [Day Only Customers], \"Both\", [Mixed Period Customers], BLANK())",
+            "formatString": "#,0",
+            "lineageTag": "baf57dec-d08e-51ff-b7f4-f80cac13e778",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Waterfall Amount",
+            "expression": "IF([Operational Cost Scope Valid], SWITCH(SELECTEDVALUE(CostBridge[Step]), \"Net revenue\", [Net Revenue], \"Rider cost\", -[Rider Cost], \"Packaging cost\", -[Packaging Cost], \"Night store cost\", -[Night Store Cost], BLANK()), BLANK())",
+            "formatString": "₹#,0.00",
+            "lineageTag": "35a3aa76-80da-5ab0-9549-ef96d81f772b",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Order Share by Period",
+            "expression": "DIVIDE([Delivered Orders], CALCULATE([Delivered Orders], REMOVEFILTERS(DimTime[Period])))",
+            "formatString": "0.00%",
+            "lineageTag": "4c650391-86ba-57d7-a6b8-4e946733619e",
+            "description": "Stage 8D display measure."
+          },
+          {
+            "name": "Night Margin per Order",
+            "expression": "CALCULATE([Contribution Margin per Order], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+            "formatString": "₹#,0.00",
+            "lineageTag": "1cfc0586-a551-5c07-ae67-7f2800b4eee8",
+            "description": "Stage 8D display measure."
+          }
+        ]
+      },
+      {
+        "name": "FactRefunds",
+        "lineageTag": "809d60ee-bc4b-5262-822e-75a555ccb360",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none",
+            "lineageTag": "3d665a2b-fd34-5fa4-97fc-24325977c290"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "1be9b377-d0f5-5fe3-883f-fe1c003f179d"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "28ed1135-53fa-5843-87f7-86d551a310e5"
+          },
+          {
+            "name": "rider_id",
+            "dataType": "string",
+            "sourceColumn": "rider_id",
+            "summarizeBy": "none",
+            "lineageTag": "4079895b-b4d2-5b92-bbf9-25368b9e9a1f"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "a217f5b8-db6c-5f8f-8dd8-d641cec69e9f"
+          },
+          {
+            "name": "created_at_ist",
+            "dataType": "string",
+            "sourceColumn": "created_at_ist",
+            "summarizeBy": "none",
+            "lineageTag": "e92e31f3-de50-5071-bb11-46e5e9492390"
+          },
+          {
+            "name": "source_system",
+            "dataType": "string",
+            "sourceColumn": "source_system",
+            "summarizeBy": "none",
+            "lineageTag": "52de74e1-c341-5fe3-90ac-7bf5a2736d6f"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "94e67158-854a-5b18-a2f9-cd33fcf241c7"
+          },
+          {
+            "name": "gmv",
+            "dataType": "decimal",
+            "sourceColumn": "gmv",
+            "summarizeBy": "none",
+            "lineageTag": "b6c5463c-8358-5fe1-8e43-b565628d4d61"
+          },
+          {
+            "name": "discount",
+            "dataType": "decimal",
+            "sourceColumn": "discount",
+            "summarizeBy": "none",
+            "lineageTag": "f6809eb0-50a5-5c71-8f37-06239f964ade"
+          },
+          {
+            "name": "delivery_fee",
+            "dataType": "decimal",
+            "sourceColumn": "delivery_fee",
+            "summarizeBy": "none",
+            "lineageTag": "7b5af8e0-c60d-52d8-998c-e4bc73988613"
+          },
+          {
+            "name": "promo_code",
+            "dataType": "string",
+            "sourceColumn": "promo_code",
+            "summarizeBy": "none",
+            "lineageTag": "a781523b-38e5-5a12-9d2d-9fbc32b36a83"
+          },
+          {
+            "name": "promised_minutes",
+            "dataType": "int64",
+            "sourceColumn": "promised_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "b55e3aba-1ff3-5336-8ef4-8a99c38aee71"
+          },
+          {
+            "name": "delivered_minutes",
+            "dataType": "int64",
+            "sourceColumn": "delivered_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "2d9e3a2e-1674-58a5-9323-0f208fc1d687"
+          },
+          {
+            "name": "order_period",
+            "dataType": "string",
+            "sourceColumn": "order_period",
+            "summarizeBy": "none",
+            "lineageTag": "033f8e41-ca4d-590d-b065-ad886abd352e"
+          },
+          {
+            "name": "is_since_launch",
+            "dataType": "boolean",
+            "sourceColumn": "is_since_launch",
+            "summarizeBy": "none",
+            "lineageTag": "9b475cb9-3479-5f57-a675-cfbf161f2c61"
+          },
+          {
+            "name": "original_order_id",
+            "dataType": "string",
+            "sourceColumn": "original_order_id",
+            "summarizeBy": "none",
+            "lineageTag": "7aed7e5e-d66e-5931-a525-d33b9fc15486"
+          },
+          {
+            "name": "original_order_created_at_ist",
+            "dataType": "string",
+            "sourceColumn": "original_order_created_at_ist",
+            "summarizeBy": "none",
+            "lineageTag": "a3bb9289-bda2-581f-967f-d6464a2e3b5f"
+          },
+          {
+            "name": "original_order_period",
+            "dataType": "string",
+            "sourceColumn": "original_order_period",
+            "summarizeBy": "none",
+            "lineageTag": "3f181e1f-8bc9-5606-a9b5-823a55e0043d"
+          },
+          {
+            "name": "original_order_since_launch",
+            "dataType": "boolean",
+            "sourceColumn": "original_order_since_launch",
+            "summarizeBy": "none",
+            "lineageTag": "802f3f71-1b2a-50d0-87e9-cdb97a49f1b9"
+          },
+          {
+            "name": "original_order_city",
+            "dataType": "string",
+            "sourceColumn": "original_order_city",
+            "summarizeBy": "none",
+            "lineageTag": "76fbabb0-032a-58fd-a85d-7298a2e67685"
+          },
+          {
+            "name": "OriginalDateTimeIST",
+            "dataType": "dateTime",
+            "sourceColumn": "OriginalDateTimeIST",
+            "summarizeBy": "none",
+            "lineageTag": "8109f64a-655d-54aa-b7c3-b0dd9f041f06"
+          },
+          {
+            "name": "OriginalOrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OriginalOrderDate",
+            "summarizeBy": "none",
+            "lineageTag": "5c872f80-fb79-55b1-88dd-e5d4163f29ac"
+          },
+          {
+            "name": "OriginalOrderHour",
+            "dataType": "int64",
+            "sourceColumn": "OriginalOrderHour",
+            "summarizeBy": "none",
+            "lineageTag": "71479dae-1312-51e0-ad1c-3603f4d2dab5"
+          },
+          {
+            "name": "experiment_group",
+            "dataType": "string",
+            "sourceColumn": "experiment_group",
+            "summarizeBy": "none",
+            "lineageTag": "b1b2ad7f-0747-5e6e-825e-d811550eb82e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRefunds",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    fnIst = (v as nullable text) as datetime =>",
+                "    let",
+                "        s = if v=null then error \"Missing IST timestamp\" else v,",
+                "        valid = Text.Length(s)>=20 and List.Contains({\"+0530\",\"+05:30\"},Text.Range(s,19)) and Text.Middle(s,10,1)=\"T\",",
+                "        result = if valid then DateTime.FromText(Text.Start(s,19),",
+                "            [Format=\"yyyy-MM-ddTHH:mm:ss\",Culture=\"en-US\"])",
+                "            else error \"Expected cleaned IST timestamp with +0530 or +05:30\"",
+                "    in result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    FactRefunds = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/refunds.csv\",{",
+                "            {\"order_id\",type text},{\"customer_id\",type text},{\"store_id\",type text},{\"rider_id\",type text},",
+                "            {\"city\",type text},{\"created_at_ist\",type text},{\"source_system\",type text},{\"status\",type text},",
+                "            {\"gmv\",Currency.Type},{\"discount\",Currency.Type},{\"delivery_fee\",Currency.Type},{\"promo_code\",type text},",
+                "            {\"promised_minutes\",Int64.Type},{\"delivered_minutes\",Int64.Type},{\"order_period\",type text},",
+                "            {\"is_since_launch\",type logical},{\"original_order_id\",type text},",
+                "            {\"original_order_created_at_ist\",type text},{\"original_order_period\",type text},",
+                "            {\"original_order_since_launch\",type logical},{\"original_order_city\",type text}}),{\"order_id\"}),",
+                "        Local = Table.AddColumn(T,\"OriginalDateTimeIST\",each fnIst([original_order_created_at_ist]),type datetime),",
+                "        Date = Table.AddColumn(Local,\"OriginalOrderDate\",each Date.From([OriginalDateTimeIST]),type date),",
+                "        Hour = Table.AddColumn(Date,\"OriginalOrderHour\",each Time.Hour(Time.From([OriginalDateTimeIST])),Int64.Type),",
+                "        Check = if Table.RowCount(Table.SelectRows(Hour,each [status]<>\"REFUNDED\" or [gmv]>=0 or",
+                "            [original_order_period]<>(if [OriginalOrderHour]<4 then \"Night\" else \"Day\") or",
+                "            [original_order_since_launch]<>([OriginalDateTimeIST]>=#datetime(2026,9,28,0,0,0))))>0",
+                "            then error \"Refund attribution mismatch\" else Hour,",
+                "        A = Table.NestedJoin(Check,{\"customer_id\"},FactAssignment,{\"customer_id\"},\"Assignment\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(A,\"Assignment\",{\"experiment_group\"},{\"experiment_group\"}),",
+                "        Result = if Table.RowCount(Table.SelectRows(R,each [experiment_group]=null))>0",
+                "            then error \"Refund without assignment\" else R",
+                "    in Result",
+                "in",
+                "    FactRefunds"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactAssignment",
+        "lineageTag": "84c22cb1-7197-5da5-b0e4-43d22fd5b1bc",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "edb08630-c6f6-559a-b18f-8b9982769a59"
+          },
+          {
+            "name": "experiment_group",
+            "dataType": "string",
+            "sourceColumn": "experiment_group",
+            "summarizeBy": "none",
+            "lineageTag": "48877f67-dcff-5110-bcc9-1652bb38117e"
+          },
+          {
+            "name": "assigned_at",
+            "dataType": "dateTime",
+            "sourceColumn": "assigned_at",
+            "summarizeBy": "none",
+            "lineageTag": "ed18b428-fb15-587c-b5c8-a47a91084f92"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "lineageTag": "c88924c1-1353-55a4-8b33-402827aa1d97"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactAssignment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked",
+                "in",
+                "    FactAssignment"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactStoreNightCost",
+        "lineageTag": "9f822a9f-bec9-5ec9-a263-a20b527e5989",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "30946e1d-358d-52c0-9319-43468467bff3"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "42c705af-6051-5ddc-ae54-912f0d13e9b8"
+          },
+          {
+            "name": "ServiceDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ServiceDate",
+            "summarizeBy": "none",
+            "lineageTag": "95621328-3fe3-59a4-9c4f-aabfbee74bb6"
+          },
+          {
+            "name": "NightOrders",
+            "dataType": "int64",
+            "sourceColumn": "NightOrders",
+            "summarizeBy": "none",
+            "lineageTag": "4cc4d007-b296-519b-99f9-6d194c04f194"
+          },
+          {
+            "name": "FixedCostINR",
+            "dataType": "decimal",
+            "sourceColumn": "FixedCostINR",
+            "summarizeBy": "none",
+            "lineageTag": "7369eb7a-b917-5d92-8ecb-987647bc2a48"
+          },
+          {
+            "name": "ZeroOrder",
+            "dataType": "boolean",
+            "sourceColumn": "ZeroOrder",
+            "summarizeBy": "none",
+            "lineageTag": "f8d36554-f321-5a99-857d-31f9cdc457e9"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactStoreNightCost",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimStore = let",
+                "        T = fnCsv(\"stage2/processed/stores.csv\",",
+                "            {{\"store_id\",type text},{\"city\",type text},{\"night_enabled\",type logical}})",
+                "    in fnKey(T,{\"store_id\"}),",
+                "    fnIst = (v as nullable text) as datetime =>",
+                "    let",
+                "        s = if v=null then error \"Missing IST timestamp\" else v,",
+                "        valid = Text.Length(s)>=20 and List.Contains({\"+0530\",\"+05:30\"},Text.Range(s,19)) and Text.Middle(s,10,1)=\"T\",",
+                "        result = if valid then DateTime.FromText(Text.Start(s,19),",
+                "            [Format=\"yyyy-MM-ddTHH:mm:ss\",Culture=\"en-US\"])",
+                "            else error \"Expected cleaned IST timestamp with +0530 or +05:30\"",
+                "    in result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    CostRiderByHour = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/cost_rider_by_hour.csv\",",
+                "            {{\"hour\",Int64.Type},{\"rider_cost_per_order\",Currency.Type}}),{\"hour\"})",
+                "    in if List.Sort(T[hour])<>{0..23} then error \"Expected all 24 hours\" else T,",
+                "    FactOrders = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/orders.csv\",{",
+                "            {\"order_id\",type text},{\"customer_id\",type text},{\"store_id\",type text},{\"rider_id\",type text},",
+                "            {\"city\",type text},{\"created_at_ist\",type text},{\"source_system\",type text},{\"status\",type text},",
+                "            {\"gmv\",Currency.Type},{\"discount\",Currency.Type},{\"delivery_fee\",Currency.Type},{\"promo_code\",type text},",
+                "            {\"promised_minutes\",Int64.Type},{\"delivered_minutes\",Int64.Type},{\"order_period\",type text},",
+                "            {\"is_since_launch\",type logical}}),{\"order_id\"}),",
+                "        Status = if Table.RowCount(Table.SelectRows(T,each [status]<>\"DELIVERED\"))>0",
+                "            then error \"Unexpected non-delivered row in cleaned orders\" else T,",
+                "        Local = Table.AddColumn(Status,\"OrderDateTimeIST\",each fnIst([created_at_ist]),type datetime),",
+                "        Date = Table.AddColumn(Local,\"OrderDate\",each Date.From([OrderDateTimeIST]),type date),",
+                "        Time = Table.AddColumn(Date,\"OrderTime\",each Time.From([OrderDateTimeIST]),type time),",
+                "        Hour = Table.AddColumn(Time,\"OrderHour\",each Time.Hour([OrderTime]),Int64.Type),",
+                "        Period = Table.AddColumn(Hour,\"PeriodCheck\",each if [OrderHour]<4 then \"Night\" else \"Day\",type text),",
+                "        Launch = Table.AddColumn(Period,\"LaunchCheck\",each [OrderDateTimeIST]>=#datetime(2026,9,28,0,0,0),type logical),",
+                "        Check = if Table.RowCount(Table.SelectRows(Launch,each [PeriodCheck]<>[order_period] or",
+                "            [LaunchCheck]<>[is_since_launch]))>0 then error \"Order classification mismatch\" else Launch,",
+                "        A = Table.NestedJoin(Check,{\"customer_id\"},FactAssignment,{\"customer_id\"},\"Assignment\",JoinKind.LeftOuter),",
+                "        Group = Table.ExpandTableColumn(A,\"Assignment\",{\"experiment_group\"},{\"experiment_group\"}),",
+                "        H = Table.NestedJoin(Group,{\"OrderHour\"},CostRiderByHour,{\"hour\"},\"HourlyCost\",JoinKind.LeftOuter),",
+                "        Cost = Table.ExpandTableColumn(H,\"HourlyCost\",{\"rider_cost_per_order\"},{\"RiderCostPerOrder\"}),",
+                "        Result = if Table.RowCount(Table.SelectRows(Cost,each [experiment_group]=null or [RiderCostPerOrder]=null))>0",
+                "            then error \"Missing assignment or hourly cost\" else Table.RemoveColumns(Cost,{\"PeriodCheck\",\"LaunchCheck\"})",
+                "    in Result,",
+                "    CostConfig = let",
+                "        J = Json.Document(File.Contents(pRoot & \"/stage2/processed/cost_sheet.json\")),",
+                "        T = #table({\"gross_margin_on_goods\",\"packaging_cost_per_order\",\"night_store_cost_per_store_per_night_inr\"},",
+                "            {{J[gross_margin_on_goods],J[packaging_cost_per_order],J[night_store_cost_per_store_per_night_inr]}}),",
+                "        R = Table.TransformColumnTypes(T,{{\"gross_margin_on_goods\",type number},",
+                "            {\"packaging_cost_per_order\",Currency.Type},{\"night_store_cost_per_store_per_night_inr\",Currency.Type}},\"en-US\")",
+                "    in R,",
+                "    FactStoreNightCost = let",
+                "        Stores = Table.SelectColumns(Table.SelectRows(DimStore,each [night_enabled]=true),{\"store_id\",\"city\"}),",
+                "        LastDate = List.Max(FactOrders[OrderDate]),",
+                "        Dates = Table.FromList(List.Dates(#date(2026,9,28),Duration.Days(LastDate-#date(2026,9,28))+1,",
+                "            #duration(1,0,0,0)),Splitter.SplitByNothing(),{\"ServiceDate\"}),",
+                "        Typed = Table.TransformColumnTypes(Dates,{{\"ServiceDate\",type date}}),",
+                "        Cross = Table.ExpandTableColumn(Table.AddColumn(Stores,\"Dates\",each Typed),\"Dates\",{\"ServiceDate\"}),",
+                "        Night = Table.SelectRows(FactOrders,each [is_since_launch]=true and [order_period]=\"Night\"),",
+                "        Counts = Table.Group(Night,{\"store_id\",\"OrderDate\"},{{\"NightOrders\",each Table.RowCount(_),Int64.Type}}),",
+                "        J = Table.NestedJoin(Cross,{\"store_id\",\"ServiceDate\"},Counts,{\"store_id\",\"OrderDate\"},\"Counts\",JoinKind.LeftOuter),",
+                "        E = Table.ExpandTableColumn(J,\"Counts\",{\"NightOrders\"}),",
+                "        N = Table.ReplaceValue(E,null,0,Replacer.ReplaceValue,{\"NightOrders\"}),",
+                "        C = Table.AddColumn(N,\"FixedCostINR\",each CostConfig{0}[night_store_cost_per_store_per_night_inr],Currency.Type),",
+                "        Z = Table.AddColumn(C,\"ZeroOrder\",each [NightOrders]=0,type logical)",
+                "    in fnKey(Z,{\"store_id\",\"ServiceDate\"})",
+                "in",
+                "    FactStoreNightCost"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactFixedCostAllocation",
+        "lineageTag": "88633b4e-4a7f-5f4b-b311-0b534f287308",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "6fa46ea4-10a4-509f-8ebb-e8f6f9050578"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "9d82ff39-5c11-5d4e-b3f0-4e91cc0b700e"
+          },
+          {
+            "name": "ServiceDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ServiceDate",
+            "summarizeBy": "none",
+            "lineageTag": "3e8bf0b5-a2bf-59df-b630-22c2e8a515bf"
+          },
+          {
+            "name": "OrderHour",
+            "dataType": "int64",
+            "sourceColumn": "OrderHour",
+            "summarizeBy": "none",
+            "lineageTag": "c7f41980-6a3c-5aaa-a201-fbc1cdf940ae"
+          },
+          {
+            "name": "NightOrders",
+            "dataType": "int64",
+            "sourceColumn": "NightOrders",
+            "summarizeBy": "none",
+            "lineageTag": "2169d1c8-87a3-5682-bfc8-cc1900d5332d"
+          },
+          {
+            "name": "ZeroOrder",
+            "dataType": "boolean",
+            "sourceColumn": "ZeroOrder",
+            "summarizeBy": "none",
+            "lineageTag": "3ae67217-081a-56e2-936d-8296480980a3"
+          },
+          {
+            "name": "HourOrders",
+            "dataType": "int64",
+            "sourceColumn": "HourOrders",
+            "summarizeBy": "none",
+            "lineageTag": "fc0a542b-74f3-5892-880e-e40b4c3a1632"
+          },
+          {
+            "name": "AllocatedFixedCostINR",
+            "dataType": "double",
+            "sourceColumn": "AllocatedFixedCostINR",
+            "summarizeBy": "none",
+            "lineageTag": "90137c4f-4378-593a-963f-6b27072edf36"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactFixedCostAllocation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    fnIst = (v as nullable text) as datetime =>",
+                "    let",
+                "        s = if v=null then error \"Missing IST timestamp\" else v,",
+                "        valid = Text.Length(s)>=20 and List.Contains({\"+0530\",\"+05:30\"},Text.Range(s,19)) and Text.Middle(s,10,1)=\"T\",",
+                "        result = if valid then DateTime.FromText(Text.Start(s,19),",
+                "            [Format=\"yyyy-MM-ddTHH:mm:ss\",Culture=\"en-US\"])",
+                "            else error \"Expected cleaned IST timestamp with +0530 or +05:30\"",
+                "    in result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    CostRiderByHour = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/cost_rider_by_hour.csv\",",
+                "            {{\"hour\",Int64.Type},{\"rider_cost_per_order\",Currency.Type}}),{\"hour\"})",
+                "    in if List.Sort(T[hour])<>{0..23} then error \"Expected all 24 hours\" else T,",
+                "    FactOrders = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/orders.csv\",{",
+                "            {\"order_id\",type text},{\"customer_id\",type text},{\"store_id\",type text},{\"rider_id\",type text},",
+                "            {\"city\",type text},{\"created_at_ist\",type text},{\"source_system\",type text},{\"status\",type text},",
+                "            {\"gmv\",Currency.Type},{\"discount\",Currency.Type},{\"delivery_fee\",Currency.Type},{\"promo_code\",type text},",
+                "            {\"promised_minutes\",Int64.Type},{\"delivered_minutes\",Int64.Type},{\"order_period\",type text},",
+                "            {\"is_since_launch\",type logical}}),{\"order_id\"}),",
+                "        Status = if Table.RowCount(Table.SelectRows(T,each [status]<>\"DELIVERED\"))>0",
+                "            then error \"Unexpected non-delivered row in cleaned orders\" else T,",
+                "        Local = Table.AddColumn(Status,\"OrderDateTimeIST\",each fnIst([created_at_ist]),type datetime),",
+                "        Date = Table.AddColumn(Local,\"OrderDate\",each Date.From([OrderDateTimeIST]),type date),",
+                "        Time = Table.AddColumn(Date,\"OrderTime\",each Time.From([OrderDateTimeIST]),type time),",
+                "        Hour = Table.AddColumn(Time,\"OrderHour\",each Time.Hour([OrderTime]),Int64.Type),",
+                "        Period = Table.AddColumn(Hour,\"PeriodCheck\",each if [OrderHour]<4 then \"Night\" else \"Day\",type text),",
+                "        Launch = Table.AddColumn(Period,\"LaunchCheck\",each [OrderDateTimeIST]>=#datetime(2026,9,28,0,0,0),type logical),",
+                "        Check = if Table.RowCount(Table.SelectRows(Launch,each [PeriodCheck]<>[order_period] or",
+                "            [LaunchCheck]<>[is_since_launch]))>0 then error \"Order classification mismatch\" else Launch,",
+                "        A = Table.NestedJoin(Check,{\"customer_id\"},FactAssignment,{\"customer_id\"},\"Assignment\",JoinKind.LeftOuter),",
+                "        Group = Table.ExpandTableColumn(A,\"Assignment\",{\"experiment_group\"},{\"experiment_group\"}),",
+                "        H = Table.NestedJoin(Group,{\"OrderHour\"},CostRiderByHour,{\"hour\"},\"HourlyCost\",JoinKind.LeftOuter),",
+                "        Cost = Table.ExpandTableColumn(H,\"HourlyCost\",{\"rider_cost_per_order\"},{\"RiderCostPerOrder\"}),",
+                "        Result = if Table.RowCount(Table.SelectRows(Cost,each [experiment_group]=null or [RiderCostPerOrder]=null))>0",
+                "            then error \"Missing assignment or hourly cost\" else Table.RemoveColumns(Cost,{\"PeriodCheck\",\"LaunchCheck\"})",
+                "    in Result,",
+                "    DimStore = let",
+                "        T = fnCsv(\"stage2/processed/stores.csv\",",
+                "            {{\"store_id\",type text},{\"city\",type text},{\"night_enabled\",type logical}})",
+                "    in fnKey(T,{\"store_id\"}),",
+                "    CostConfig = let",
+                "        J = Json.Document(File.Contents(pRoot & \"/stage2/processed/cost_sheet.json\")),",
+                "        T = #table({\"gross_margin_on_goods\",\"packaging_cost_per_order\",\"night_store_cost_per_store_per_night_inr\"},",
+                "            {{J[gross_margin_on_goods],J[packaging_cost_per_order],J[night_store_cost_per_store_per_night_inr]}}),",
+                "        R = Table.TransformColumnTypes(T,{{\"gross_margin_on_goods\",type number},",
+                "            {\"packaging_cost_per_order\",Currency.Type},{\"night_store_cost_per_store_per_night_inr\",Currency.Type}},\"en-US\")",
+                "    in R,",
+                "    FactStoreNightCost = let",
+                "        Stores = Table.SelectColumns(Table.SelectRows(DimStore,each [night_enabled]=true),{\"store_id\",\"city\"}),",
+                "        LastDate = List.Max(FactOrders[OrderDate]),",
+                "        Dates = Table.FromList(List.Dates(#date(2026,9,28),Duration.Days(LastDate-#date(2026,9,28))+1,",
+                "            #duration(1,0,0,0)),Splitter.SplitByNothing(),{\"ServiceDate\"}),",
+                "        Typed = Table.TransformColumnTypes(Dates,{{\"ServiceDate\",type date}}),",
+                "        Cross = Table.ExpandTableColumn(Table.AddColumn(Stores,\"Dates\",each Typed),\"Dates\",{\"ServiceDate\"}),",
+                "        Night = Table.SelectRows(FactOrders,each [is_since_launch]=true and [order_period]=\"Night\"),",
+                "        Counts = Table.Group(Night,{\"store_id\",\"OrderDate\"},{{\"NightOrders\",each Table.RowCount(_),Int64.Type}}),",
+                "        J = Table.NestedJoin(Cross,{\"store_id\",\"ServiceDate\"},Counts,{\"store_id\",\"OrderDate\"},\"Counts\",JoinKind.LeftOuter),",
+                "        E = Table.ExpandTableColumn(J,\"Counts\",{\"NightOrders\"}),",
+                "        N = Table.ReplaceValue(E,null,0,Replacer.ReplaceValue,{\"NightOrders\"}),",
+                "        C = Table.AddColumn(N,\"FixedCostINR\",each CostConfig{0}[night_store_cost_per_store_per_night_inr],Currency.Type),",
+                "        Z = Table.AddColumn(C,\"ZeroOrder\",each [NightOrders]=0,type logical)",
+                "    in fnKey(Z,{\"store_id\",\"ServiceDate\"}),",
+                "    FactFixedCostAllocation = let",
+                "        Night = Table.SelectRows(FactOrders,each [is_since_launch]=true and [order_period]=\"Night\"),",
+                "        Counts = Table.Group(Night,{\"store_id\",\"OrderDate\",\"OrderHour\"},{{\"HourOrders\",each Table.RowCount(_),Int64.Type}}),",
+                "        Base = Table.AddColumn(FactStoreNightCost,\"OrderHour\",each {0..3},type list),",
+                "        Hours = Table.ExpandListColumn(Base,\"OrderHour\"),",
+                "        Typed = Table.TransformColumnTypes(Hours,{{\"OrderHour\",Int64.Type}}),",
+                "        J = Table.NestedJoin(Typed,{\"store_id\",\"ServiceDate\",\"OrderHour\"},Counts,{\"store_id\",\"OrderDate\",\"OrderHour\"},\"Counts\",JoinKind.LeftOuter),",
+                "        E = Table.ExpandTableColumn(J,\"Counts\",{\"HourOrders\"}),",
+                "        N = Table.ReplaceValue(E,null,0,Replacer.ReplaceValue,{\"HourOrders\"}),",
+                "        A = Table.AddColumn(N,\"AllocatedFixedCostINR\",each if [NightOrders]=0 then [FixedCostINR]/4",
+                "            else [FixedCostINR]*[HourOrders]/[NightOrders],type number),",
+                "        R = Table.RemoveColumns(A,{\"FixedCostINR\"})",
+                "    in fnKey(R,{\"store_id\",\"ServiceDate\",\"OrderHour\"})",
+                "in",
+                "    FactFixedCostAllocation"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "lineageTag": "8137a870-7370-5eda-bf18-2704b89cd5b0",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "d08f1506-de29-57ef-9a42-c34a5cb1c8d2"
+          },
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "lineageTag": "fce62803-13a4-5513-aa6d-97214a344ab9"
+          },
+          {
+            "name": "WeekSinceLaunch",
+            "dataType": "int64",
+            "sourceColumn": "WeekSinceLaunch",
+            "summarizeBy": "none",
+            "lineageTag": "04ed8b28-a752-5428-b19c-2f55be8b60ae"
+          },
+          {
+            "name": "IsSinceLaunch",
+            "dataType": "boolean",
+            "sourceColumn": "IsSinceLaunch",
+            "summarizeBy": "none",
+            "lineageTag": "c49880b3-4b69-5451-b26c-0af5702a0269"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    fnIst = (v as nullable text) as datetime =>",
+                "    let",
+                "        s = if v=null then error \"Missing IST timestamp\" else v,",
+                "        valid = Text.Length(s)>=20 and List.Contains({\"+0530\",\"+05:30\"},Text.Range(s,19)) and Text.Middle(s,10,1)=\"T\",",
+                "        result = if valid then DateTime.FromText(Text.Start(s,19),",
+                "            [Format=\"yyyy-MM-ddTHH:mm:ss\",Culture=\"en-US\"])",
+                "            else error \"Expected cleaned IST timestamp with +0530 or +05:30\"",
+                "    in result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    CostRiderByHour = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/cost_rider_by_hour.csv\",",
+                "            {{\"hour\",Int64.Type},{\"rider_cost_per_order\",Currency.Type}}),{\"hour\"})",
+                "    in if List.Sort(T[hour])<>{0..23} then error \"Expected all 24 hours\" else T,",
+                "    FactOrders = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/orders.csv\",{",
+                "            {\"order_id\",type text},{\"customer_id\",type text},{\"store_id\",type text},{\"rider_id\",type text},",
+                "            {\"city\",type text},{\"created_at_ist\",type text},{\"source_system\",type text},{\"status\",type text},",
+                "            {\"gmv\",Currency.Type},{\"discount\",Currency.Type},{\"delivery_fee\",Currency.Type},{\"promo_code\",type text},",
+                "            {\"promised_minutes\",Int64.Type},{\"delivered_minutes\",Int64.Type},{\"order_period\",type text},",
+                "            {\"is_since_launch\",type logical}}),{\"order_id\"}),",
+                "        Status = if Table.RowCount(Table.SelectRows(T,each [status]<>\"DELIVERED\"))>0",
+                "            then error \"Unexpected non-delivered row in cleaned orders\" else T,",
+                "        Local = Table.AddColumn(Status,\"OrderDateTimeIST\",each fnIst([created_at_ist]),type datetime),",
+                "        Date = Table.AddColumn(Local,\"OrderDate\",each Date.From([OrderDateTimeIST]),type date),",
+                "        Time = Table.AddColumn(Date,\"OrderTime\",each Time.From([OrderDateTimeIST]),type time),",
+                "        Hour = Table.AddColumn(Time,\"OrderHour\",each Time.Hour([OrderTime]),Int64.Type),",
+                "        Period = Table.AddColumn(Hour,\"PeriodCheck\",each if [OrderHour]<4 then \"Night\" else \"Day\",type text),",
+                "        Launch = Table.AddColumn(Period,\"LaunchCheck\",each [OrderDateTimeIST]>=#datetime(2026,9,28,0,0,0),type logical),",
+                "        Check = if Table.RowCount(Table.SelectRows(Launch,each [PeriodCheck]<>[order_period] or",
+                "            [LaunchCheck]<>[is_since_launch]))>0 then error \"Order classification mismatch\" else Launch,",
+                "        A = Table.NestedJoin(Check,{\"customer_id\"},FactAssignment,{\"customer_id\"},\"Assignment\",JoinKind.LeftOuter),",
+                "        Group = Table.ExpandTableColumn(A,\"Assignment\",{\"experiment_group\"},{\"experiment_group\"}),",
+                "        H = Table.NestedJoin(Group,{\"OrderHour\"},CostRiderByHour,{\"hour\"},\"HourlyCost\",JoinKind.LeftOuter),",
+                "        Cost = Table.ExpandTableColumn(H,\"HourlyCost\",{\"rider_cost_per_order\"},{\"RiderCostPerOrder\"}),",
+                "        Result = if Table.RowCount(Table.SelectRows(Cost,each [experiment_group]=null or [RiderCostPerOrder]=null))>0",
+                "            then error \"Missing assignment or hourly cost\" else Table.RemoveColumns(Cost,{\"PeriodCheck\",\"LaunchCheck\"})",
+                "    in Result,",
+                "    DimDate = let",
+                "        Start = Date.StartOfWeek(List.Min(FactOrders[OrderDate]),Day.Monday),",
+                "        End = Date.EndOfWeek(List.Max(FactOrders[OrderDate]),Day.Monday),",
+                "        Dates = Table.FromList(List.Dates(Start,Duration.Days(End-Start)+1,#duration(1,0,0,0)),",
+                "            Splitter.SplitByNothing(),{\"Date\"}),",
+                "        Typed = Table.TransformColumnTypes(Dates,{{\"Date\",type date}}),",
+                "        Week = Table.AddColumn(Typed,\"WeekStart\",each Date.StartOfWeek([Date],Day.Monday),type date),",
+                "        Index = Table.AddColumn(Week,\"WeekSinceLaunch\",each Number.RoundDown(Duration.Days([Date]-#date(2026,9,28))/7)+1,Int64.Type),",
+                "        Launch = Table.AddColumn(Index,\"IsSinceLaunch\",each [Date]>=#date(2026,9,28),type logical)",
+                "    in fnKey(Launch,{\"Date\"})",
+                "in",
+                "    DimDate"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimTime",
+        "lineageTag": "0068f462-180a-5830-be1f-c7bae213e8be",
+        "columns": [
+          {
+            "name": "Hour",
+            "dataType": "int64",
+            "sourceColumn": "Hour",
+            "summarizeBy": "none",
+            "lineageTag": "578d609d-5ba9-556b-bdbe-6b7126cc12ac"
+          },
+          {
+            "name": "HourBand",
+            "dataType": "string",
+            "sourceColumn": "HourBand",
+            "summarizeBy": "none",
+            "lineageTag": "f4368abd-c3d7-5d0a-88ed-340347508549"
+          },
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Period",
+            "summarizeBy": "none",
+            "lineageTag": "9635d0f9-400e-5b29-8f2c-fe1f55453fb7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimTime",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimTime = let",
+                "        T = Table.FromList({0..23},Splitter.SplitByNothing(),{\"Hour\"}),",
+                "        Typed = Table.TransformColumnTypes(T,{{\"Hour\",Int64.Type}}),",
+                "        Band = Table.AddColumn(Typed,\"HourBand\",each",
+                "            let h=Number.IntegerDivide([Hour],4)*4 in",
+                "            Text.PadStart(Text.From(h),2,\"0\") & \"-\" & Text.PadStart(Text.From(h+3),2,\"0\"),type text),",
+                "        Period = Table.AddColumn(Band,\"Period\",each if [Hour]<4 then \"Night\" else \"Day\",type text)",
+                "    in fnKey(Period,{\"Hour\"})",
+                "in",
+                "    DimTime"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCity",
+        "lineageTag": "db5adf6e-1de7-5c63-bd76-807587371a9b",
+        "columns": [
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "lineageTag": "96939d7c-881e-58fb-8a53-033ccbd8c8ca"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    CityMapping = let",
+                "        T = fnCsv(\"stage2/processed/city_mapping.csv\",{{\"raw_city\",type text},{\"standard_city\",type text}})",
+                "    in fnKey(T,{\"raw_city\"}),",
+                "    DimCity = let",
+                "        T = Table.Distinct(Table.SelectColumns(CityMapping,{\"standard_city\"})),",
+                "        R = Table.RenameColumns(T,{{\"standard_city\",\"City\"}})",
+                "    in fnKey(R,{\"City\"})",
+                "in",
+                "    DimCity"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "lineageTag": "9bc7f2bb-20fb-55ad-8e50-2700fdbb427f",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "lineageTag": "99b6d4d8-7d93-5587-a173-602e451aa8b0"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "3592b0eb-a118-5206-8853-0a1fde021f8e"
+          },
+          {
+            "name": "signup_date",
+            "dataType": "dateTime",
+            "sourceColumn": "signup_date",
+            "summarizeBy": "none",
+            "lineageTag": "cb7d80e7-18d2-505a-af24-5f6b4e00ce6e"
+          },
+          {
+            "name": "SignupMonth",
+            "dataType": "dateTime",
+            "sourceColumn": "SignupMonth",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy",
+            "lineageTag": "38722023-2ab9-52d8-a98e-8698273cebd8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"})",
+                "in",
+                "    Table.AddColumn(DimCustomer,\"SignupMonth\",each Date.StartOfMonth([signup_date]),type date)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimStore",
+        "lineageTag": "d2a566ee-1151-5b3f-894a-1b0113b6daf0",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "lineageTag": "bef78c29-ac6a-56f5-8e8b-d14511faf84f"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "67209b37-7389-58ac-b23c-655fe1730486"
+          },
+          {
+            "name": "night_enabled",
+            "dataType": "boolean",
+            "sourceColumn": "night_enabled",
+            "summarizeBy": "none",
+            "lineageTag": "95c3c812-a231-50cb-881b-6d9398afc071"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStore",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimStore = let",
+                "        T = fnCsv(\"stage2/processed/stores.csv\",",
+                "            {{\"store_id\",type text},{\"city\",type text},{\"night_enabled\",type logical}})",
+                "    in fnKey(T,{\"store_id\"})",
+                "in",
+                "    DimStore"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimRider",
+        "lineageTag": "e33237af-9c9f-51e7-bbe3-9387bfa69f20",
+        "columns": [
+          {
+            "name": "rider_id",
+            "dataType": "string",
+            "sourceColumn": "rider_id",
+            "summarizeBy": "none",
+            "lineageTag": "86b6838f-deb9-58b3-8ae9-3aa805382dbb"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none",
+            "lineageTag": "677b9ca1-3ba1-53b1-8d96-15b50fcb64b3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimRider",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimRider = let",
+                "        T = fnCsv(\"stage2/processed/riders.csv\",{{\"rider_id\",type text},{\"city\",type text}})",
+                "    in fnKey(T,{\"rider_id\"})",
+                "in",
+                "    DimRider"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimExperiment",
+        "lineageTag": "b97e36ae-bdc8-5f78-b9e1-213cf0306ac3",
+        "columns": [
+          {
+            "name": "experiment_group",
+            "dataType": "string",
+            "sourceColumn": "experiment_group",
+            "summarizeBy": "none",
+            "lineageTag": "70cf8c06-0a07-59d7-9828-2d16ab94bc8d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimExperiment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    DimCustomer = let",
+                "        T = fnCsv(\"stage2/processed/customers.csv\",",
+                "            {{\"customer_id\",type text},{\"city\",type text},{\"signup_date\",type date}})",
+                "    in fnKey(T,{\"customer_id\"}),",
+                "    FactAssignment = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/experiment_assignment.csv\",",
+                "            {{\"customer_id\",type text},{\"experiment_group\",type text},{\"assigned_at\",type date}}),{\"customer_id\"}),",
+                "        J = Table.NestedJoin(T,{\"customer_id\"},DimCustomer,{\"customer_id\"},\"Customer\",JoinKind.LeftOuter),",
+                "        R = Table.ExpandTableColumn(J,\"Customer\",{\"city\"},{\"City\"}),",
+                "        Checked = if Table.RowCount(Table.SelectRows(R,each [City]=null))>0",
+                "            then error \"Assignment without customer\" else R",
+                "    in Checked,",
+                "    DimExperiment = let",
+                "        T = Table.Distinct(Table.SelectColumns(FactAssignment,{\"experiment_group\"}))",
+                "    in fnKey(T,{\"experiment_group\"})",
+                "in",
+                "    DimExperiment"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "CostConfig",
+        "lineageTag": "ce5e0d61-ba04-5f66-ae14-980c53d5c065",
+        "columns": [
+          {
+            "name": "gross_margin_on_goods",
+            "dataType": "double",
+            "sourceColumn": "gross_margin_on_goods",
+            "summarizeBy": "none",
+            "lineageTag": "12935e78-b557-5dde-a2f0-d56d4fb1166a"
+          },
+          {
+            "name": "packaging_cost_per_order",
+            "dataType": "decimal",
+            "sourceColumn": "packaging_cost_per_order",
+            "summarizeBy": "none",
+            "lineageTag": "1d8420e3-f36b-5a96-9c0b-d9adc8af2095"
+          },
+          {
+            "name": "night_store_cost_per_store_per_night_inr",
+            "dataType": "decimal",
+            "sourceColumn": "night_store_cost_per_store_per_night_inr",
+            "summarizeBy": "none",
+            "lineageTag": "cbfc9d55-f719-5e28-a800-36e7b16f2c95"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostConfig",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    CostConfig = let",
+                "        J = Json.Document(File.Contents(pRoot & \"/stage2/processed/cost_sheet.json\")),",
+                "        T = #table({\"gross_margin_on_goods\",\"packaging_cost_per_order\",\"night_store_cost_per_store_per_night_inr\"},",
+                "            {{J[gross_margin_on_goods],J[packaging_cost_per_order],J[night_store_cost_per_store_per_night_inr]}}),",
+                "        R = Table.TransformColumnTypes(T,{{\"gross_margin_on_goods\",type number},",
+                "            {\"packaging_cost_per_order\",Currency.Type},{\"night_store_cost_per_store_per_night_inr\",Currency.Type}},\"en-US\")",
+                "    in R",
+                "in",
+                "    CostConfig"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "CostRiderByHour",
+        "lineageTag": "89bb42c6-8265-5037-b066-deae1c3c3924",
+        "columns": [
+          {
+            "name": "hour",
+            "dataType": "int64",
+            "sourceColumn": "hour",
+            "summarizeBy": "none",
+            "lineageTag": "e0eaef58-32ff-503e-9471-c84e0369320b"
+          },
+          {
+            "name": "rider_cost_per_order",
+            "dataType": "decimal",
+            "sourceColumn": "rider_cost_per_order",
+            "summarizeBy": "none",
+            "lineageTag": "3ec57990-2ba4-5885-a30b-5afb77c6567e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostRiderByHour",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    CostRiderByHour = let",
+                "        T = fnKey(fnCsv(\"stage2/processed/cost_rider_by_hour.csv\",",
+                "            {{\"hour\",Int64.Type},{\"rider_cost_per_order\",Currency.Type}}),{\"hour\"})",
+                "    in if List.Sort(T[hour])<>{0..23} then error \"Expected all 24 hours\" else T",
+                "in",
+                "    CostRiderByHour"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage2RowFlow",
+        "lineageTag": "79be55e5-5d5c-5d31-a6cc-71ef729e7d2f",
+        "columns": [
+          {
+            "name": "step",
+            "dataType": "string",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "36634151-bc2f-511c-bf07-8a3969090068"
+          },
+          {
+            "name": "before",
+            "dataType": "int64",
+            "sourceColumn": "before",
+            "summarizeBy": "none",
+            "lineageTag": "85afbf8a-7b93-5aaf-8ca6-199c02fc39f1"
+          },
+          {
+            "name": "removed_or_routed",
+            "dataType": "int64",
+            "sourceColumn": "removed_or_routed",
+            "summarizeBy": "none",
+            "lineageTag": "3c1d5828-b1eb-59f0-8e06-8dc23f3233cc"
+          },
+          {
+            "name": "after",
+            "dataType": "int64",
+            "sourceColumn": "after",
+            "summarizeBy": "none",
+            "lineageTag": "11a36034-b98f-509c-a980-c3bd260a485a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage2RowFlow",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    Stage2RowFlow = let",
+                "        T = fnCsv(\"stage2/audit/row_flow.csv\",{{\"step\",type text},{\"before\",Int64.Type},",
+                "            {\"removed_or_routed\",Int64.Type},{\"after\",Int64.Type}})",
+                "    in fnKey(T,{\"step\"})",
+                "in",
+                "    Stage2RowFlow"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage3MetricReference",
+        "lineageTag": "da2f7563-1cbc-5943-9ef6-c023025a940e",
+        "columns": [
+          {
+            "name": "q_no",
+            "dataType": "int64",
+            "sourceColumn": "q_no",
+            "summarizeBy": "none",
+            "lineageTag": "c7802607-cca8-5e58-97bd-7a751e6067f5"
+          },
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "lineageTag": "463c4201-2ae4-5ac3-aa86-ba7e5b4b0793"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "lineageTag": "caa5044c-7921-5de5-9e8d-aef79405cec5"
+          },
+          {
+            "name": "exact_value_fraction",
+            "dataType": "string",
+            "sourceColumn": "exact_value_fraction",
+            "summarizeBy": "none",
+            "lineageTag": "62da627c-f389-5a04-b38c-7a51115d59bb"
+          },
+          {
+            "name": "decimal_value_12dp",
+            "dataType": "double",
+            "sourceColumn": "decimal_value_12dp",
+            "summarizeBy": "none",
+            "lineageTag": "974790de-5000-5ce1-ad32-38e04c4698e9"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none",
+            "lineageTag": "c5bf8e13-2157-5a9c-8b1c-fe80269ef764"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage3MetricReference",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    Stage3MetricReference = let",
+                "        T = fnCsv(\"stage3/final_metrics.csv\",{{\"q_no\",Int64.Type},{\"metric\",type text},{\"segment\",type text},",
+                "            {\"exact_value_fraction\",type text},{\"decimal_value_12dp\",type number},{\"unit\",type text}})",
+                "    in fnKey(T,{\"q_no\",\"metric\",\"segment\"})",
+                "in",
+                "    Stage3MetricReference"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage5Statistics",
+        "lineageTag": "6cf45592-e92f-566a-8f1b-d0ddb3489a66",
+        "columns": [
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "lineageTag": "e6e2b6eb-b1b4-50f1-b0b4-68106d502922"
+          },
+          {
+            "name": "unit",
+            "dataType": "string",
+            "sourceColumn": "unit",
+            "summarizeBy": "none",
+            "lineageTag": "85d22d8a-52df-5551-bdf1-bc1ff12c5352"
+          },
+          {
+            "name": "treatment",
+            "dataType": "double",
+            "sourceColumn": "treatment",
+            "summarizeBy": "none",
+            "lineageTag": "630e4ab3-9a0d-55ee-9c92-e305d261b692"
+          },
+          {
+            "name": "control",
+            "dataType": "double",
+            "sourceColumn": "control",
+            "summarizeBy": "none",
+            "lineageTag": "bda49f24-1997-5287-9d48-c1a08738db41"
+          },
+          {
+            "name": "difference",
+            "dataType": "double",
+            "sourceColumn": "difference",
+            "summarizeBy": "none",
+            "lineageTag": "e9b42e6d-3f79-5ad1-aef5-0228fdf39b13"
+          },
+          {
+            "name": "difference_ci_low",
+            "dataType": "double",
+            "sourceColumn": "difference_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "8de2ad81-6ed0-5211-beeb-6dddc0889bf9"
+          },
+          {
+            "name": "difference_ci_high",
+            "dataType": "double",
+            "sourceColumn": "difference_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "0901a23f-57a8-5f7f-a4d0-03a239ad76a2"
+          },
+          {
+            "name": "lift_pct",
+            "dataType": "double",
+            "sourceColumn": "lift_pct",
+            "summarizeBy": "none",
+            "lineageTag": "027c57a7-a017-55a0-8d37-aeed6dd62e0b"
+          },
+          {
+            "name": "lift_ci_low",
+            "dataType": "double",
+            "sourceColumn": "lift_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "0744c159-8291-5ed5-b6c7-ca336d121691"
+          },
+          {
+            "name": "lift_ci_high",
+            "dataType": "double",
+            "sourceColumn": "lift_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "f767dda8-9146-51e3-b80e-55f075a7baba"
+          },
+          {
+            "name": "p_value",
+            "dataType": "double",
+            "sourceColumn": "p_value",
+            "summarizeBy": "none",
+            "lineageTag": "e5183a13-864d-5983-aed5-021c08ab5786"
+          },
+          {
+            "name": "test",
+            "dataType": "string",
+            "sourceColumn": "test",
+            "summarizeBy": "none",
+            "lineageTag": "f1f27dab-e8c7-58d0-ba14-d4d821cc1c31"
+          },
+          {
+            "name": "holm_p",
+            "dataType": "double",
+            "sourceColumn": "holm_p",
+            "summarizeBy": "none",
+            "lineageTag": "200366ef-7ae7-5c27-8e3d-26e99da3f118"
+          },
+          {
+            "name": "significant_holm_05",
+            "dataType": "boolean",
+            "sourceColumn": "significant_holm_05",
+            "summarizeBy": "none",
+            "lineageTag": "576f0c79-436d-50bb-9041-3011385ec4e9"
+          },
+          {
+            "name": "family",
+            "dataType": "string",
+            "sourceColumn": "family",
+            "summarizeBy": "none",
+            "lineageTag": "ff021fdb-6653-521c-b245-e9ca0df80597"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage5Statistics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    Stage5Statistics = let",
+                "        T = fnCsv(\"stage5/statistical_results.csv\",{{\"metric\",type text},{\"unit\",type text},",
+                "            {\"treatment\",type number},{\"control\",type number},{\"difference\",type number},",
+                "            {\"difference_ci_low\",type number},{\"difference_ci_high\",type number},{\"lift_pct\",type number},",
+                "            {\"lift_ci_low\",type number},{\"lift_ci_high\",type number},{\"p_value\",type number},{\"test\",type text},",
+                "            {\"holm_p\",type number},{\"significant_holm_05\",type logical},{\"family\",type text}})",
+                "    in fnKey(T,{\"metric\"})",
+                "in",
+                "    Stage5Statistics"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage5Weekly",
+        "lineageTag": "e12fc087-9a6f-5de6-9d9d-d524dbd539af",
+        "columns": [
+          {
+            "name": "week",
+            "dataType": "int64",
+            "sourceColumn": "week",
+            "summarizeBy": "none",
+            "lineageTag": "ead77445-916b-5c0b-b98d-6d1aeaf75a23"
+          },
+          {
+            "name": "arm",
+            "dataType": "string",
+            "sourceColumn": "arm",
+            "summarizeBy": "none",
+            "lineageTag": "4d3a4fef-c013-5929-9def-2e0a6240aa7d"
+          },
+          {
+            "name": "assigned_users",
+            "dataType": "int64",
+            "sourceColumn": "assigned_users",
+            "summarizeBy": "none",
+            "lineageTag": "cb1b85f3-1b43-51d3-8ec3-8fb8a07a1188"
+          },
+          {
+            "name": "night_orders",
+            "dataType": "int64",
+            "sourceColumn": "night_orders",
+            "summarizeBy": "none",
+            "lineageTag": "920ec8c0-62c6-5010-8d1f-961cd9c3795b"
+          },
+          {
+            "name": "night_orders_per_user",
+            "dataType": "double",
+            "sourceColumn": "night_orders_per_user",
+            "summarizeBy": "none",
+            "lineageTag": "3a97e105-39f5-5e9b-9e53-0110c1809741"
+          },
+          {
+            "name": "night_converters",
+            "dataType": "int64",
+            "sourceColumn": "night_converters",
+            "summarizeBy": "none",
+            "lineageTag": "26da528a-15c1-5b35-be2b-77f3b620ec37"
+          },
+          {
+            "name": "night_conversion",
+            "dataType": "double",
+            "sourceColumn": "night_conversion",
+            "summarizeBy": "none",
+            "lineageTag": "fe13abd2-8c82-5976-aea6-f348d7ca03e3"
+          },
+          {
+            "name": "contribution_per_user",
+            "dataType": "double",
+            "sourceColumn": "contribution_per_user",
+            "summarizeBy": "none",
+            "lineageTag": "c98de57d-f65f-517a-9db9-0f83a66beaa1"
+          },
+          {
+            "name": "night_contribution_per_user",
+            "dataType": "double",
+            "sourceColumn": "night_contribution_per_user",
+            "summarizeBy": "none",
+            "lineageTag": "269c4cde-b58b-57b0-8ec0-82dcb49df694"
+          },
+          {
+            "name": "conversion_ci_low",
+            "dataType": "double",
+            "sourceColumn": "conversion_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "68f629ac-9294-5900-9c84-86d541373dc5"
+          },
+          {
+            "name": "conversion_ci_high",
+            "dataType": "double",
+            "sourceColumn": "conversion_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "1104f344-1ada-5ea1-994c-b265e7f89f76"
+          },
+          {
+            "name": "orders_se",
+            "dataType": "double",
+            "sourceColumn": "orders_se",
+            "summarizeBy": "none",
+            "lineageTag": "01088145-e000-5744-9194-148283404690"
+          },
+          {
+            "name": "margin_se",
+            "dataType": "double",
+            "sourceColumn": "margin_se",
+            "summarizeBy": "none",
+            "lineageTag": "4410a2ee-ed47-5a59-a364-9c07b3dfe3b1"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage5Weekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    Stage5Weekly = let",
+                "        T = fnCsv(\"stage5/dashboard_weekly.csv\",{{\"week\",Int64.Type},{\"arm\",type text},",
+                "            {\"assigned_users\",Int64.Type},{\"night_orders\",Int64.Type},{\"night_orders_per_user\",type number},",
+                "            {\"night_converters\",Int64.Type},{\"night_conversion\",type number},{\"contribution_per_user\",type number},",
+                "            {\"night_contribution_per_user\",type number},{\"conversion_ci_low\",type number},",
+                "            {\"conversion_ci_high\",type number},{\"orders_se\",type number},{\"margin_se\",type number}})",
+                "    in fnKey(T,{\"week\",\"arm\"})",
+                "in",
+                "    Stage5Weekly"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage5WeeklyContrasts",
+        "lineageTag": "e50fbb6b-e38f-5125-b11e-abeeb5a6763b",
+        "columns": [
+          {
+            "name": "week",
+            "dataType": "int64",
+            "sourceColumn": "week",
+            "summarizeBy": "none",
+            "lineageTag": "1237d938-b50f-56aa-bdb1-ec0b0e109d5e"
+          },
+          {
+            "name": "night_order_difference",
+            "dataType": "double",
+            "sourceColumn": "night_order_difference",
+            "summarizeBy": "none",
+            "lineageTag": "a0d12b2e-2fa3-54cc-9153-ab96435964c4"
+          },
+          {
+            "name": "difference_ci_low",
+            "dataType": "double",
+            "sourceColumn": "difference_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "075b35db-3789-5c07-adc1-aea52762c987"
+          },
+          {
+            "name": "difference_ci_high",
+            "dataType": "double",
+            "sourceColumn": "difference_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "ed1c999a-e47a-5867-84c9-6a14d5f47f0b"
+          },
+          {
+            "name": "lift_pct",
+            "dataType": "double",
+            "sourceColumn": "lift_pct",
+            "summarizeBy": "none",
+            "lineageTag": "09cd23ca-ec0b-5eed-920c-3ed4c7e19a62"
+          },
+          {
+            "name": "lift_ci_low",
+            "dataType": "double",
+            "sourceColumn": "lift_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "4222abdb-600a-59c3-a271-d446453e12d5"
+          },
+          {
+            "name": "lift_ci_high",
+            "dataType": "double",
+            "sourceColumn": "lift_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "05477d05-2a80-5e39-bf43-4351d7e5270e"
+          },
+          {
+            "name": "night_order_p",
+            "dataType": "double",
+            "sourceColumn": "night_order_p",
+            "summarizeBy": "none",
+            "lineageTag": "c645c5ad-3114-5d72-8eb8-68b482bbf781"
+          },
+          {
+            "name": "conversion_difference",
+            "dataType": "double",
+            "sourceColumn": "conversion_difference",
+            "summarizeBy": "none",
+            "lineageTag": "4a3be5ce-6cbd-5405-a72c-cd6c4437a0e2"
+          },
+          {
+            "name": "conversion_diff_ci_low",
+            "dataType": "double",
+            "sourceColumn": "conversion_diff_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "abb47270-dc68-52a1-9b34-5fe283a0d755"
+          },
+          {
+            "name": "conversion_diff_ci_high",
+            "dataType": "double",
+            "sourceColumn": "conversion_diff_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "991b07a1-8d9f-5664-b6fe-781ca6d1d018"
+          },
+          {
+            "name": "conversion_p",
+            "dataType": "double",
+            "sourceColumn": "conversion_p",
+            "summarizeBy": "none",
+            "lineageTag": "f153e4fd-3b17-57d6-acfe-8b0fca2783f0"
+          },
+          {
+            "name": "night_order_holm_p",
+            "dataType": "double",
+            "sourceColumn": "night_order_holm_p",
+            "summarizeBy": "none",
+            "lineageTag": "784fd6ec-23e8-5c25-b8b5-5539c616a201"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage5WeeklyContrasts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    fnCsv = (relativePath as text, types as list) as table =>",
+                "    let",
+                "        Source = Csv.Document(File.Contents(pRoot & \"/\" & relativePath),",
+                "            [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "        Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "        Typed = Table.TransformColumnTypes(Headers, types, \"en-US\")",
+                "    in Typed,",
+                "    fnKey = (t as table, keys as list) as table =>",
+                "    let",
+                "        IsMissing = (r as record) as logical =>",
+                "            List.AnyTrue(List.Transform(keys, (k) =>",
+                "                let v = Record.Field(r,k) in v = null or (Value.Is(v,type text) and Text.Trim(v)=\"\"))),",
+                "        Nulls = Table.SelectRows(t,IsMissing),",
+                "        Unique = Table.RowCount(Table.Distinct(Table.SelectColumns(t,keys))),",
+                "        Result = if Table.RowCount(Nulls)>0 or Unique<>Table.RowCount(t)",
+                "            then error Error.Record(\"Invalid key\", \"Null or duplicate key\", keys) else t",
+                "    in Result,",
+                "    Stage5WeeklyContrasts = let",
+                "        T = fnCsv(\"stage5/weekly_contrasts.csv\",{{\"week\",Int64.Type},{\"night_order_difference\",type number},",
+                "            {\"difference_ci_low\",type number},{\"difference_ci_high\",type number},{\"lift_pct\",type number},",
+                "            {\"lift_ci_low\",type number},{\"lift_ci_high\",type number},{\"night_order_p\",type number},",
+                "            {\"conversion_difference\",type number},{\"conversion_diff_ci_low\",type number},",
+                "            {\"conversion_diff_ci_high\",type number},{\"conversion_p\",type number},{\"night_order_holm_p\",type number}})",
+                "    in fnKey(T,{\"week\"})",
+                "in",
+                "    Stage5WeeklyContrasts"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stage5Novelty",
+        "lineageTag": "7c9a2d4c-83c1-57d5-912a-17f482ffb4c6",
+        "columns": [
+          {
+            "name": "slope_difference_orders_per_user_per_week",
+            "dataType": "double",
+            "sourceColumn": "slope_difference_orders_per_user_per_week",
+            "summarizeBy": "none",
+            "lineageTag": "0c99a24a-a3bc-5dc1-88b2-3feee5bd9257"
+          },
+          {
+            "name": "slope_ci_low",
+            "dataType": "double",
+            "sourceColumn": "slope_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "36b37d34-99a9-517a-9c1a-d3fe7a6004a5"
+          },
+          {
+            "name": "slope_ci_high",
+            "dataType": "double",
+            "sourceColumn": "slope_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "a7389512-ed78-5797-9485-689ddc31aa6a"
+          },
+          {
+            "name": "slope_p",
+            "dataType": "double",
+            "sourceColumn": "slope_p",
+            "summarizeBy": "none",
+            "lineageTag": "304e0d02-4bf1-5b31-889b-b9b14ad1be1c"
+          },
+          {
+            "name": "early_lift_pct",
+            "dataType": "double",
+            "sourceColumn": "early_lift_pct",
+            "summarizeBy": "none",
+            "lineageTag": "4032c1d0-0b59-56cb-ba9e-b299aaae357d"
+          },
+          {
+            "name": "late_lift_pct",
+            "dataType": "double",
+            "sourceColumn": "late_lift_pct",
+            "summarizeBy": "none",
+            "lineageTag": "c315ba2a-247d-5fa9-8f92-58cb7379382b"
+          },
+          {
+            "name": "late_minus_early_lift_percentage_points",
+            "dataType": "double",
+            "sourceColumn": "late_minus_early_lift_percentage_points",
+            "summarizeBy": "none",
+            "lineageTag": "c1d50ba5-b309-5142-85cd-10458be7c8ce"
+          },
+          {
+            "name": "change_ci_low",
+            "dataType": "double",
+            "sourceColumn": "change_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "6ac54f64-9e92-5e84-bdde-d6fede76a0f8"
+          },
+          {
+            "name": "change_ci_high",
+            "dataType": "double",
+            "sourceColumn": "change_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "49f69616-9633-56d5-bab6-ef5ffa8cb4cd"
+          },
+          {
+            "name": "change_p",
+            "dataType": "double",
+            "sourceColumn": "change_p",
+            "summarizeBy": "none",
+            "lineageTag": "aa776511-0116-5387-b28b-a70c0c6f42f4"
+          },
+          {
+            "name": "late_order_difference",
+            "dataType": "double",
+            "sourceColumn": "late_order_difference",
+            "summarizeBy": "none",
+            "lineageTag": "87b62421-f166-56c6-ab81-ece093f2efcb"
+          },
+          {
+            "name": "late_difference_ci_low",
+            "dataType": "double",
+            "sourceColumn": "late_difference_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "dcf124a4-27b4-5693-b978-792cfd217ac1"
+          },
+          {
+            "name": "late_difference_ci_high",
+            "dataType": "double",
+            "sourceColumn": "late_difference_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "69b2a03c-5f90-530f-9549-2bfae4ac1272"
+          },
+          {
+            "name": "late_difference_p",
+            "dataType": "double",
+            "sourceColumn": "late_difference_p",
+            "summarizeBy": "none",
+            "lineageTag": "004c8011-192a-524c-8ae6-224bf050808b"
+          },
+          {
+            "name": "late_lift_ci_low",
+            "dataType": "double",
+            "sourceColumn": "late_lift_ci_low",
+            "summarizeBy": "none",
+            "lineageTag": "cff7758a-8551-514c-857f-01ec28cd1857"
+          },
+          {
+            "name": "late_lift_ci_high",
+            "dataType": "double",
+            "sourceColumn": "late_lift_ci_high",
+            "summarizeBy": "none",
+            "lineageTag": "8b025236-4d6a-5d49-a58e-e082a30e7b22"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stage5Novelty",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    pRoot = \"E:/India AI Open\",",
+                "    Stage5Novelty = let",
+                "        J = Json.Document(File.Contents(pRoot & \"/stage5/novelty_tests.json\")),",
+                "        T = Table.FromRecords({J}),",
+                "        R = Table.TransformColumnTypes(T,{",
+                "            {\"slope_difference_orders_per_user_per_week\",type number},{\"slope_ci_low\",type number},",
+                "            {\"slope_ci_high\",type number},{\"slope_p\",type number},{\"early_lift_pct\",type number},",
+                "            {\"late_lift_pct\",type number},{\"late_minus_early_lift_percentage_points\",type number},",
+                "            {\"change_ci_low\",type number},{\"change_ci_high\",type number},{\"change_p\",type number},",
+                "            {\"late_order_difference\",type number},{\"late_difference_ci_low\",type number},",
+                "            {\"late_difference_ci_high\",type number},{\"late_difference_p\",type number},",
+                "            {\"late_lift_ci_low\",type number},{\"late_lift_ci_high\",type number}},\"en-US\")",
+                "    in R",
+                "in",
+                "    Stage5Novelty"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FrequencyBands",
+        "lineageTag": "66aae542-05b3-5e6e-949a-99dc6fff3175",
+        "columns": [
+          {
+            "name": "Band",
+            "dataType": "string",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Band]",
+            "summarizeBy": "none",
+            "sortByColumn": "MinOrders"
+          },
+          {
+            "name": "MinOrders",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[MinOrders]",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MaxOrders",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[MaxOrders]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FrequencyBands",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Band\", STRING, \"MinOrders\", INTEGER, \"MaxOrders\", INTEGER, {{\"1\",1,1},{\"2–3\",2,3},{\"4–5\",4,5},{\"6+\",6,2147483647}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "CostBridge",
+        "lineageTag": "1ead166e-8b2d-5fe4-b6e6-1cc31505fd15",
+        "columns": [
+          {
+            "name": "Step",
+            "dataType": "string",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Step]",
+            "summarizeBy": "none",
+            "sortByColumn": "StepOrder"
+          },
+          {
+            "name": "StepOrder",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[StepOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostBridge",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Step\", STRING, \"StepOrder\", INTEGER, {{\"Net revenue\",1},{\"Rider cost\",2},{\"Packaging cost\",3},{\"Night store cost\",4}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "CustomerPeriodSegments",
+        "lineageTag": "e561343f-9899-55d1-998b-d1e6f3d7eb50",
+        "columns": [
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Segment]",
+            "summarizeBy": "none",
+            "sortByColumn": "SegmentOrder"
+          },
+          {
+            "name": "SegmentOrder",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[SegmentOrder]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CustomerPeriodSegments",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Segment\", STRING, \"SegmentOrder\", INTEGER, {{\"Night only\",1},{\"Day only\",2},{\"Both\",3}})"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "70462361-b2e9-5ef1-a13a-c0121a7584c1",
+        "fromTable": "FactOrders",
+        "fromColumn": "OrderDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7d2a392b-86dc-5c8b-b9f7-03bca6d24e08",
+        "fromTable": "FactRefunds",
+        "fromColumn": "OriginalOrderDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "58a780de-81e1-516c-b338-9e46c1729a4d",
+        "fromTable": "FactStoreNightCost",
+        "fromColumn": "ServiceDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "772e96f2-1530-5ca9-b608-9f639bf27ff7",
+        "fromTable": "FactFixedCostAllocation",
+        "fromColumn": "ServiceDate",
+        "toTable": "DimDate",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "f1c73040-d979-5f1e-a965-6d494c29352b",
+        "fromTable": "FactOrders",
+        "fromColumn": "city",
+        "toTable": "DimCity",
+        "toColumn": "City",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "c4dd1d3e-3f33-589a-8c09-879b9a4d08d9",
+        "fromTable": "FactRefunds",
+        "fromColumn": "original_order_city",
+        "toTable": "DimCity",
+        "toColumn": "City",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "eb30338c-2818-5c6e-9b48-3aa343845bf1",
+        "fromTable": "FactAssignment",
+        "fromColumn": "City",
+        "toTable": "DimCity",
+        "toColumn": "City",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "676b28f4-a153-5691-9f2f-12ea43665794",
+        "fromTable": "FactStoreNightCost",
+        "fromColumn": "city",
+        "toTable": "DimCity",
+        "toColumn": "City",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "eaae9941-b7cf-5366-820f-53a4d76a548a",
+        "fromTable": "FactFixedCostAllocation",
+        "fromColumn": "city",
+        "toTable": "DimCity",
+        "toColumn": "City",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "4c3ce853-7cdc-57c0-b862-302d98053492",
+        "fromTable": "FactOrders",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "4c0b2b5d-8cb4-5765-a794-9ef7bb9e2ff5",
+        "fromTable": "FactRefunds",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "1c9f722b-98f5-5b91-958f-1d0dc1f96942",
+        "fromTable": "FactAssignment",
+        "fromColumn": "customer_id",
+        "toTable": "DimCustomer",
+        "toColumn": "customer_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "9285ea43-458d-585f-8204-ec833078022f",
+        "fromTable": "FactOrders",
+        "fromColumn": "store_id",
+        "toTable": "DimStore",
+        "toColumn": "store_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "577b23a8-0b5a-583f-b674-717e23bcc63a",
+        "fromTable": "FactRefunds",
+        "fromColumn": "store_id",
+        "toTable": "DimStore",
+        "toColumn": "store_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "fbdf713b-0111-5aca-b392-7e9040fa13f7",
+        "fromTable": "FactStoreNightCost",
+        "fromColumn": "store_id",
+        "toTable": "DimStore",
+        "toColumn": "store_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7c4a8d15-f411-51c8-94e8-2538580a46ae",
+        "fromTable": "FactFixedCostAllocation",
+        "fromColumn": "store_id",
+        "toTable": "DimStore",
+        "toColumn": "store_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "16ad7340-3f54-5776-af5a-931b504c9121",
+        "fromTable": "FactOrders",
+        "fromColumn": "rider_id",
+        "toTable": "DimRider",
+        "toColumn": "rider_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "58036280-60f7-523d-811e-4cca8a783d0b",
+        "fromTable": "FactRefunds",
+        "fromColumn": "rider_id",
+        "toTable": "DimRider",
+        "toColumn": "rider_id",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "f1fcd2b2-5104-5654-a413-925428404b63",
+        "fromTable": "FactOrders",
+        "fromColumn": "experiment_group",
+        "toTable": "DimExperiment",
+        "toColumn": "experiment_group",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "beda1622-3949-533a-9668-2a456680f865",
+        "fromTable": "FactRefunds",
+        "fromColumn": "experiment_group",
+        "toTable": "DimExperiment",
+        "toColumn": "experiment_group",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "d1c189d0-0fc2-59a2-9bc6-9fe454a8a01d",
+        "fromTable": "FactAssignment",
+        "fromColumn": "experiment_group",
+        "toTable": "DimExperiment",
+        "toColumn": "experiment_group",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "ecbee634-8bb2-5861-a2c6-a82fb87a16a8",
+        "fromTable": "FactOrders",
+        "fromColumn": "OrderHour",
+        "toTable": "DimTime",
+        "toColumn": "Hour",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "18c29907-a7f0-5bb0-99c0-e895ef42d2fb",
+        "fromTable": "FactRefunds",
+        "fromColumn": "OriginalOrderHour",
+        "toTable": "DimTime",
+        "toColumn": "Hour",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "02bd4b59-16db-56a1-8eab-b20149a1f631",
+        "fromTable": "FactFixedCostAllocation",
+        "fromColumn": "OrderHour",
+        "toTable": "DimTime",
+        "toColumn": "Hour",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ]
+  }
+}

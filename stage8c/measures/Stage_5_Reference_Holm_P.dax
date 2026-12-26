@@ -1,0 +1,2 @@
+Stage 5 Reference Holm P =
+IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[holm_p]), BLANK())

@@ -1,0 +1,33 @@
+﻿file,column,dtype,meaning,missing,missing_pct,distinct_nonnull
+cost_rider_by_hour.csv,hour,int64,Hour of day for rider cost lookup,0,0.0,24
+cost_rider_by_hour.csv,rider_cost_per_order,float64,Rider cost in INR per order,0,0.0,3
+customers.csv,customer_id,object,Customer identifier,0,0.0,42000
+customers.csv,city,object,Customer city,0,0.0,4
+customers.csv,signup_date,object,Customer signup date,0,0.0,400
+experiment_assignment.csv,customer_id,object,Assigned customer,0,0.0,42000
+experiment_assignment.csv,experiment_group,object,Assigned experiment arm,0,0.0,2
+experiment_assignment.csv,assigned_at,object,Assignment date,0,0.0,1
+orders.csv,order_id,object,Order identifier; refunds may append -R,0,0.0,336547
+orders.csv,customer_id,object,Customer identifier,0,0.0,40403
+orders.csv,store_id,object,Fulfilment store,0,0.0,28
+orders.csv,rider_id,object,Delivery rider,0,0.0,240
+orders.csv,city,object,Raw city label,0,0.0,13
+orders.csv,created_at,object,Order placement timestamp,0,0.0,333070
+orders.csv,source_system,object,Origin of order record,0,0.0,2
+orders.csv,status,object,Order or refund status,0,0.0,3
+orders.csv,gmv,float64,Gross merchandise value in INR; refunds are negative,0,0.0,105242
+orders.csv,discount,float64,Discount in INR,0,0.0,5120
+orders.csv,delivery_fee,float64,Delivery fee in INR,0,0.0,3
+orders.csv,promo_code,object,Promotion identifier,280899,82.5569,2
+orders.csv,promised_minutes,int64,Promised delivery duration,0,0.0,2
+orders.csv,delivered_minutes,float64,Actual delivery duration,18921,5.5609,24
+orders.csv,is_test,bool,Test-record flag,0,0.0,2
+riders.csv,rider_id,object,Rider identifier,0,0.0,240
+riders.csv,city,object,Rider city,0,0.0,4
+stores.csv,store_id,object,Store identifier,0,0.0,28
+stores.csv,city,object,Store city,0,0.0,4
+stores.csv,night_enabled,bool,Whether store offers night service,0,0.0,2
+cost_sheet.json,gross_margin_on_goods,float64,Gross margin fraction,0,0.0,1
+cost_sheet.json,packaging_cost_per_order,float64,Packaging cost in INR per order,0,0.0,1
+cost_sheet.json,night_store_cost_per_store_per_night_inr,float64,Fixed INR per enabled store-night,0,0.0,1
+cost_sheet.json,notes,object,Cost calculation guidance,0,0.0,1

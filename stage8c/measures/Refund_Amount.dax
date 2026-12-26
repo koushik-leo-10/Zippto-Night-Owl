@@ -1,0 +1,2 @@
+Refund Amount =
+-CALCULATE(COALESCE(SUM(FactRefunds[gmv]), 0), KEEPFILTERS(FactRefunds[original_order_since_launch] = TRUE()))

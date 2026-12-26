@@ -1,0 +1,2 @@
+Experiment Scope Valid =
+NOT (ISFILTERED(DimStore) || ISFILTERED(DimRider)) && CALCULATE(COUNTROWS(DimDate), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) > 0

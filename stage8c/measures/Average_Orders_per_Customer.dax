@@ -1,0 +1,2 @@
+Average Orders per Customer =
+DIVIDE([Delivered Orders], [Unique Customers])

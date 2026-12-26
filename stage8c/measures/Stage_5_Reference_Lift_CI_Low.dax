@@ -1,0 +1,2 @@
+Stage 5 Reference Lift CI Low =
+IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_low]), 100), BLANK())

@@ -1,0 +1,2 @@
+Refund Rate =
+DIVIDE([Refund Amount], [Gross Merchandise Value])

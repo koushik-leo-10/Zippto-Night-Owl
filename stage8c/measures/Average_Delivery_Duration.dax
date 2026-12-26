@@ -1,0 +1,2 @@
+Average Delivery Duration =
+CALCULATE(AVERAGE(FactOrders[delivered_minutes]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

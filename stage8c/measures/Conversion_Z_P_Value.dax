@@ -1,0 +1,6 @@
+Conversion Z P Value =
+VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+VAR PooledRate = DIVIDE([Treatment Conversion Rate] * NT + [Control Conversion Rate] * NC, NT + NC)
+VAR SE = SQRT(PooledRate * (1-PooledRate) * (DIVIDE(1, NT) + DIVIDE(1, NC)))
+VAR Z = DIVIDE([Conversion Difference], SE)
+RETURN IF(NT > 0 && NC > 0 && SE > 0, 2 * NORM.S.DIST(-ABS(Z), TRUE()), BLANK())

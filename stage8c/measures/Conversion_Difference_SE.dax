@@ -1,0 +1,4 @@
+Conversion Difference SE =
+VAR TreatmentValue = [Treatment Conversion Rate] VAR ControlValue = [Control Conversion Rate]
+VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+RETURN IF(NT > 1 && NC > 1, SQRT(DIVIDE(TreatmentValue * (1-TreatmentValue), NT-1) + DIVIDE(ControlValue * (1-ControlValue), NC-1)), BLANK())

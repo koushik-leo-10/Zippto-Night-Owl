@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1092" viewBox="0 0 1440 1092">
+<rect width="1440" height="1092" fill="#F2F5F8"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<rect x="24" y="16" width="1392" height="80" rx="8" fill="#0A0F1E" stroke="#0A0F1E"/>
+<text x="44" y="52" font-size="25" font-weight="bold" fill="#FFFFFF">Zippto / Night Owl     ·     Customer Behaviour</text>
+<text x="44" y="78" font-size="14" font-weight="normal" fill="#C7D0DD">Launch performance · IST</text>
+<rect x="24.0" y="264" width="339.0" height="110" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="36.0" y="287" font-size="14" font-weight="bold" fill="#0A0F1E">Unique customers</text>
+<text x="36.0" y="350" font-size="12" font-weight="normal" fill="#475569">Value · DAX pending</text>
+<rect x="375.0" y="264" width="339.0" height="110" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="387.0" y="287" font-size="14" font-weight="bold" fill="#0A0F1E">Night customers</text>
+<text x="387.0" y="350" font-size="12" font-weight="normal" fill="#475569">Value · DAX pending</text>
+<rect x="726.0" y="264" width="339.0" height="110" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="738.0" y="287" font-size="14" font-weight="bold" fill="#0A0F1E">Night repeat</text>
+<text x="738.0" y="350" font-size="12" font-weight="normal" fill="#475569">Value · DAX pending</text>
+<rect x="1077.0" y="264" width="339.0" height="110" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="1089.0" y="287" font-size="14" font-weight="bold" fill="#0A0F1E">Orders / customer</text>
+<text x="1089.0" y="350" font-size="12" font-weight="normal" fill="#475569">Value · DAX pending</text>
+<rect x="24" y="392.0" width="690" height="312.0" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="36" y="415.0" font-size="15" font-weight="bold" fill="#0A0F1E">Customers by order frequency</text>
+<text x="36" y="457.0" font-size="12" font-weight="normal" fill="#475569">clusteredBar chart</text>
+<path d="M 48 662.0 H 690 M 48 474.0 V 662.0" fill="none" stroke="#DCE2EA"/>
+<text x="58" y="681.0" font-size="12" font-weight="normal" fill="#475569">Schematic plot area</text>
+<rect x="726" y="392.0" width="690" height="312.0" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="738" y="415.0" font-size="15" font-weight="bold" fill="#0A0F1E">Customers by period behaviour</text>
+<text x="738" y="457.0" font-size="12" font-weight="normal" fill="#475569">clusteredBar chart</text>
+<path d="M 750 662.0 H 1392 M 750 474.0 V 662.0" fill="none" stroke="#DCE2EA"/>
+<text x="760" y="681.0" font-size="12" font-weight="normal" fill="#475569">Schematic plot area</text>
+<rect x="24" y="716.0" width="690" height="312.0" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="36" y="739.0" font-size="15" font-weight="bold" fill="#0A0F1E">Active buyers by signup month</text>
+<text x="36" y="781.0" font-size="12" font-weight="normal" fill="#475569">line chart</text>
+<path d="M 48 986.0 H 690 M 48 798.0 V 986.0" fill="none" stroke="#DCE2EA"/>
+<text x="58" y="1005.0" font-size="12" font-weight="normal" fill="#475569">Schematic plot area</text>
+<rect x="726" y="716.0" width="690" height="312.0" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="738" y="739.0" font-size="15" font-weight="bold" fill="#0A0F1E">Night customers by city</text>
+<text x="738" y="781.0" font-size="12" font-weight="normal" fill="#475569">clusteredBar chart</text>
+<path d="M 750 986.0 H 1392 M 750 798.0 V 986.0" fill="none" stroke="#DCE2EA"/>
+<text x="760" y="1005.0" font-size="12" font-weight="normal" fill="#475569">Schematic plot area</text>
+<rect x="24" y="148" width="205" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="36" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">City</text>
+<rect x="36" y="184" width="181" height="40" rx="8" fill="#F2F5F8" stroke="#DCE2EA"/>
+<text x="44" y="209" font-size="13" font-weight="normal" fill="#475569">Select value</text>
+<rect x="241" y="148" width="265" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="253" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">Date range</text>
+<rect x="253" y="184" width="241" height="40" rx="8" fill="#F2F5F8" stroke="#DCE2EA"/>
+<text x="261" y="209" font-size="13" font-weight="normal" fill="#475569">Select range</text>
+<rect x="518" y="148" width="190" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="530" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">Week</text>
+<rect x="530" y="184" width="166" height="40" rx="8" fill="#F2F5F8" stroke="#DCE2EA"/>
+<text x="538" y="209" font-size="13" font-weight="normal" fill="#475569">Select value</text>
+<rect x="720" y="148" width="180" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="732" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">Hour</text>
+<rect x="732" y="184" width="156" height="40" rx="8" fill="#F2F5F8" stroke="#DCE2EA"/>
+<text x="740" y="209" font-size="13" font-weight="normal" fill="#475569">Select value</text>
+<rect x="912" y="148" width="170" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="924" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">Night or Day</text>
+<rect x="924" y="184" width="146" height="40" rx="8" fill="#F2F5F8" stroke="#DCE2EA"/>
+<text x="932" y="209" font-size="13" font-weight="normal" fill="#475569">Select value</text>
+<rect x="24" y="100" width="180" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="34" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Home · Overview</text>
+<rect x="208" y="100" width="180" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="218" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Demand</text>
+<rect x="392" y="100" width="180" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="402" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Economics</text>
+<rect x="576" y="100" width="180" height="42" rx="7" fill="#FF5722" stroke="none"/>
+<text x="586" y="127" font-size="13" font-weight="bold" fill="#0A0F1E">Customers</text>
+<rect x="760" y="100" width="180" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="770" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Operations</text>
+<rect x="944" y="100" width="180" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="954" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Experiment</text>
+<rect x="1128" y="100" width="140" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="1138" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Back</text>
+<rect x="1272" y="100" width="140" height="42" rx="7" fill="#263349" stroke="none"/>
+<text x="1282" y="127" font-size="13" font-weight="bold" fill="#FFFFFF">Reset filters</text>
+<rect x="1094" y="148" width="322" height="104" rx="8" fill="#FFFFFF" stroke="#DCE2EA"/>
+<text x="1106" y="172" font-size="14" font-weight="bold" fill="#0A0F1E">Filter scope</text>
+<text x="1106" y="194" font-size="12" font-weight="normal" fill="#475569">Scope note</text>
+<text x="24" y="1080" font-size="14" font-weight="bold" fill="#475569">FIGMA DESIGN REFERENCE · schematic layout · no Power BI rendering</text>
+</g></svg>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e621be244ea9539ea406",
+  "displayName": "City detail",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 900,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter667c9a0318645834be5581b3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCity"
+              }
+            },
+            "Property": "City"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Bindinge621be244ea9539ea406",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Parame621be244ea9539ea406",
+        "boundFilter": "Filter667c9a0318645834be5581b3",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCity"
+              }
+            },
+            "Property": "City"
+          }
+        }
+      }
+    ]
+  }
+}

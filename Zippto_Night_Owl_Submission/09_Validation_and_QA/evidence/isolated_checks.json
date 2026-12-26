@@ -1,0 +1,44 @@
+[
+  {
+    "task": "stage8b/validate_architecture.py",
+    "exit_code": 0,
+    "seconds": 39.68,
+    "summary": "status\nPASS    84\n"
+  },
+  {
+    "task": "stage8b/validate_relationships.py",
+    "exit_code": 0,
+    "seconds": 29.13,
+    "summary": "status\nPASS    25\n"
+  },
+  {
+    "task": "stage8c/lint_library.py",
+    "exit_code": 0,
+    "seconds": 0.44,
+    "summary": "91 measures, 0 static errors\n"
+  },
+  {
+    "task": "stage8c/validate_metrics.py",
+    "exit_code": 0,
+    "seconds": 29.79,
+    "summary": "Python status\nPASS    139\nDAX execution: NOT RUN\n"
+  },
+  {
+    "task": "stage8f/validate_structure.py",
+    "exit_code": 0,
+    "seconds": 5.03,
+    "summary": "    \"tooltips\": 6,\n    \"drillthrough\": 2\n  },\n  \"errors\": [],\n  \"desktop_interactions\": \"NOT RUN\",\n  \"dax_and_m\": \"NOT RUN\"\n}\n"
+  },
+  {
+    "task": "stage8f/validate_source.py",
+    "exit_code": 0,
+    "seconds": 18.0,
+    "summary": "124 source checks, 0 failures. Desktop interactions NOT RUN.\n"
+  },
+  {
+    "task": "stage8g/validate_package.py",
+    "exit_code": 0,
+    "seconds": 0.71,
+    "summary": "19/19 checks passed\n"
+  }
+]

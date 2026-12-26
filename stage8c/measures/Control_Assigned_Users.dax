@@ -1,0 +1,2 @@
+Control Assigned Users =
+CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")

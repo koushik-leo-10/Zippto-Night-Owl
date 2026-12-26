@@ -1,0 +1,2 @@
+Total Variable and Fixed Costs =
+IF([Operational Cost Scope Valid], [Total Variable Costs] + [Night Store Cost], BLANK())

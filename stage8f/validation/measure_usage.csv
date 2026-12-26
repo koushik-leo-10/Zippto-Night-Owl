@@ -1,0 +1,126 @@
+﻿measure,usage,review_functions,expression_chars
+Additional Night Orders to Break Even,visual,,103
+All Assigned Users,dependency,,118
+Allocated Night Store Cost,dependency,,64
+Assigned Users by Group,visual,,77
+Assigned Users without Orders,not referenced by report,CALCULATETABLE,201
+Average Delivery Duration,visual,,95
+Average Order Value,visual,,53
+Average Orders per Customer,visual,,46
+Break-even Night Orders,visual,,273
+Contribution Margin,visual,,93
+Contribution Margin by City,not referenced by report,,21
+Contribution Margin by Hour Band,not referenced by report,,21
+Contribution Margin per Assigned User,visual,,202
+Contribution Margin per Order,visual,,49
+Control Assigned Users,visual,,111
+Control Conversion Rate,not referenced by report,,103
+Control Night Orders per Assigned User,visual,,118
+Conversion Difference,not referenced by report,,152
+Conversion Difference CI High,not referenced by report,,126
+Conversion Difference CI Low,not referenced by report,,126
+Conversion Difference SE,not referenced by report,,305
+Conversion Rate,visual,,72
+Conversion Relative Lift,not referenced by report,,63
+Conversion Significant 05,not referenced by report,,75
+Conversion Z P Value,not referenced by report,NORM.S.DIST,371
+Customers by Period Segment,visual,,169
+Customers in Frequency Segment,visual,CALCULATETABLE; FILTER; SUMX,311
+Day Contribution Margin,not referenced by report,,70
+Day Only Customers,dependency,CALCULATETABLE; FILTER,192
+Day Orders,dependency,,67
+Day Orders per Assigned User,not referenced by report,,86
+Delivered Orders,visual,,85
+Delivered Orders All Weeks,dependency,,34
+Delivery Fee Revenue,dependency,,99
+Discount Amount,dependency,,95
+Duplicate Order IDs in Cleaned Data,not referenced by report,DISTINCTCOUNT,87
+Duplicate Rows Removed,not referenced by report,,145
+Eligible Store Nights,not referenced by report,,42
+Experiment Common Fixed Cost,dependency,,195
+Experiment Contribution per Order,not referenced by report,,161
+Experiment Night Contribution per Assigned User,not referenced by report,,253
+Experiment Scope Valid,dependency,,133
+Experiment Variable Margin per Assigned User,not referenced by report,,112
+GMV per Assigned User,not referenced by report,,99
+Gross Merchandise Value,visual,,90
+Interactive Chart Title 3e9523be2c0d550d8a56,visual,,56
+Interactive Chart Title 44871fc06d2e55afb385,visual,,67
+Interactive Chart Title 7e5812b128d95db7bf89,visual,,56
+Interactive Chart Title 93fa954d7cdc57a897b0,visual,,62
+Interactive Chart Title d1aaca0927b65ae8ba7b,visual,,58
+Interactive Chart Title e846227f34a3527a8165,visual,,72
+Interactive City Store Contribution Margin,visual,,90
+Interactive City Store Contribution Margin per Order,visual,,100
+Interactive City Store Delivered Orders,visual,,87
+Interactive City Store Net GMV,visual,,78
+Interactive City Store On-Time Delivery Percentage,visual,,98
+Interactive Margin Color,visual,,51
+Interactive Scope Label,dependency,,181
+Interactive Title 1,not referenced by report,,51
+Interactive Title 2,not referenced by report,,51
+Interactive Title 3,not referenced by report,,47
+Interactive Title 4,not referenced by report,,51
+Interactive Title 5,not referenced by report,,52
+Interactive Title 6,not referenced by report,,54
+Mixed Period Customers,dependency,CALCULATETABLE; FILTER,192
+Net GMV,visual,,43
+Net Revenue,visual,,123
+Night Contribution Margin,visual,,72
+Night Customers,visual,,69
+Night Margin per Order,visual,,82
+Night Only Customers,dependency,CALCULATETABLE; FILTER,192
+Night Order Share,visual,,42
+Night Orders,dependency,,69
+Night Orders Difference,not referenced by report,,212
+Night Orders Difference CI High,not referenced by report,,182
+Night Orders Difference CI Low,not referenced by report,,181
+Night Orders Holm P,visual,,170
+Night Orders Lift CI High,visual,,189
+Night Orders Lift CI Low,visual,,188
+Night Orders Significant Holm 05,not referenced by report,,73
+Night Orders by Experiment Group,dependency,,53
+Night Orders per Assigned User,visual,,69
+Night Repeat Customers,dependency,CALCULATETABLE; FILTER,219
+Night Repeat Rate,visual,,51
+Night Store Cost,visual,,73
+Night Variable Contribution,dependency,,89
+Night vs Day AOV Difference,visual,,305
+Night vs Day Margin per Order Difference,visual,,325
+On-Time Delivery Percentage,visual,,44
+On-Time Orders,dependency,,105
+Operational Cost Scope Valid,dependency,,82
+Order Share by Period,visual,,89
+Packaging Cost,dependency,,72
+Refund Amount,dependency,,110
+Refund Rate,visual,,50
+Rider Cost,visual,,104
+Scheduled Rider Cost per Order,visual,,103
+Stage 5 Novelty Change CI High pp,not referenced by report,,89
+Stage 5 Novelty Change CI Low pp,not referenced by report,,88
+Stage 5 Novelty Change P,not referenced by report,,83
+Stage 5 Novelty Change pp,not referenced by report,,114
+Stage 5 Reference CI High,not referenced by report,,96
+Stage 5 Reference CI Low,not referenced by report,,95
+Stage 5 Reference Difference,not referenced by report,,88
+Stage 5 Reference Holm P,not referenced by report,,84
+Stage 5 Reference Lift,not referenced by report,,99
+Stage 5 Reference Lift CI High,not referenced by report,,103
+Stage 5 Reference Lift CI Low,not referenced by report,,102
+Stage 5 Reference P Value,not referenced by report,,85
+Stage 5 Snapshot Scope Valid,dependency,,146
+Stage 5 Weekly Lift CI High,not referenced by report,,108
+Stage 5 Weekly Lift CI Low,not referenced by report,,107
+Stage 5 Weekly Reference Lift,not referenced by report,,104
+Total Orders per Assigned User,not referenced by report,,92
+Total Variable Costs,dependency,,31
+Total Variable and Fixed Costs,dependency,,88
+Treatment Assigned Users,visual,,117
+Treatment Conversion Rate,not referenced by report,,109
+Treatment Night Orders per Assigned User,visual,,124
+Treatment vs Control Lift,visual,,258
+UTC Raw Rows,not referenced by report,,177
+Unique Customers,visual,DISTINCTCOUNT,108
+Users with at Least One Night Order,dependency,,56
+Waterfall Amount,visual,,230
+Zero Order Store Nights,not referenced by report,,87

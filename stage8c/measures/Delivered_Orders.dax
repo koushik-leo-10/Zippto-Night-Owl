@@ -1,0 +1,2 @@
+Delivered Orders =
+CALCULATE([Delivered Orders All Weeks], KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "92c8af1b248d5c31bcd0",
+  "displayName": "Night and Day tooltip",
+  "displayOption": "FitToPage",
+  "width": 480,
+  "height": 280,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "Tooltip92c8af1b248d5c31bcd0",
+    "type": "Tooltip"
+  }
+}

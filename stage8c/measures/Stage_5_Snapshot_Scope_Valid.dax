@@ -1,0 +1,2 @@
+Stage 5 Snapshot Scope Valid =
+NOT (ISFILTERED(DimDate) || ISFILTERED(DimCity) || ISFILTERED(DimTime) || ISFILTERED(DimStore) || ISFILTERED(DimRider) || ISFILTERED(DimCustomer))

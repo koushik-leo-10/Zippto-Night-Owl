@@ -1,0 +1,2 @@
+Night Orders Significant Holm 05 =
+IF(ISBLANK([Night Orders Holm P]), BLANK(), [Night Orders Holm P] < 0.05)

@@ -1,0 +1,200 @@
+[
+  [
+    "Delivered Orders All Weeks",
+    "COALESCE(COUNTROWS(FactOrders), 0)",
+    "#,0",
+    "All cleaned delivered orders, including pre-launch. Q1 uses this measure."
+  ],
+  [
+    "Delivered Orders",
+    "CALCULATE([Delivered Orders All Weeks], KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "#,0",
+    "Launch-period delivered orders, intersecting the current date filter."
+  ],
+  [
+    "Gross Merchandise Value",
+    "CALCULATE(COALESCE(SUM(FactOrders[gmv]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "₹#,0.00",
+    "Gross delivered merchandise value since launch."
+  ],
+  [
+    "Discount Amount",
+    "CALCULATE(COALESCE(SUM(FactOrders[discount]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "₹#,0.00",
+    "Discounts on delivered orders."
+  ],
+  [
+    "Delivery Fee Revenue",
+    "CALCULATE(COALESCE(SUM(FactOrders[delivery_fee]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "₹#,0.00",
+    "Delivery fees on delivered orders."
+  ],
+  [
+    "Refund Amount",
+    "-CALCULATE(COALESCE(SUM(FactRefunds[gmv]), 0), KEEPFILTERS(FactRefunds[original_order_since_launch] = TRUE()))",
+    "₹#,0.00",
+    "Positive refunded GMV attributed to original order date, city and hour."
+  ],
+  [
+    "Net GMV",
+    "[Gross Merchandise Value] - [Refund Amount]",
+    "₹#,0.00",
+    "Merchandise value after attributed refunds."
+  ],
+  [
+    "Average Order Value",
+    "DIVIDE([Gross Merchandise Value], [Delivered Orders])",
+    "₹#,0.00",
+    "Gross GMV per delivered order."
+  ],
+  [
+    "Night Orders",
+    "CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+    "#,0",
+    "00:00–03:59:59 IST; 04:00 belongs to Day."
+  ],
+  [
+    "Day Orders",
+    "CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = \"Day\"))",
+    "#,0",
+    "All other local hours."
+  ],
+  [
+    "Night Order Share",
+    "DIVIDE([Night Orders], [Delivered Orders])",
+    "0.00%",
+    "Night orders divided by delivered orders in the selected scope."
+  ],
+  [
+    "Net Revenue",
+    "([Gross Merchandise Value] - [Discount Amount]) * SELECTEDVALUE(CostConfig[gross_margin_on_goods]) + [Delivery Fee Revenue]",
+    "₹#,0.00",
+    "Stage 4 base platform revenue plus delivery fees; excludes refund revenue reversals."
+  ],
+  [
+    "Rider Cost",
+    "CALCULATE(COALESCE(SUM(FactOrders[RiderCostPerOrder]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "₹#,0.00",
+    "Hourly rider cost summed over delivered orders."
+  ],
+  [
+    "Packaging Cost",
+    "[Delivered Orders] * SELECTEDVALUE(CostConfig[packaging_cost_per_order])",
+    "₹#,0.00",
+    "Packaging cost per delivered order from CostConfig."
+  ],
+  [
+    "Total Variable Costs",
+    "[Rider Cost] + [Packaging Cost]",
+    "₹#,0.00",
+    "Rider and packaging costs."
+  ],
+  [
+    "Operational Cost Scope Valid",
+    "NOT (ISFILTERED(DimExperiment) || ISFILTERED(DimCustomer) || ISFILTERED(DimRider))",
+    "General",
+    "Fixed costs have no group, customer or rider allocation. Use experiment-specific measures for group economics."
+  ],
+  [
+    "Allocated Night Store Cost",
+    "COALESCE(SUM(FactFixedCostAllocation[AllocatedFixedCostINR]), 0)",
+    "₹#,0.00",
+    "Internal helper, allocated by store-night and hour. Do not use directly for group comparisons."
+  ],
+  [
+    "Night Store Cost",
+    "IF([Operational Cost Scope Valid], [Allocated Night Store Cost], BLANK())",
+    "₹#,0.00",
+    "Full footprint for selected dates, cities, stores and hours, including empty nights."
+  ],
+  [
+    "Total Variable and Fixed Costs",
+    "IF([Operational Cost Scope Valid], [Total Variable Costs] + [Night Store Cost], BLANK())",
+    "₹#,0.00",
+    "Variable costs plus allocated night store costs."
+  ],
+  [
+    "Contribution Margin",
+    "IF([Operational Cost Scope Valid], [Net Revenue] - [Total Variable and Fixed Costs], BLANK())",
+    "₹#,0.00",
+    "Stage 4 base contribution after fixed night cost."
+  ],
+  [
+    "Contribution Margin per Order",
+    "DIVIDE([Contribution Margin], [Delivered Orders])",
+    "₹#,0.00",
+    "Contribution per delivered order. Blank for unsupported cost scope or zero orders."
+  ],
+  [
+    "Contribution Margin by City",
+    "[Contribution Margin]",
+    "₹#,0.00",
+    "Use DimCity[City] as the grouping field."
+  ],
+  [
+    "Contribution Margin by Hour Band",
+    "[Contribution Margin]",
+    "₹#,0.00",
+    "Use DimTime[HourBand] as the grouping field."
+  ],
+  [
+    "Unique Customers",
+    "CALCULATE(COALESCE(DISTINCTCOUNT(FactOrders[customer_id]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "#,0",
+    "Customers with a delivered order in the selected launch scope."
+  ],
+  [
+    "Night Customers",
+    "CALCULATE([Unique Customers], KEEPFILTERS(DimTime[Period] = \"Night\"))",
+    "#,0",
+    "Customers with at least one night order."
+  ],
+  [
+    "Night Repeat Customers",
+    "VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()), KEEPFILTERS(DimTime[Period] = \"Night\"))\nRETURN COALESCE(COUNTROWS(FILTER(Customers, [Night Orders] >= 2)), 0)",
+    "#,0",
+    "Night customers with at least two selected night orders."
+  ],
+  [
+    "Night Repeat Rate",
+    "DIVIDE([Night Repeat Customers], [Night Customers])",
+    "0.00%",
+    "Repeat night customers divided by night customers."
+  ],
+  [
+    "Average Orders per Customer",
+    "DIVIDE([Delivered Orders], [Unique Customers])",
+    "0.00",
+    "Orders per active customer in the selected scope."
+  ],
+  [
+    "Customers in Frequency Segment",
+    "VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))\nRETURN COALESCE(SUMX(FrequencyBands, VAR Lo = FrequencyBands[MinOrders] VAR Hi = FrequencyBands[MaxOrders] RETURN COUNTROWS(FILTER(Customers, VAR N = [Delivered Orders] RETURN N >= Lo && N <= Hi))), 0)",
+    "#,0",
+    "Count active customers in selected nonoverlapping frequency bands."
+  ],
+  [
+    "On-Time Orders",
+    "CALCULATE([Delivered Orders], KEEPFILTERS(FactOrders[delivered_minutes] <= FactOrders[promised_minutes]))",
+    "#,0",
+    "Delivered duration at or below the promised duration."
+  ],
+  [
+    "On-Time Delivery Percentage",
+    "DIVIDE([On-Time Orders], [Delivered Orders])",
+    "0.00%",
+    "On-time delivered orders divided by delivered orders."
+  ],
+  [
+    "Refund Rate",
+    "DIVIDE([Refund Amount], [Gross Merchandise Value])",
+    "0.00%",
+    "Refunded GMV divided by gross GMV, not a count-based refund rate."
+  ],
+  [
+    "Average Delivery Duration",
+    "CALCULATE(AVERAGE(FactOrders[delivered_minutes]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))",
+    "0.00",
+    "Mean delivery duration in minutes for delivered orders."
+  ]
+]

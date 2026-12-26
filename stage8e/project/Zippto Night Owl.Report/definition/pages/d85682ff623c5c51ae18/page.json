@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d85682ff623c5c51ae18",
+  "displayName": "Store detail",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 900,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterd455a88a616d596ea5f6157d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStore"
+              }
+            },
+            "Property": "store_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Bindingd85682ff623c5c51ae18",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Paramd85682ff623c5c51ae18",
+        "boundFilter": "Filterd455a88a616d596ea5f6157d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStore"
+              }
+            },
+            "Property": "store_id"
+          }
+        }
+      }
+    ]
+  }
+}

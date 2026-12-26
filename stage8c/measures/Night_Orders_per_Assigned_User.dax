@@ -1,0 +1,2 @@
+Night Orders per Assigned User =
+DIVIDE([Night Orders by Experiment Group], [Assigned Users by Group])

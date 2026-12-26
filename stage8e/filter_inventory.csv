@@ -1,0 +1,32 @@
+﻿page,field,sync_group,mode
+Delivery Operations,DimTime[Period],ZipptoNightorDay,Dropdown
+Delivery Operations,DimCity[City],ZipptoCity,Dropdown
+Delivery Operations,DimTime[Hour],ZipptoHour,Dropdown
+Delivery Operations,DimDate[Date],ZipptoDaterange,Between
+Delivery Operations,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown
+Customer Behaviour,DimTime[Period],ZipptoNightorDay,Dropdown
+Customer Behaviour,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown
+Customer Behaviour,DimCity[City],ZipptoCity,Dropdown
+Customer Behaviour,DimDate[Date],ZipptoDaterange,Between
+Customer Behaviour,DimTime[Hour],ZipptoHour,Dropdown
+Experiment and Growth,DimTime[Period],ZipptoNightorDay,Dropdown
+Experiment and Growth,DimTime[Hour],ZipptoHour,Dropdown
+Experiment and Growth,DimExperiment[experiment_group],ZipptoExperimentgroup,Dropdown
+Experiment and Growth,DimCity[City],ZipptoCity,Dropdown
+Experiment and Growth,DimDate[Date],ZipptoDaterange,Between
+Experiment and Growth,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown
+Demand and Revenue,DimCity[City],ZipptoCity,Dropdown
+Demand and Revenue,DimTime[Period],ZipptoNightorDay,Dropdown
+Demand and Revenue,DimTime[Hour],ZipptoHour,Dropdown
+Demand and Revenue,DimDate[Date],ZipptoDaterange,Between
+Demand and Revenue,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown
+Unit Economics,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown
+Unit Economics,DimTime[Hour],ZipptoHour,Dropdown
+Unit Economics,DimTime[Period],ZipptoNightorDay,Dropdown
+Unit Economics,DimCity[City],ZipptoCity,Dropdown
+Unit Economics,DimDate[Date],ZipptoDaterange,Between
+Executive Overview,DimCity[City],ZipptoCity,Dropdown
+Executive Overview,DimDate[Date],ZipptoDaterange,Between
+Executive Overview,DimTime[Hour],ZipptoHour,Dropdown
+Executive Overview,DimTime[Period],ZipptoNightorDay,Dropdown
+Executive Overview,DimDate[WeekSinceLaunch],ZipptoWeek,Dropdown

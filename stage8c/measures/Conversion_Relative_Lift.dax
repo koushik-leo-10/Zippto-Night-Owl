@@ -1,0 +1,2 @@
+Conversion Relative Lift =
+DIVIDE([Conversion Difference], ABS([Control Conversion Rate]))

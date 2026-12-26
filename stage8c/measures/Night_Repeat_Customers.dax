@@ -1,0 +1,3 @@
+Night Repeat Customers =
+VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()), KEEPFILTERS(DimTime[Period] = "Night"))
+RETURN COALESCE(COUNTROWS(FILTER(Customers, [Night Orders] >= 2)), 0)

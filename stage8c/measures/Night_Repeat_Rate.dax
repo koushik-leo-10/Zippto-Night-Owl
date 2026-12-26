@@ -1,0 +1,2 @@
+Night Repeat Rate =
+DIVIDE([Night Repeat Customers], [Night Customers])

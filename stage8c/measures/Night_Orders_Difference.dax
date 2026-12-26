@@ -1,0 +1,2 @@
+Night Orders Difference =
+IF(NOT ISBLANK([Treatment Night Orders per Assigned User]) && NOT ISBLANK([Control Night Orders per Assigned User]), [Treatment Night Orders per Assigned User] - [Control Night Orders per Assigned User], BLANK())

@@ -1,0 +1,2 @@
+Packaging Cost =
+[Delivered Orders] * SELECTEDVALUE(CostConfig[packaging_cost_per_order])

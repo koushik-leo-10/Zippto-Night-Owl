@@ -1,0 +1,2 @@
+Gross Merchandise Value =
+CALCULATE(COALESCE(SUM(FactOrders[gmv]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))

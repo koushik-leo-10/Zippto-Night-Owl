@@ -1,0 +1,26 @@
+[
+  [
+    "Total Orders per Assigned User",
+    "IF([Experiment Scope Valid], DIVIDE([Delivered Orders], [Assigned Users by Group]), BLANK())",
+    "0.000000",
+    "Total launch orders per assigned user."
+  ],
+  [
+    "Day Orders per Assigned User",
+    "IF([Experiment Scope Valid], DIVIDE([Day Orders], [Assigned Users by Group]), BLANK())",
+    "0.000000",
+    "Day orders per assigned user."
+  ],
+  [
+    "Experiment Night Contribution per Assigned User",
+    "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE(CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = \"Night\")), [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())",
+    "₹#,0.00",
+    "Stage 5 exploratory night margin per assigned user, including equal share of common fixed cost."
+  ],
+  [
+    "Experiment Contribution per Order",
+    "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Contribution Margin per Assigned User] * [Assigned Users by Group], [Delivered Orders]), BLANK())",
+    "₹#,0.00",
+    "Stage 5 total contribution divided by delivered orders in the selected group."
+  ]
+]

@@ -1,0 +1,8 @@
+{
+  "comparison": "Fresh generated project versus delivered project",
+  "project_files_compared": 206,
+  "differences": 0,
+  "excluded": ["stage8e_interaction_inventory.json"],
+  "status": "PASS",
+  "scope": "File hashes only, not Power BI execution"
+}

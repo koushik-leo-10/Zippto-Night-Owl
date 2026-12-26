@@ -1,0 +1,125 @@
+test,status,detail
+boundary 2026-09-28 03:59:59,PASS,Night
+boundary 2026-09-28 04:00:00,PASS,Day
+boundary 2026-09-28 00:00:00,PASS,Night
+launch boundary,PASS,IST local clock
+unique order IDs,PASS,173726
+assignment IDs unique,PASS,42000
+all orders assigned,PASS,0
+period classification,PASS,all launch orders
+home city matches order city,PASS,city population alignment
+orders and GMV All cities / All weeks,PASS,173726
+fixed allocation All cities / All weeks,PASS,2060800.0
+cohort All cities / All weeks / control,PASS,assigned=20902; night buyers=4426
+cohort All cities / All weeks / free_delivery,PASS,assigned=21098; night buyers=4542
+orders and GMV All cities / 1,PASS,21954
+fixed allocation All cities / 1,PASS,257600.0
+cohort All cities / 1 / control,PASS,assigned=20902; night buyers=1382
+cohort All cities / 1 / free_delivery,PASS,assigned=21098; night buyers=1809
+orders and GMV All cities / 4,PASS,21657
+fixed allocation All cities / 4,PASS,257600.0
+cohort All cities / 4 / control,PASS,assigned=20902; night buyers=1410
+cohort All cities / 4 / free_delivery,PASS,assigned=21098; night buyers=1579
+orders and GMV All cities / 8,PASS,21474
+fixed allocation All cities / 8,PASS,257600.0
+cohort All cities / 8 / control,PASS,assigned=20902; night buyers=1498
+cohort All cities / 8 / free_delivery,PASS,assigned=21098; night buyers=1461
+orders and GMV Bengaluru / All weeks,PASS,58749
+fixed allocation Bengaluru / All weeks,PASS,515200.0
+cohort Bengaluru / All weeks / control,PASS,assigned=7119; night buyers=1541
+cohort Bengaluru / All weeks / free_delivery,PASS,assigned=7255; night buyers=1548
+orders and GMV Bengaluru / 1,PASS,7482
+fixed allocation Bengaluru / 1,PASS,64400.0
+cohort Bengaluru / 1 / control,PASS,assigned=7119; night buyers=508
+cohort Bengaluru / 1 / free_delivery,PASS,assigned=7255; night buyers=617
+orders and GMV Bengaluru / 4,PASS,7383
+fixed allocation Bengaluru / 4,PASS,64400.0
+cohort Bengaluru / 4 / control,PASS,assigned=7119; night buyers=475
+cohort Bengaluru / 4 / free_delivery,PASS,assigned=7255; night buyers=541
+orders and GMV Bengaluru / 8,PASS,7232
+fixed allocation Bengaluru / 8,PASS,64400.0
+cohort Bengaluru / 8 / control,PASS,assigned=7119; night buyers=524
+cohort Bengaluru / 8 / free_delivery,PASS,assigned=7255; night buyers=487
+orders and GMV Gurugram / All weeks,PASS,31009
+fixed allocation Gurugram / All weeks,PASS,515200.0
+cohort Gurugram / All weeks / control,PASS,assigned=3798; night buyers=780
+cohort Gurugram / All weeks / free_delivery,PASS,assigned=3729; night buyers=803
+orders and GMV Gurugram / 1,PASS,3875
+fixed allocation Gurugram / 1,PASS,64400.0
+cohort Gurugram / 1 / control,PASS,assigned=3798; night buyers=215
+cohort Gurugram / 1 / free_delivery,PASS,assigned=3729; night buyers=304
+orders and GMV Gurugram / 4,PASS,3839
+fixed allocation Gurugram / 4,PASS,64400.0
+cohort Gurugram / 4 / control,PASS,assigned=3798; night buyers=267
+cohort Gurugram / 4 / free_delivery,PASS,assigned=3729; night buyers=281
+orders and GMV Gurugram / 8,PASS,3824
+fixed allocation Gurugram / 8,PASS,64400.0
+cohort Gurugram / 8 / control,PASS,assigned=3798; night buyers=260
+cohort Gurugram / 8 / free_delivery,PASS,assigned=3729; night buyers=259
+orders and GMV Hyderabad / All weeks,PASS,30642
+fixed allocation Hyderabad / All weeks,PASS,515200.0
+cohort Hyderabad / All weeks / control,PASS,assigned=3731; night buyers=787
+cohort Hyderabad / All weeks / free_delivery,PASS,assigned=3727; night buyers=773
+orders and GMV Hyderabad / 1,PASS,3896
+fixed allocation Hyderabad / 1,PASS,64400.0
+cohort Hyderabad / 1 / control,PASS,assigned=3731; night buyers=256
+cohort Hyderabad / 1 / free_delivery,PASS,assigned=3727; night buyers=298
+orders and GMV Hyderabad / 4,PASS,3822
+fixed allocation Hyderabad / 4,PASS,64400.0
+cohort Hyderabad / 4 / control,PASS,assigned=3731; night buyers=238
+cohort Hyderabad / 4 / free_delivery,PASS,assigned=3727; night buyers=267
+orders and GMV Hyderabad / 8,PASS,3809
+fixed allocation Hyderabad / 8,PASS,64400.0
+cohort Hyderabad / 8 / control,PASS,assigned=3731; night buyers=251
+cohort Hyderabad / 8 / free_delivery,PASS,assigned=3727; night buyers=254
+orders and GMV Mumbai / All weeks,PASS,53326
+fixed allocation Mumbai / All weeks,PASS,515200.0
+cohort Mumbai / All weeks / control,PASS,assigned=6254; night buyers=1318
+cohort Mumbai / All weeks / free_delivery,PASS,assigned=6387; night buyers=1418
+orders and GMV Mumbai / 1,PASS,6701
+fixed allocation Mumbai / 1,PASS,64400.0
+cohort Mumbai / 1 / control,PASS,assigned=6254; night buyers=403
+cohort Mumbai / 1 / free_delivery,PASS,assigned=6387; night buyers=590
+orders and GMV Mumbai / 4,PASS,6613
+fixed allocation Mumbai / 4,PASS,64400.0
+cohort Mumbai / 4 / control,PASS,assigned=6254; night buyers=430
+cohort Mumbai / 4 / free_delivery,PASS,assigned=6387; night buyers=490
+orders and GMV Mumbai / 8,PASS,6609
+fixed allocation Mumbai / 8,PASS,64400.0
+cohort Mumbai / 8 / control,PASS,assigned=6254; night buyers=463
+cohort Mumbai / 8 / free_delivery,PASS,assigned=6387; night buyers=461
+hour/period 0 Night,PASS,12281
+hour/period 0 Day,PASS,0
+hour/period 3 Night,PASS,2963
+hour/period 3 Day,PASS,0
+hour/period 4 Night,PASS,0
+hour/period 4 Day,PASS,0
+hour/period 12 Night,PASS,0
+hour/period 12 Day,PASS,8742
+hour/period 23 Night,PASS,0
+hour/period 23 Day,PASS,5823
+city/date/night orders Bengaluru,PASS,1387
+city/date fixed cost Bengaluru,PASS,64400.0
+original-date refund Bengaluru / Night,PASS,15833.07
+original-date refund Bengaluru / Day,PASS,71015.83
+city/date/night orders Gurugram,PASS,642
+city/date fixed cost Gurugram,PASS,64400.0
+original-date refund Gurugram / Night,PASS,6727.7
+original-date refund Gurugram / Day,PASS,33920.53
+city/date/night orders Hyderabad,PASS,697
+city/date fixed cost Hyderabad,PASS,64400.0
+original-date refund Hyderabad / Night,PASS,4800.98
+original-date refund Hyderabad / Day,PASS,37521.13
+city/date/night orders Mumbai,PASS,1220
+city/date fixed cost Mumbai,PASS,64400.0
+original-date refund Mumbai / Night,PASS,17183.49
+original-date refund Mumbai / Day,PASS,52975.82
+zero-order assignments control,PASS,2204 retained in denominator
+zero-order assignments free_delivery,PASS,2216 retained in denominator
+fixed footprint reconciles,PASS,2060800.0
+empty nights allocation,PASS,0 empty store-nights in source
+empty-night allocation unit test,PASS,synthetic zero-order branch
+launch refund linkage coverage,PASS,5677
+refund original-order attributes,PASS,5677 launch-original refunds matched
+refund amount reference,PASS,1882781.03
+net GMV reference,PASS,95121024.41

@@ -1,0 +1,396 @@
+﻿submission_path,source_path,status,action
+01_Project_Overview/stage1_README.md,stage1/README.md,Completed and verified,Copy
+01_Project_Overview/stage1_original_README.md,stage1/original/README.md,Completed and verified,Copy
+01_Project_Overview/stage1_original_questions.md,stage1/original/questions.md,Completed and verified,Copy
+01_Project_Overview/stage1_problem_overview_text.txt,stage1/problem_overview_text.txt,Completed and verified,Copy
+02_Data_and_Documentation/stage2_README.md,stage2/README.md,Completed and verified,Copy
+02_Data_and_Documentation/stage2_audit_data_quality.md,stage2/audit/data_quality.md,Completed and verified,Copy
+02_Data_and_Documentation/stage2_audit_data_quality.csv,stage2/audit/data_quality.csv,Completed and verified,Copy
+02_Data_and_Documentation/stage2_audit_row_flow.csv,stage2/audit/row_flow.csv,Completed and verified,Copy
+02_Data_and_Documentation/stage2_audit_validation.md,stage2/audit/validation.md,Completed and verified,Copy
+02_Data_and_Documentation/stage2_processed_city_mapping.csv,stage2/processed/city_mapping.csv,Completed and verified,Copy
+02_Data_and_Documentation/stage2_processed_cost_sheet.json,stage2/processed/cost_sheet.json,Completed and verified,Copy
+02_Data_and_Documentation/stage2_processed_cost_rider_by_hour.csv,stage2/processed/cost_rider_by_hour.csv,Completed and verified,Copy
+03_SQL_Analysis/stage3_queries.sql,stage3/queries.sql,Completed and verified,Copy
+03_SQL_Analysis/stage3_schema.sql,stage3/schema.sql,Completed and verified,Copy
+03_SQL_Analysis/stage3_views.sql,stage3/views.sql,Completed and verified,Copy
+03_SQL_Analysis/stage3_answers.md,stage3/answers.md,Completed and verified,Copy
+03_SQL_Analysis/stage3_query_guide.md,stage3/query_guide.md,Completed and verified,Copy
+03_SQL_Analysis/stage3_final_metrics.csv,stage3/final_metrics.csv,Completed and verified,Copy
+03_SQL_Analysis/stage4_analysis.sql,stage4/analysis.sql,Completed and verified,Copy
+03_SQL_Analysis/stage4_break_even.sql,stage4/break_even.sql,Completed and verified,Copy
+03_SQL_Analysis/stage4_reports.sql,stage4/reports.sql,Completed and verified,Copy
+03_SQL_Analysis/stage4_views.sql,stage4/views.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q01.sql,stage3/individual_queries/q01.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q02.sql,stage3/individual_queries/q02.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q03.sql,stage3/individual_queries/q03.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q04.sql,stage3/individual_queries/q04.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q05.sql,stage3/individual_queries/q05.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q06.sql,stage3/individual_queries/q06.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q07.sql,stage3/individual_queries/q07.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q08.sql,stage3/individual_queries/q08.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q09.sql,stage3/individual_queries/q09.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q10.sql,stage3/individual_queries/q10.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q11.sql,stage3/individual_queries/q11.sql,Completed and verified,Copy
+03_SQL_Analysis/individual_queries/q12.sql,stage3/individual_queries/q12.sql,Completed and verified,Copy
+04_Python_Analysis/stage1_extract.py,stage1_extract.py,Completed and verified,Copy
+04_Python_Analysis/stage1_profile.py,stage1_profile.py,Completed and verified,Copy
+04_Python_Analysis/stage1_checks.py,stage1_checks.py,Completed and verified,Copy
+04_Python_Analysis/stage2_clean.py,stage2_clean.py,Completed and verified,Copy
+04_Python_Analysis/stage3_run.py,stage3_run.py,Completed and verified,Copy
+04_Python_Analysis/stage3_report.py,stage3_report.py,Completed and verified,Copy
+04_Python_Analysis/stage4_run.py,stage4_run.py,Completed and verified,Copy
+04_Python_Analysis/stage4_make_notebook.py,stage4_make_notebook.py,Completed and verified,Copy
+04_Python_Analysis/stage5_run.py,stage5_run.py,Completed and verified,Copy
+04_Python_Analysis/stage5_make_notebook.py,stage5_make_notebook.py,Completed and verified,Copy
+04_Python_Analysis/stage7_report.py,stage7_report.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_run_isolated_checks.py,stage8h/run_isolated_checks.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_validate_sql_and_inventory.py,stage8h/validate_sql_and_inventory.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_check_presentation.py,stage8h/check_presentation.py,Completed and verified,Copy
+04_Python_Analysis/stage8g_build_deck_content.py,stage8g/build_deck_content.py,Completed and verified,Copy
+04_Python_Analysis/stage8g_build_design_refs.py,stage8g/build_design_refs.py,Completed and verified,Copy
+04_Python_Analysis/stage8g_validate_package.py,stage8g/validate_package.py,Completed and verified,Copy
+04_Python_Analysis/contribution_margin.ipynb,stage4/contribution_margin.ipynb,Completed and verified,Outputs cleared
+04_Python_Analysis/experiment_analysis.ipynb,stage5/experiment_analysis.ipynb,Completed and verified,Outputs cleared
+04_Python_Analysis/Streamlit_reference/.streamlit/config.toml,dashboard/.streamlit/config.toml,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/app.py,dashboard/app.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/build_data.py,dashboard/build_data.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/charts.py,dashboard/charts.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/data/experiment_results.csv,dashboard/data/experiment_results.csv,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/data/metadata.json,dashboard/data/metadata.json,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/data_access.py,dashboard/data_access.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/metrics.py,dashboard/metrics.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/README.md,dashboard/README.md,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/requirements.txt,dashboard/requirements.txt,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/tests/test_app.py,dashboard/tests/test_app.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/tests/test_metrics.py,dashboard/tests/test_metrics.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/Streamlit_reference/views.py,dashboard/views.py,Completed but not runtime-verified,Copy
+04_Python_Analysis/References/stage4_README.md,stage4/README.md,Completed and verified,Copy
+04_Python_Analysis/References/stage5_README.md,stage5/README.md,Completed and verified,Copy
+04_Python_Analysis/References/stage5_balance_report.md,stage5/balance_report.md,Completed and verified,Copy
+04_Python_Analysis/References/stage5_statistical_results.csv,stage5/statistical_results.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage5_confidence_intervals.csv,stage5/confidence_intervals.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage5_randomization.json,stage5/randomization.json,Completed and verified,Copy
+04_Python_Analysis/References/stage5_novelty_tests.json,stage5/novelty_tests.json,Completed and verified,Copy
+04_Python_Analysis/References/stage5_night_economics_test.json,stage5/night_economics_test.json,Completed and verified,Copy
+04_Python_Analysis/References/stage5_dashboard_groups.csv,stage5/dashboard_groups.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage5_dashboard_weekly.csv,stage5/dashboard_weekly.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage5_weekly_contrasts.csv,stage5/weekly_contrasts.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage4_revenue_waterfall.csv,stage4/revenue_waterfall.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage4_profitability_city_period.csv,stage4/profitability_city_period.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage4_profitability_hour_band.csv,stage4/profitability_hour_band.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage4_break_even.csv,stage4/break_even.csv,Completed and verified,Copy
+04_Python_Analysis/References/stage4_refund_sensitivity.csv,stage4/refund_sensitivity.csv,Completed and verified,Copy
+05_PowerBI/project/Zippto Night Owl.pbip,stage8f/project/Zippto Night Owl.pbip,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/069822f5888e549a90c1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/069822f5888e549a90c1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/0d4d4db3d05558d080af/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/0d4d4db3d05558d080af/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/17608a726e9551e4b552/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/17608a726e9551e4b552/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3169fc6241ff5f668ddf/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3169fc6241ff5f668ddf/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3502888380b758f2ae6a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3502888380b758f2ae6a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3951277f040e55af86f6/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3951277f040e55af86f6/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/395f291e39535cf8a140/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/395f291e39535cf8a140/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/39fd320437d756109078/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/39fd320437d756109078/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3a6f6bd2ff715493a112/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/3a6f6bd2ff715493a112/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/44871fc06d2e55afb385/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/44871fc06d2e55afb385/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/45a9fed324025e41b8e4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/45a9fed324025e41b8e4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/476bffba085c5c1abeac/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/476bffba085c5c1abeac/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/495bcb165ab4505a967d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/495bcb165ab4505a967d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/5070cd6a69b152a78463/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/5070cd6a69b152a78463/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/6683500d63d550f6aa60/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/6683500d63d550f6aa60/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/9e7c39cbe5e45fec849b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/9e7c39cbe5e45fec849b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/becdc7e42cb55231af98/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/becdc7e42cb55231af98/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/c62ca3d7c12258d69f84/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/c62ca3d7c12258d69f84/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/cbf5ce47ceb559feb16e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/cbf5ce47ceb559feb16e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/da6ac2f84d35569b9f3e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/da6ac2f84d35569b9f3e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/ea61ca0fee3d5797857c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/ea61ca0fee3d5797857c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/ed328dc4b36c56deb37c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/ed328dc4b36c56deb37c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/f494607c9541501abaa8/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/3419c7dc197a5b119c18/visuals/f494607c9541501abaa8/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/0ac74239a89355e699fc/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/0ac74239a89355e699fc/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/3243742fd9ab5cb7b107/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/3243742fd9ab5cb7b107/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/34625e988bb85733a20c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/34625e988bb85733a20c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/476cc9f7deba5b4383bc/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/476cc9f7deba5b4383bc/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/47a67c886d5d5f08a4f2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/47a67c886d5d5f08a4f2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/4ec8b7c527715bb3ac7b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/4ec8b7c527715bb3ac7b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/4f9af64b0ab1546d8613/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/4f9af64b0ab1546d8613/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/56273b4c0fcf5fa6a9ea/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/56273b4c0fcf5fa6a9ea/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/58e0a1ce7b7f53528fec/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/58e0a1ce7b7f53528fec/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/75d09e916b11530dba9a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/75d09e916b11530dba9a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/7bd6607cef0451d3bfed/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/7bd6607cef0451d3bfed/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/93fa954d7cdc57a897b0/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/93fa954d7cdc57a897b0/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/96c4bc7a9f4250d996c2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/96c4bc7a9f4250d996c2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/98c32a2e12f75608ad5b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/98c32a2e12f75608ad5b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/a36b6e15218953ac8845/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/a36b6e15218953ac8845/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/af44d35b1ffd5610a601/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/af44d35b1ffd5610a601/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/c8b345b8f0a059199882/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/c8b345b8f0a059199882/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d5f7687755ea5ad1a4f2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d5f7687755ea5ad1a4f2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d70768ff88bd52048013/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d70768ff88bd52048013/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d8c64d8c67595d5ba599/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/d8c64d8c67595d5ba599/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/e281b9bfd18c5f8e922e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/e281b9bfd18c5f8e922e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/ebc9f2179332588baa7c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/ebc9f2179332588baa7c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/fa9b0f40a0405a4dbda9/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/375a3b4d047d50acba17/visuals/fa9b0f40a0405a4dbda9/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/0d65a0fb576259a8834a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/0d65a0fb576259a8834a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/664b2d5bc34f5555896d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/664b2d5bc34f5555896d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/cde480ff9bcc5fa283c6/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/cde480ff9bcc5fa283c6/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/e477248fe866589580c5/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/4eb8b7e4817a54d2a03c/visuals/e477248fe866589580c5/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/0da2f060e0b7579aae35/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/0da2f060e0b7579aae35/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/1013fc0a05425dfbbf10/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/1013fc0a05425dfbbf10/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/2075fffa69fc50c3b876/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/2075fffa69fc50c3b876/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/299291ff08c55daa8d20/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/299291ff08c55daa8d20/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/2bb4cf727d305bf8977d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/2bb4cf727d305bf8977d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/35b389543f9e5e85b555/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/35b389543f9e5e85b555/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/362d554245a75bc795fa/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/362d554245a75bc795fa/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/3a89773a9a6a5a32b24e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/3a89773a9a6a5a32b24e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/3e9523be2c0d550d8a56/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/3e9523be2c0d550d8a56/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/4fb00319f47b587ca2a5/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/4fb00319f47b587ca2a5/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/5d6a55f15fa452ed8b95/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/5d6a55f15fa452ed8b95/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/6e79c3d1ea1d5edb94e7/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/6e79c3d1ea1d5edb94e7/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/6f2e97f4a8f85adc9623/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/6f2e97f4a8f85adc9623/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/73b962b1dca656a995bf/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/73b962b1dca656a995bf/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/7a21575bdf2152fb847d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/7a21575bdf2152fb847d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/813b370569e35368bf3a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/813b370569e35368bf3a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/8f6221ce32de57c4b119/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/8f6221ce32de57c4b119/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/913b6bf8b54a555db067/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/913b6bf8b54a555db067/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/bbdcd2b922ab5cb1b3e1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/bbdcd2b922ab5cb1b3e1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/c07c68706d2c545cbde4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/c07c68706d2c545cbde4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/cd364924b23851a28a9a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/cd364924b23851a28a9a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e5ec09dccb4e55409fb3/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e5ec09dccb4e55409fb3/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e7fd13d48a40523aa2eb/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e7fd13d48a40523aa2eb/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e846227f34a3527a8165/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/e846227f34a3527a8165/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/f0d540bac10359678a3b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/7496414a7bf45f1a98ef/visuals/f0d540bac10359678a3b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/0ac8c7a5f9d55e9abdfd/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/0ac8c7a5f9d55e9abdfd/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/188e36ffb76c50e99669/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/188e36ffb76c50e99669/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/2225cf01991452ddbce1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/2225cf01991452ddbce1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/b11a08d483735eb28343/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/92c8af1b248d5c31bcd0/visuals/b11a08d483735eb28343/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/5065d7a64d955af7ac3e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/5065d7a64d955af7ac3e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/60b5c4c8924c5706bd88/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/60b5c4c8924c5706bd88/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/7ee3d3dd037b56e28017/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/7ee3d3dd037b56e28017/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/cdeeb51502025ad18a34/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/989b9d306d6f5dd39bc6/visuals/cdeeb51502025ad18a34/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/04207f33e4815326a133/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/04207f33e4815326a133/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/06e39fe3377a5efa94d4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/06e39fe3377a5efa94d4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/0b74c4123ba856ad9864/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/0b74c4123ba856ad9864/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/1b5106ba6131522bab8f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/1b5106ba6131522bab8f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/2ab05e9dfdd65fd283c4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/2ab05e9dfdd65fd283c4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/44a9563225ba572a8520/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/44a9563225ba572a8520/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/479d6a5f295b5287906e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/479d6a5f295b5287906e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/4a0447ebb3485c0cb9fb/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/4a0447ebb3485c0cb9fb/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/5d81c0244be65c8e8f18/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/5d81c0244be65c8e8f18/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/64df02fc5b755ee5bce7/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/64df02fc5b755ee5bce7/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/799c7b301b955a348449/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/799c7b301b955a348449/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/7c07100c75cf59719c9a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/7c07100c75cf59719c9a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/7e5812b128d95db7bf89/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/7e5812b128d95db7bf89/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/96468901c6105c2185dc/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/96468901c6105c2185dc/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/972db7a1dff55fdc8f5c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/972db7a1dff55fdc8f5c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/b6b640ac7746536a9f81/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/b6b640ac7746536a9f81/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/bff808c0087a5e19b01a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/bff808c0087a5e19b01a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/ccf05962acdf58eb9abc/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/ccf05962acdf58eb9abc/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/d2222635bdab53df9085/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/d2222635bdab53df9085/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/da7d7927fe97591ebf66/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/da7d7927fe97591ebf66/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/e3ab8e2128f950dba126/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/e3ab8e2128f950dba126/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f11b5c5578ae5bfea569/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f11b5c5578ae5bfea569/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f2c44bbc72935e2b819f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f2c44bbc72935e2b819f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f2e2cb47ae625fd1a1d8/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/9d3454d2a51852c7ade2/visuals/f2e2cb47ae625fd1a1d8/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/26cc3b1a6c1a5578b6f0/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/26cc3b1a6c1a5578b6f0/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/b17bf361103953d1bb64/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/b17bf361103953d1bb64/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/be9db81538a55bd08ce9/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/be9db81538a55bd08ce9/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/ef7b341b90035f65a9e5/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1c87f02651d5ad6a300/visuals/ef7b341b90035f65a9e5/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/00c562b97b8e5a9ebca2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/00c562b97b8e5a9ebca2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/0c60b24b70055595acd8/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/0c60b24b70055595acd8/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/16b9ced9c6995e318e2b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/16b9ced9c6995e318e2b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/17eae18715045410addf/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/17eae18715045410addf/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/1e0ee43aa89c57eca99a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/1e0ee43aa89c57eca99a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/2249638df4955fa79d08/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/2249638df4955fa79d08/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/29f90365d65555f5b274/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/29f90365d65555f5b274/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/4a9a231ce9b9521daf1c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/4a9a231ce9b9521daf1c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/527a74f3297250a99148/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/527a74f3297250a99148/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/52fb3a0b199c55579a30/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/52fb3a0b199c55579a30/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/7e83f588884f5008a5ab/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/7e83f588884f5008a5ab/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/821dd016adf85f878f03/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/821dd016adf85f878f03/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/90dc061ea3a1529eabb1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/90dc061ea3a1529eabb1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/933b13526fc751bb8725/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/933b13526fc751bb8725/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/be5f83bba38a54ac9f45/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/be5f83bba38a54ac9f45/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/c30425fb19fb5e90af97/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/c30425fb19fb5e90af97/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/c5536c1ede69590d9950/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/c5536c1ede69590d9950/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cd339a8cccd95baf9fa9/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cd339a8cccd95baf9fa9/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cde6994b1b1c59ee9c08/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cde6994b1b1c59ee9c08/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cf1e18ac78a35e11b60f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/cf1e18ac78a35e11b60f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/e75b9ae983c65edebd71/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/e75b9ae983c65edebd71/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/f79ed5adf1b95a79b4de/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/f79ed5adf1b95a79b4de/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/fe960510dd065b9b8be2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a1e48f1f29575947b27c/visuals/fe960510dd065b9b8be2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/50560773363257028f35/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/50560773363257028f35/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/5f8cb395e0bc5af09e10/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/5f8cb395e0bc5af09e10/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/6305c16479fa5ad3b37e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/6305c16479fa5ad3b37e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/bdab65c838fe50f6a00d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/a2ffe4613f425e099ce5/visuals/bdab65c838fe50f6a00d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/003c42baf2965fc09a25/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/003c42baf2965fc09a25/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/03e98cdfc7145e1185f8/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/03e98cdfc7145e1185f8/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/13cf4860707a5eb7b2e9/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/13cf4860707a5eb7b2e9/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1aa34c7fb3ff58cc9f9b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1aa34c7fb3ff58cc9f9b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1e7e3779a9315378a032/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1e7e3779a9315378a032/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1f1a677d11a85d8aa56e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/1f1a677d11a85d8aa56e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/242a219bdd6b52c9b055/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/242a219bdd6b52c9b055/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/264cf94c127b559faf5f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/264cf94c127b559faf5f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/34ad390e7d1b59da831a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/34ad390e7d1b59da831a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/45f6463c34b15f04b44b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/45f6463c34b15f04b44b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/4df8626e1a7957bdabe9/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/4df8626e1a7957bdabe9/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/53d99735a7475fefaeb4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/53d99735a7475fefaeb4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/6391b307e030517ca0bd/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/6391b307e030517ca0bd/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/663ea8d9c4e05ce0bed2/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/663ea8d9c4e05ce0bed2/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/75150b2a8db5525a8dc7/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/75150b2a8db5525a8dc7/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/80cdfb6a17795d57a0af/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/80cdfb6a17795d57a0af/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/926b5e883b975a159c59/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/926b5e883b975a159c59/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/97f3de9d5f3253749a70/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/97f3de9d5f3253749a70/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/a6613c174045512da938/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/a6613c174045512da938/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/a7fafcd95b2859b182bb/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/a7fafcd95b2859b182bb/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/b055571742d558179310/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/b055571742d558179310/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/c2bee4b326665aa0915f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/c2bee4b326665aa0915f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/c854d3b11a8d56c9aa4e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/c854d3b11a8d56c9aa4e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/cea107b3dcb259f9957b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/cea107b3dcb259f9957b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/d1aaca0927b65ae8ba7b/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/d1aaca0927b65ae8ba7b/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/dffabca78dde585ea595/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/dffabca78dde585ea595/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/f44d66c7c6ca5ea8b91d/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/aa21a0d124f55a68b9a9/visuals/f44d66c7c6ca5ea8b91d/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/03dfe143f15f55bcbc6e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/03dfe143f15f55bcbc6e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/2669cba418d25e1f98cd/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/2669cba418d25e1f98cd/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/4d0e1eedb1795d4e9f57/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/4d0e1eedb1795d4e9f57/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/6bd12cf9bbb25b17a480/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/6bd12cf9bbb25b17a480/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/a5cb542871415f3c87c1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/a5cb542871415f3c87c1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/d964f4ca91cc5598ad89/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/d964f4ca91cc5598ad89/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/de5258b0f46951acbee6/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/de5258b0f46951acbee6/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/e13506d903f05604b9a7/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/d85682ff623c5c51ae18/visuals/e13506d903f05604b9a7/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/3027a60378c35621a02c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/3027a60378c35621a02c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/53649938df9656cbbb2a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/53649938df9656cbbb2a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/81202f5af1645bd29b4f/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/81202f5af1645bd29b4f/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/adbee8433faf559eb79e/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/adbee8433faf559eb79e/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/b175d6d324b8562d89bc/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/b175d6d324b8562d89bc/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/c10a3f76ec9655409ea4/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/c10a3f76ec9655409ea4/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/d5b2de93b3325430b43c/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/d5b2de93b3325430b43c/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/dbbcd263d5ec503f82d1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/e621be244ea9539ea406/visuals/dbbcd263d5ec503f82d1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/page.json,stage8f/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/page.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/411682d13fb354e688f1/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/411682d13fb354e688f1/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/b46a6217cbf558e7b95a/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/b46a6217cbf558e7b95a/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/cefdb76e9398509b8db0/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/cefdb76e9398509b8db0/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/d004589104115cd2bf89/visual.json,stage8f/project/Zippto Night Owl.Report/definition/pages/eeebe78abf9a5890a5d9/visuals/d004589104115cd2bf89/visual.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/pages/pages.json,stage8f/project/Zippto Night Owl.Report/definition/pages/pages.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/report.json,stage8f/project/Zippto Night Owl.Report/definition/report.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition/version.json,stage8f/project/Zippto Night Owl.Report/definition/version.json,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.Report/definition.pbir,stage8f/project/Zippto Night Owl.Report/definition.pbir,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.SemanticModel/definition.pbism,stage8f/project/Zippto Night Owl.SemanticModel/definition.pbism,Completed but not runtime-verified,Copy
+05_PowerBI/project/Zippto Night Owl.SemanticModel/model.bim,stage8f/project/Zippto Night Owl.SemanticModel/model.bim,Completed but not runtime-verified,Copy
+05_PowerBI/relink_powerbi.py,stage8h/relink_powerbi.py,Completed and verified,Copy
+05_PowerBI/Power_Query/CityMapping.pq,stage8b/power_query/CityMapping.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/CostConfig.pq,stage8b/power_query/CostConfig.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/CostRiderByHour.pq,stage8b/power_query/CostRiderByHour.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimCity.pq,stage8b/power_query/DimCity.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimCustomer.pq,stage8b/power_query/DimCustomer.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimDate.pq,stage8b/power_query/DimDate.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimExperiment.pq,stage8b/power_query/DimExperiment.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimRider.pq,stage8b/power_query/DimRider.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimStore.pq,stage8b/power_query/DimStore.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/DimTime.pq,stage8b/power_query/DimTime.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/FactAssignment.pq,stage8b/power_query/FactAssignment.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/FactFixedCostAllocation.pq,stage8b/power_query/FactFixedCostAllocation.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/FactOrders.pq,stage8b/power_query/FactOrders.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/FactRefunds.pq,stage8b/power_query/FactRefunds.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/FactStoreNightCost.pq,stage8b/power_query/FactStoreNightCost.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/fnCsv.pq,stage8b/power_query/fnCsv.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/fnIst.pq,stage8b/power_query/fnIst.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/fnKey.pq,stage8b/power_query/fnKey.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/fnSourceTimestamp.pq,stage8b/power_query/fnSourceTimestamp.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/pRoot.pq,stage8b/power_query/pRoot.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage2RowFlow.pq,stage8b/power_query/Stage2RowFlow.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage3MetricReference.pq,stage8b/power_query/Stage3MetricReference.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage4CalendarReference.pq,stage8b/power_query/Stage4CalendarReference.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage5Statistics.pq,stage8b/power_query/Stage5Statistics.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage5Weekly.pq,stage8b/power_query/Stage5Weekly.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/Stage5WeeklyContrasts.pq,stage8b/power_query/Stage5WeeklyContrasts.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Power_Query/ValidationChecks.pq,stage8b/power_query/ValidationChecks.pq,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8b_model.md,stage8b/model.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8b_model.mmd,stage8b/model.mmd,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8b_store_night_cost.md,stage8b/store_night_cost.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8b_desktop_setup.md,stage8b/desktop_setup.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_measures.dax,stage8c/measures.dax,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_FrequencyBands.dax,stage8c/FrequencyBands.dax,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_measure_catalog.md,stage8c/measure_catalog.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_definitions_and_scope.md,stage8c/definitions_and_scope.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_experiment_analysis.md,stage8c/experiment_analysis.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_implementation.md,stage8c/implementation.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8c_queries_reconcile.dax,stage8c/queries/reconcile.dax,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8f_desktop_checklist.md,stage8f/desktop_checklist.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8f_model_review.md,stage8f/model_review.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8f_known_issues.md,stage8f/known_issues.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8e_navigation_and_filters.md,stage8e/navigation_and_filters.md,Completed but not runtime-verified,Copy
+05_PowerBI/Documentation/stage8e_tooltips.md,stage8e/tooltips.md,Completed but not runtime-verified,Copy
+06_Figma_Design/design_spec.md,stage8g/figma/design_spec.md,Partially completed,Copy
+06_Figma_Design/layout_manifest.csv,stage8g/figma/layout_manifest.csv,Partially completed,Copy
+06_Figma_Design/references/01_executive_overview.svg,stage8g/figma/references/01_executive_overview.svg,Partially completed,Copy
+06_Figma_Design/references/02_demand_and_revenue.svg,stage8g/figma/references/02_demand_and_revenue.svg,Partially completed,Copy
+06_Figma_Design/references/03_unit_economics.svg,stage8g/figma/references/03_unit_economics.svg,Partially completed,Copy
+06_Figma_Design/references/04_customer_behaviour.svg,stage8g/figma/references/04_customer_behaviour.svg,Partially completed,Copy
+06_Figma_Design/references/05_delivery_operations.svg,stage8g/figma/references/05_delivery_operations.svg,Partially completed,Copy
+06_Figma_Design/references/06_experiment_and_growth.svg,stage8g/figma/references/06_experiment_and_growth.svg,Partially completed,Copy
+06_Figma_Design/tokens.json,stage8g/figma/tokens.json,Partially completed,Copy
+07_Canva_Presentation/canva_slide_content.md,stage8g/canva_slide_content.md,Partially completed,Copy
+07_Canva_Presentation/slide_outline.json,stage8g/slide_outline.json,Partially completed,Copy
+07_Canva_Presentation/presentation_qa.md,stage8g/presentation_qa.md,Partially completed,Copy
+07_Canva_Presentation/asset_inventory.md,stage8g/asset_inventory.md,Partially completed,Copy
+07_Canva_Presentation/known_limitations.md,stage8g/known_limitations.md,Partially completed,Copy
+05_PowerBI/Design_previews_not_screenshots/01_data_preview.png,stage8d/previews/01_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/01_layout.svg,stage8d/previews/01_layout.svg,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/02_data_preview.png,stage8d/previews/02_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/02_layout.svg,stage8d/previews/02_layout.svg,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/03_data_preview.png,stage8d/previews/03_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/03_layout.svg,stage8d/previews/03_layout.svg,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/04_data_preview.png,stage8d/previews/04_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/04_layout.svg,stage8d/previews/04_layout.svg,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/05_data_preview.png,stage8d/previews/05_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/05_layout.svg,stage8d/previews/05_layout.svg,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/06_data_preview.png,stage8d/previews/06_data_preview.png,Completed and verified,Copy
+05_PowerBI/Design_previews_not_screenshots/06_layout.svg,stage8d/previews/06_layout.svg,Completed and verified,Copy
+08_Executive_Memo/zippto_cfo_memo.pdf,output/pdf/zippto_cfo_memo.pdf,Completed and verified,Copy
+08_Executive_Memo/zippto_night_owl_final_report.pdf,output/pdf/zippto_night_owl_final_report.pdf,Completed and verified,Copy
+09_Validation_and_QA/analytical_validation.md,stage8h/analytical_validation.md,Completed and verified,Copy
+09_Validation_and_QA/reconciliation.md,stage8h/reconciliation.md,Completed and verified,Copy
+09_Validation_and_QA/experiment_review.md,stage8h/experiment_review.md,Completed and verified,Copy
+09_Validation_and_QA/readiness_and_score.md,stage8h/readiness_and_score.md,Completed and verified,Copy
+09_Validation_and_QA/evidence/architecture_checks.csv,stage8h/validation/architecture_checks.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/dax_reconciliation_pending.csv,stage8h/validation/dax_reconciliation_pending.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/isolated_checks.json,stage8h/validation/isolated_checks.json,Completed and verified,Copy
+09_Validation_and_QA/evidence/pbip_structure.json,stage8h/validation/pbip_structure.json,Completed and verified,Copy
+09_Validation_and_QA/evidence/presentation_checks.json,stage8h/validation/presentation_checks.json,Completed and verified,Copy
+09_Validation_and_QA/evidence/q01_executed.csv,stage8h/validation/q01_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q02_executed.csv,stage8h/validation/q02_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q03_executed.csv,stage8h/validation/q03_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q04_executed.csv,stage8h/validation/q04_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q05_executed.csv,stage8h/validation/q05_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q06_executed.csv,stage8h/validation/q06_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q07_executed.csv,stage8h/validation/q07_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q08_executed.csv,stage8h/validation/q08_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q09_executed.csv,stage8h/validation/q09_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q10_executed.csv,stage8h/validation/q10_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q11_executed.csv,stage8h/validation/q11_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/q12_executed.csv,stage8h/validation/q12_executed.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/relationship_checks.csv,stage8h/validation/relationship_checks.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/source_filter_tests.csv,stage8h/validation/source_filter_tests.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/sql_query_checks.csv,stage8h/validation/sql_query_checks.csv,Completed and verified,Copy
+09_Validation_and_QA/evidence/stage8g_static_checks.json,stage8h/validation/stage8g_static_checks.json,Completed and verified,Copy
+09_Validation_and_QA/evidence/streamlit_tests.json,stage8h/validation/streamlit_tests.json,Completed and verified,Copy
+09_Validation_and_QA/evidence/workspace_inventory.csv,stage8h/validation/workspace_inventory.csv,Completed and verified,Copy
+10_Final_README/Source_workspace_readme.md,stage8h/README.md,Completed and verified,Copy
+README.md,stage8h/submission_readme.md,Completed and verified,Copy
+09_Validation_and_QA/final_report.md,stage8h/final_report.md,Completed and verified,Copy
+04_Python_Analysis/stage8h_check_streamlit.py,stage8h/check_streamlit.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_validate_submission.py,stage8h/validate_submission.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_build_submission.py,stage8h/build_submission.py,Completed and verified,Copy
+04_Python_Analysis/stage8h_verify_originals.py,stage8h/verify_originals.py,Completed and verified,Copy
+09_Validation_and_QA/evidence/originals_checks.json,stage8h/validation/originals_checks.json,Completed and verified,Copy

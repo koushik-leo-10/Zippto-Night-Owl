@@ -1,0 +1,68 @@
+[
+  [
+    "Night Orders Difference",
+    "IF(NOT ISBLANK([Treatment Night Orders per Assigned User]) && NOT ISBLANK([Control Night Orders per Assigned User]), [Treatment Night Orders per Assigned User] - [Control Night Orders per Assigned User], BLANK())",
+    "0.000000",
+    "Treatment minus control night orders per assigned user."
+  ],
+  [
+    "Night Orders Lift CI Low",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), 100), BLANK())",
+    "0.00%",
+    "Saved full-experiment bootstrap lift lower bound."
+  ],
+  [
+    "Night Orders Lift CI High",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), 100), BLANK())",
+    "0.00%",
+    "Saved full-experiment bootstrap lift upper bound."
+  ],
+  [
+    "Night Orders Difference CI Low",
+    "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+    "0.000000",
+    "Saved full-experiment difference interval lower bound."
+  ],
+  [
+    "Night Orders Difference CI High",
+    "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+    "0.000000",
+    "Saved full-experiment difference interval upper bound."
+  ],
+  [
+    "Night Orders Holm P",
+    "IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[holm_p]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = \"night_orders_per_user\"), BLANK())",
+    "0.000000E+00",
+    "Holm-adjusted p-value for the full primary family."
+  ],
+  [
+    "Night Orders Significant Holm 05",
+    "IF(ISBLANK([Night Orders Holm P]), BLANK(), [Night Orders Holm P] < 0.05)",
+    "General",
+    "Full-experiment significance after Holm correction."
+  ],
+  [
+    "Stage 5 Weekly Lift CI Low",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_low]), 100), BLANK())",
+    "0.00%",
+    "Saved weekly lift interval lower bound; select a disconnected reference week."
+  ],
+  [
+    "Stage 5 Weekly Lift CI High",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_high]), 100), BLANK())",
+    "0.00%",
+    "Saved weekly lift interval upper bound."
+  ],
+  [
+    "Stage 5 Novelty Change CI Low pp",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_low]), BLANK())",
+    "0.00",
+    "Saved lower bound on late minus early lift, in percentage points."
+  ],
+  [
+    "Stage 5 Novelty Change CI High pp",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_high]), BLANK())",
+    "0.00",
+    "Saved upper bound on late minus early lift, in percentage points."
+  ]
+]

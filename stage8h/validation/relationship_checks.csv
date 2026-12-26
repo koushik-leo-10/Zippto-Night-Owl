@@ -1,0 +1,26 @@
+relationship,parent_duplicates,nulls,orphans,status
+DimDate.Date -> FactOrders.OrderDate,0,0,0,PASS
+DimDate.Date -> FactRefunds.OriginalOrderDate,0,0,0,PASS
+DimDate.Date -> FactStoreNightCost.ServiceDate,0,0,0,PASS
+DimDate.Date -> FactFixedCostAllocation.ServiceDate,0,0,0,PASS
+DimCity.City -> FactOrders.city,0,0,0,PASS
+DimCity.City -> FactRefunds.original_order_city,0,0,0,PASS
+DimCity.City -> FactAssignment.City,0,0,0,PASS
+DimCity.City -> FactStoreNightCost.city,0,0,0,PASS
+DimCity.City -> FactFixedCostAllocation.city,0,0,0,PASS
+DimCustomer.customer_id -> FactOrders.customer_id,0,0,0,PASS
+DimCustomer.customer_id -> FactRefunds.customer_id,0,0,0,PASS
+DimCustomer.customer_id -> FactAssignment.customer_id,0,0,0,PASS
+DimStore.store_id -> FactOrders.store_id,0,0,0,PASS
+DimStore.store_id -> FactRefunds.store_id,0,0,0,PASS
+DimStore.store_id -> FactStoreNightCost.store_id,0,0,0,PASS
+DimStore.store_id -> FactFixedCostAllocation.store_id,0,0,0,PASS
+DimRider.rider_id -> FactOrders.rider_id,0,0,0,PASS
+DimRider.rider_id -> FactRefunds.rider_id,0,0,0,PASS
+DimExperiment.experiment_group -> FactOrders.experiment_group,0,0,0,PASS
+DimExperiment.experiment_group -> FactRefunds.experiment_group,0,0,0,PASS
+DimExperiment.experiment_group -> FactAssignment.experiment_group,0,0,0,PASS
+DimTime.Hour -> FactOrders.OrderHour,0,0,0,PASS
+DimTime.Hour -> FactRefunds.OriginalOrderHour,0,0,0,PASS
+DimTime.Hour -> FactFixedCostAllocation.OrderHour,0,0,0,PASS
+Stage 4 city-hour fixed allocation,0,0,0,PASS

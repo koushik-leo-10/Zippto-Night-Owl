@@ -1,0 +1,2 @@
+Stage 5 Weekly Lift CI High =
+IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_high]), 100), BLANK())

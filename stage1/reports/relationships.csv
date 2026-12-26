@@ -1,0 +1,6 @@
+﻿relationship,missing_child,unmatched_rows,unmatched_distinct
+orders.csv.customer_id → customers.csv.customer_id,0,917,1
+orders.csv.store_id → stores.csv.store_id,0,0,0
+orders.csv.rider_id → riders.csv.rider_id,0,0,0
+experiment_assignment.csv.customer_id → customers.csv.customer_id,0,0,0
+refund order_id minus -R → orders.order_id,0,0,0

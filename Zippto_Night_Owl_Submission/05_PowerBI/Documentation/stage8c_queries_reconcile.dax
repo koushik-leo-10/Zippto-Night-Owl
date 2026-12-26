@@ -1,0 +1,1073 @@
+DEFINE
+    /// All cleaned delivered orders, including pre-launch. Q1 uses this measure.
+    MEASURE 'FactOrders'[Delivered Orders All Weeks] =
+        COALESCE(COUNTROWS(FactOrders), 0)
+
+    /// Launch-period delivered orders, intersecting the current date filter.
+    MEASURE 'FactOrders'[Delivered Orders] =
+        CALCULATE([Delivered Orders All Weeks], KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Gross delivered merchandise value since launch.
+    MEASURE 'FactOrders'[Gross Merchandise Value] =
+        CALCULATE(COALESCE(SUM(FactOrders[gmv]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Discounts on delivered orders.
+    MEASURE 'FactOrders'[Discount Amount] =
+        CALCULATE(COALESCE(SUM(FactOrders[discount]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Delivery fees on delivered orders.
+    MEASURE 'FactOrders'[Delivery Fee Revenue] =
+        CALCULATE(COALESCE(SUM(FactOrders[delivery_fee]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Positive refunded GMV attributed to original order date, city and hour.
+    MEASURE 'FactOrders'[Refund Amount] =
+        -CALCULATE(COALESCE(SUM(FactRefunds[gmv]), 0), KEEPFILTERS(FactRefunds[original_order_since_launch] = TRUE()))
+
+    /// Merchandise value after attributed refunds.
+    MEASURE 'FactOrders'[Net GMV] =
+        [Gross Merchandise Value] - [Refund Amount]
+
+    /// Gross GMV per delivered order.
+    MEASURE 'FactOrders'[Average Order Value] =
+        DIVIDE([Gross Merchandise Value], [Delivered Orders])
+
+    /// 00:00–03:59:59 IST; 04:00 belongs to Day.
+    MEASURE 'FactOrders'[Night Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = "Night"))
+
+    /// All other local hours.
+    MEASURE 'FactOrders'[Day Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = "Day"))
+
+    /// Night orders divided by delivered orders in the selected scope.
+    MEASURE 'FactOrders'[Night Order Share] =
+        DIVIDE([Night Orders], [Delivered Orders])
+
+    /// Stage 4 base platform revenue plus delivery fees; excludes refund revenue reversals.
+    MEASURE 'FactOrders'[Net Revenue] =
+        ([Gross Merchandise Value] - [Discount Amount]) * SELECTEDVALUE(CostConfig[gross_margin_on_goods]) + [Delivery Fee Revenue]
+
+    /// Hourly rider cost summed over delivered orders.
+    MEASURE 'FactOrders'[Rider Cost] =
+        CALCULATE(COALESCE(SUM(FactOrders[RiderCostPerOrder]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Packaging cost per delivered order from CostConfig.
+    MEASURE 'FactOrders'[Packaging Cost] =
+        [Delivered Orders] * SELECTEDVALUE(CostConfig[packaging_cost_per_order])
+
+    /// Rider and packaging costs.
+    MEASURE 'FactOrders'[Total Variable Costs] =
+        [Rider Cost] + [Packaging Cost]
+
+    /// Fixed costs have no group, customer or rider allocation. Use experiment-specific measures for group economics.
+    MEASURE 'FactOrders'[Operational Cost Scope Valid] =
+        NOT (ISFILTERED(DimExperiment) || ISFILTERED(DimCustomer) || ISFILTERED(DimRider))
+
+    /// Internal helper, allocated by store-night and hour. Do not use directly for group comparisons.
+    MEASURE 'FactOrders'[Allocated Night Store Cost] =
+        COALESCE(SUM(FactFixedCostAllocation[AllocatedFixedCostINR]), 0)
+
+    /// Full footprint for selected dates, cities, stores and hours, including empty nights.
+    MEASURE 'FactOrders'[Night Store Cost] =
+        IF([Operational Cost Scope Valid], [Allocated Night Store Cost], BLANK())
+
+    /// Variable costs plus allocated night store costs.
+    MEASURE 'FactOrders'[Total Variable and Fixed Costs] =
+        IF([Operational Cost Scope Valid], [Total Variable Costs] + [Night Store Cost], BLANK())
+
+    /// Stage 4 base contribution after fixed night cost.
+    MEASURE 'FactOrders'[Contribution Margin] =
+        IF([Operational Cost Scope Valid], [Net Revenue] - [Total Variable and Fixed Costs], BLANK())
+
+    /// Contribution per delivered order. Blank for unsupported cost scope or zero orders.
+    MEASURE 'FactOrders'[Contribution Margin per Order] =
+        DIVIDE([Contribution Margin], [Delivered Orders])
+
+    /// Use DimCity[City] as the grouping field.
+    MEASURE 'FactOrders'[Contribution Margin by City] =
+        [Contribution Margin]
+
+    /// Use DimTime[HourBand] as the grouping field.
+    MEASURE 'FactOrders'[Contribution Margin by Hour Band] =
+        [Contribution Margin]
+
+    /// Customers with a delivered order in the selected launch scope.
+    MEASURE 'FactOrders'[Unique Customers] =
+        CALCULATE(COALESCE(DISTINCTCOUNT(FactOrders[customer_id]), 0), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Customers with at least one night order.
+    MEASURE 'FactOrders'[Night Customers] =
+        CALCULATE([Unique Customers], KEEPFILTERS(DimTime[Period] = "Night"))
+
+    /// Night customers with at least two selected night orders.
+    MEASURE 'FactOrders'[Night Repeat Customers] =
+        VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()), KEEPFILTERS(DimTime[Period] = "Night"))
+RETURN COALESCE(COUNTROWS(FILTER(Customers, [Night Orders] >= 2)), 0)
+
+    /// Repeat night customers divided by night customers.
+    MEASURE 'FactOrders'[Night Repeat Rate] =
+        DIVIDE([Night Repeat Customers], [Night Customers])
+
+    /// Orders per active customer in the selected scope.
+    MEASURE 'FactOrders'[Average Orders per Customer] =
+        DIVIDE([Delivered Orders], [Unique Customers])
+
+    /// Count active customers in selected nonoverlapping frequency bands.
+    MEASURE 'FactOrders'[Customers in Frequency Segment] =
+        VAR Customers = CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+RETURN COALESCE(SUMX(FrequencyBands, VAR Lo = FrequencyBands[MinOrders] VAR Hi = FrequencyBands[MaxOrders] RETURN COUNTROWS(FILTER(Customers, VAR N = [Delivered Orders] RETURN N >= Lo && N <= Hi))), 0)
+
+    /// Delivered duration at or below the promised duration.
+    MEASURE 'FactOrders'[On-Time Orders] =
+        CALCULATE([Delivered Orders], KEEPFILTERS(FactOrders[delivered_minutes] <= FactOrders[promised_minutes]))
+
+    /// On-time delivered orders divided by delivered orders.
+    MEASURE 'FactOrders'[On-Time Delivery Percentage] =
+        DIVIDE([On-Time Orders], [Delivered Orders])
+
+    /// Refunded GMV divided by gross GMV, not a count-based refund rate.
+    MEASURE 'FactOrders'[Refund Rate] =
+        DIVIDE([Refund Amount], [Gross Merchandise Value])
+
+    /// Mean delivery duration in minutes for delivered orders.
+    MEASURE 'FactOrders'[Average Delivery Duration] =
+        CALCULATE(AVERAGE(FactOrders[delivered_minutes]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE()))
+
+    /// Experiment outcomes require a launch date and no store/rider filters.
+    MEASURE 'FactOrders'[Experiment Scope Valid] =
+        NOT (ISFILTERED(DimStore) || ISFILTERED(DimRider)) && CALCULATE(COUNTROWS(DimDate), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) > 0
+
+    /// Count assigned users, including those with zero orders.
+    MEASURE 'FactOrders'[Assigned Users by Group] =
+        IF([Experiment Scope Valid], COALESCE(COUNTROWS(FactAssignment), 0), BLANK())
+
+    /// Assigned users with at least one selected launch night order; all orders match assignments.
+    MEASURE 'FactOrders'[Users with at Least One Night Order] =
+        IF([Experiment Scope Valid], [Night Customers], BLANK())
+
+    /// Night orders in the selected assigned group.
+    MEASURE 'FactOrders'[Night Orders by Experiment Group] =
+        IF([Experiment Scope Valid], [Night Orders], BLANK())
+
+    /// Night orders divided by all assigned users in the group.
+    MEASURE 'FactOrders'[Night Orders per Assigned User] =
+        DIVIDE([Night Orders by Experiment Group], [Assigned Users by Group])
+
+    /// Share of assigned users with at least one selected night order.
+    MEASURE 'FactOrders'[Conversion Rate] =
+        DIVIDE([Users with at Least One Night Order], [Assigned Users by Group])
+
+    /// Gross GMV per assigned user.
+    MEASURE 'FactOrders'[GMV per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Gross Merchandise Value], [Assigned Users by Group]), BLANK())
+
+    /// Global assignment denominator for Stage 5 fixed-cost allocation.
+    MEASURE 'FactOrders'[All Assigned Users] =
+        CALCULATE(COUNTROWS(FactAssignment), REMOVEFILTERS(DimCity), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimExperiment))
+
+    /// Global fixed footprint for selected dates, allocated equally to all assigned users as in Stage 5.
+    MEASURE 'FactOrders'[Experiment Common Fixed Cost] =
+        CALCULATE([Allocated Night Store Cost], REMOVEFILTERS(DimCity), REMOVEFILTERS(DimStore), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimRider), REMOVEFILTERS(DimExperiment), REMOVEFILTERS(DimTime))
+
+    /// Stage 5 total contribution per assigned user. Time-of-day filtering is unsupported for this metric.
+    MEASURE 'FactOrders'[Contribution Margin per Assigned User] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())
+
+    /// Treatment sample size, ignoring group selection.
+    MEASURE 'FactOrders'[Treatment Assigned Users] =
+        CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control sample size, ignoring group selection.
+    MEASURE 'FactOrders'[Control Assigned Users] =
+        CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Treatment night demand per assigned user.
+    MEASURE 'FactOrders'[Treatment Night Orders per Assigned User] =
+        CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control night demand per assigned user.
+    MEASURE 'FactOrders'[Control Night Orders per Assigned User] =
+        CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Relative lift in night orders per assigned user.
+    MEASURE 'FactOrders'[Treatment vs Control Lift] =
+        VAR TreatmentValue = [Treatment Night Orders per Assigned User]
+VAR ControlValue = [Control Night Orders per Assigned User]
+RETURN IF(NOT ISBLANK(TreatmentValue) && NOT ISBLANK(ControlValue), DIVIDE(TreatmentValue - ControlValue, ABS(ControlValue)), BLANK())
+
+    /// Treatment night conversion.
+    MEASURE 'FactOrders'[Treatment Conversion Rate] =
+        CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "free_delivery")
+
+    /// Control night conversion.
+    MEASURE 'FactOrders'[Control Conversion Rate] =
+        CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = "control")
+
+    /// Absolute difference in proportions; multiply by 100 for percentage points.
+    MEASURE 'FactOrders'[Conversion Difference] =
+        IF(NOT ISBLANK([Treatment Conversion Rate]) && NOT ISBLANK([Control Conversion Rate]), [Treatment Conversion Rate] - [Control Conversion Rate], BLANK())
+
+    /// Relative change in night conversion.
+    MEASURE 'FactOrders'[Conversion Relative Lift] =
+        DIVIDE([Conversion Difference], ABS([Control Conversion Rate]))
+
+    /// Unpooled sample-variance standard error, matching Stage 5's ddof=1 calculation.
+    MEASURE 'FactOrders'[Conversion Difference SE] =
+        VAR TreatmentValue = [Treatment Conversion Rate] VAR ControlValue = [Control Conversion Rate]
+VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+RETURN IF(NT > 1 && NC > 1, SQRT(DIVIDE(TreatmentValue * (1-TreatmentValue), NT-1) + DIVIDE(ControlValue * (1-ControlValue), NC-1)), BLANK())
+
+    /// Lower 95% unpooled normal interval for absolute conversion difference.
+    MEASURE 'FactOrders'[Conversion Difference CI Low] =
+        IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] - 1.959963984540054 * [Conversion Difference SE], BLANK())
+
+    /// Upper 95% unpooled normal interval for absolute conversion difference.
+    MEASURE 'FactOrders'[Conversion Difference CI High] =
+        IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] + 1.959963984540054 * [Conversion Difference SE], BLANK())
+
+    /// Two-sided pooled two-proportion z test, unadjusted.
+    MEASURE 'FactOrders'[Conversion Z P Value] =
+        VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]
+VAR PooledRate = DIVIDE([Treatment Conversion Rate] * NT + [Control Conversion Rate] * NC, NT + NC)
+VAR SE = SQRT(PooledRate * (1-PooledRate) * (DIVIDE(1, NT) + DIVIDE(1, NC)))
+VAR Z = DIVIDE([Conversion Difference], SE)
+RETURN IF(NT > 0 && NC > 0 && SE > 0, 2 * NORM.S.DIST(-ABS(Z), TRUE()), BLANK())
+
+    /// Unadjusted 5% test only; use Stage 5 Holm p for the primary family.
+    MEASURE 'FactOrders'[Conversion Significant 05] =
+        IF(ISBLANK([Conversion Z P Value]), BLANK(), [Conversion Z P Value] < 0.05)
+
+    /// Variable contribution per assigned user before shared fixed cost.
+    MEASURE 'FactOrders'[Experiment Variable Margin per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]), BLANK())
+
+    /// Full experiment reference only; group comparison is already treatment versus control.
+    MEASURE 'FactOrders'[Stage 5 Snapshot Scope Valid] =
+        NOT (ISFILTERED(DimDate) || ISFILTERED(DimCity) || ISFILTERED(DimTime) || ISFILTERED(DimStore) || ISFILTERED(DimRider) || ISFILTERED(DimCustomer))
+
+    /// Select one Stage5Statistics metric to show its saved difference.
+    MEASURE 'FactOrders'[Stage 5 Reference Difference] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference]), BLANK())
+
+    /// Saved 95% lower difference interval, in the selected metric's units.
+    MEASURE 'FactOrders'[Stage 5 Reference CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_low]), BLANK())
+
+    /// Saved 95% upper difference interval.
+    MEASURE 'FactOrders'[Stage 5 Reference CI High] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_high]), BLANK())
+
+    /// Saved unadjusted test p-value.
+    MEASURE 'FactOrders'[Stage 5 Reference P Value] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[p_value]), BLANK())
+
+    /// Saved Holm-adjusted p-value for the primary family.
+    MEASURE 'FactOrders'[Stage 5 Reference Holm P] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[holm_p]), BLANK())
+
+    /// Saved relative lift, converted from percentage points to a fraction.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_pct]), 100), BLANK())
+
+    /// Saved lower relative-lift interval.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_low]), 100), BLANK())
+
+    /// Saved upper relative-lift interval.
+    MEASURE 'FactOrders'[Stage 5 Reference Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_high]), 100), BLANK())
+
+    /// Saved weekly lift; group by disconnected Stage5WeeklyContrasts[week].
+    MEASURE 'FactOrders'[Stage 5 Weekly Reference Lift] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_pct]), 100), BLANK())
+
+    /// Late minus early lift in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[late_minus_early_lift_percentage_points]), BLANK())
+
+    /// Saved paired user-influence comparison of early and late lift.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change P] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_p]), BLANK())
+
+    /// Raw audit snapshot of removed exact and equivalent-ID duplicates; ignores report filters.
+    MEASURE 'FactOrders'[Duplicate Rows Removed] =
+        CALCULATE(SUM(Stage2RowFlow[removed_or_routed]), REMOVEFILTERS(Stage2RowFlow), Stage2RowFlow[step] IN {"exact_duplicate", "equivalent_order_id"})
+
+    /// Raw UTC count from Stage 3 reference; not derivable from cleaned orders.
+    MEASURE 'FactOrders'[UTC Raw Rows] =
+        CALCULATE(MAX(Stage3MetricReference[decimal_value_12dp]), REMOVEFILTERS(Stage3MetricReference), Stage3MetricReference[q_no] = 11, Stage3MetricReference[metric] = "utc_raw_rows")
+
+    /// Total launch orders per assigned user.
+    MEASURE 'FactOrders'[Total Orders per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Delivered Orders], [Assigned Users by Group]), BLANK())
+
+    /// Day orders per assigned user.
+    MEASURE 'FactOrders'[Day Orders per Assigned User] =
+        IF([Experiment Scope Valid], DIVIDE([Day Orders], [Assigned Users by Group]), BLANK())
+
+    /// Stage 5 exploratory night margin per assigned user, including equal share of common fixed cost.
+    MEASURE 'FactOrders'[Experiment Night Contribution per Assigned User] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE(CALCULATE([Net Revenue] - [Total Variable Costs], KEEPFILTERS(DimTime[Period] = "Night")), [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())
+
+    /// Stage 5 total contribution divided by delivered orders in the selected group.
+    MEASURE 'FactOrders'[Experiment Contribution per Order] =
+        IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Contribution Margin per Assigned User] * [Assigned Users by Group], [Delivered Orders]), BLANK())
+
+    /// Treatment minus control night orders per assigned user.
+    MEASURE 'FactOrders'[Night Orders Difference] =
+        IF(NOT ISBLANK([Treatment Night Orders per Assigned User]) && NOT ISBLANK([Control Night Orders per Assigned User]), [Treatment Night Orders per Assigned User] - [Control Night Orders per Assigned User], BLANK())
+
+    /// Saved full-experiment bootstrap lift lower bound.
+    MEASURE 'FactOrders'[Night Orders Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), 100), BLANK())
+
+    /// Saved full-experiment bootstrap lift upper bound.
+    MEASURE 'FactOrders'[Night Orders Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(CALCULATE(MAX(Stage5Statistics[lift_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), 100), BLANK())
+
+    /// Saved full-experiment difference interval lower bound.
+    MEASURE 'FactOrders'[Night Orders Difference CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_low]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Saved full-experiment difference interval upper bound.
+    MEASURE 'FactOrders'[Night Orders Difference CI High] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[difference_ci_high]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Holm-adjusted p-value for the full primary family.
+    MEASURE 'FactOrders'[Night Orders Holm P] =
+        IF([Stage 5 Snapshot Scope Valid], CALCULATE(MAX(Stage5Statistics[holm_p]), REMOVEFILTERS(Stage5Statistics), Stage5Statistics[metric] = "night_orders_per_user"), BLANK())
+
+    /// Full-experiment significance after Holm correction.
+    MEASURE 'FactOrders'[Night Orders Significant Holm 05] =
+        IF(ISBLANK([Night Orders Holm P]), BLANK(), [Night Orders Holm P] < 0.05)
+
+    /// Saved weekly lift interval lower bound; select a disconnected reference week.
+    MEASURE 'FactOrders'[Stage 5 Weekly Lift CI Low] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_low]), 100), BLANK())
+
+    /// Saved weekly lift interval upper bound.
+    MEASURE 'FactOrders'[Stage 5 Weekly Lift CI High] =
+        IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_ci_high]), 100), BLANK())
+
+    /// Saved lower bound on late minus early lift, in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change CI Low pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_low]), BLANK())
+
+    /// Saved upper bound on late minus early lift, in percentage points.
+    MEASURE 'FactOrders'[Stage 5 Novelty Change CI High pp] =
+        IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_ci_high]), BLANK())
+
+    /// Eligible footprint count; date, city and store filters apply. Hour filters do not change the footprint.
+    MEASURE 'FactOrders'[Eligible Store Nights] =
+        COALESCE(COUNTROWS(FactStoreNightCost), 0)
+
+    /// Eligible store-nights with no night orders.
+    MEASURE 'FactOrders'[Zero Order Store Nights] =
+        CALCULATE([Eligible Store Nights], KEEPFILTERS(FactStoreNightCost[ZeroOrder] = TRUE()))
+
+    /// Assigned users with no orders in the selected launch scope.
+    MEASURE 'FactOrders'[Assigned Users without Orders] =
+        IF([Experiment Scope Valid], COALESCE(COUNTROWS(EXCEPT(VALUES(FactAssignment[customer_id]), CALCULATETABLE(VALUES(FactOrders[customer_id]), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())))), 0), BLANK())
+
+    /// Global cleaned-order duplicate ID check, ignoring report filters.
+    MEASURE 'FactOrders'[Duplicate Order IDs in Cleaned Data] =
+        CALCULATE(COUNTROWS(FactOrders) - DISTINCTCOUNT(FactOrders[order_id]), REMOVEFILTERS())
+
+EVALUATE
+UNION(
+ROW("Metric", "Q1 Delivered orders", "Reference value", 316981,
+        "DAX value", VAR V = [Delivered Orders All Weeks] RETURN V,
+        "Difference", VAR V = [Delivered Orders All Weeks] RETURN IF(ISBLANK(V), BLANK(), V - 316981),
+        "Pass/Fail", VAR V = [Delivered Orders All Weeks] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 316981) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q2 Net GMV Bengaluru", "Reference value", 32123771.739999998,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 32123771.739999998),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 32123771.739999998) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Q2 Net GMV Gurugram", "Reference value", 17017372.66,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Gurugram"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Gurugram"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 17017372.66),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Gurugram"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 17017372.66) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Q2 Net GMV Hyderabad", "Reference value", 16815852.52,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 16815852.52),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 16815852.52) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Q2 Net GMV Mumbai", "Reference value", 29164027.489999998,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Mumbai"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Mumbai"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 29164027.489999998),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Mumbai"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 29164027.489999998) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Q3 Night share", "Reference value", 0.16890390615106998,
+        "DAX value", VAR V = [Night Order Share] RETURN V,
+        "Difference", VAR V = [Night Order Share] RETURN IF(ISBLANK(V), BLANK(), V - 0.16890390615106998),
+        "Pass/Fail", VAR V = [Night Order Share] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.16890390615106998) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q4 AOV Night", "Reference value", 475.07597246362002,
+        "DAX value", VAR V = CALCULATE([Average Order Value], TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Average Order Value], TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 475.07597246362002),
+        "Pass/Fail", VAR V = CALCULATE([Average Order Value], TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 475.07597246362002) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q5 On-time Night", "Reference value", 0.80312169853116999,
+        "DAX value", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 0.80312169853116999),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.80312169853116999) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q6 Margin/order Night", "Reference value", -21.521774515217,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - -21.521774515217),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -21.521774515217) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q9 Refund rate Night", "Reference value", 0.027187524107069996,
+        "DAX value", VAR V = CALCULATE([Refund Rate], TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Refund Rate], TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 0.027187524107069996),
+        "Pass/Fail", VAR V = CALCULATE([Refund Rate], TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.027187524107069996) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q4 AOV Day", "Reference value", 575.30077072785605,
+        "DAX value", VAR V = CALCULATE([Average Order Value], TREATAS({"Day"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Average Order Value], TREATAS({"Day"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 575.30077072785605),
+        "Pass/Fail", VAR V = CALCULATE([Average Order Value], TREATAS({"Day"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 575.30077072785605) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q5 On-time Day", "Reference value", 0.66584016123782008,
+        "DAX value", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Day"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Day"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 0.66584016123782008),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Delivery Percentage], TREATAS({"Day"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.66584016123782008) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q6 Margin/order Day", "Reference value", 97.174277852656004,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Day"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Day"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 97.174277852656004),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Day"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 97.174277852656004) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q9 Refund rate Day", "Reference value", 0.018103980846459998,
+        "DAX value", VAR V = CALCULATE([Refund Rate], TREATAS({"Day"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Refund Rate], TREATAS({"Day"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 0.018103980846459998),
+        "Pass/Fail", VAR V = CALCULATE([Refund Rate], TREATAS({"Day"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.018103980846459998) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q7 Night margin/order Bengaluru", "Reference value", -1.7691879642499999,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Bengaluru"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Bengaluru"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - -1.7691879642499999),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Bengaluru"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -1.7691879642499999) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q7 Night margin/order Gurugram", "Reference value", -50.654695896162998,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Gurugram"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Gurugram"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - -50.654695896162998),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Gurugram"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -50.654695896162998) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q7 Night margin/order Hyderabad", "Reference value", -52.143089191858998,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - -52.143089191858998),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -52.143089191858998) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q7 Night margin/order Mumbai", "Reference value", -9.4084008246960007,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - -9.4084008246960007),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Order], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -9.4084008246960007) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q8 Night repeat", "Reference value", 0.85715878679750002,
+        "DAX value", VAR V = [Night Repeat Rate] RETURN V,
+        "Difference", VAR V = [Night Repeat Rate] RETURN IF(ISBLANK(V), BLANK(), V - 0.85715878679750002),
+        "Pass/Fail", VAR V = [Night Repeat Rate] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.85715878679750002) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q10 Duplicate rows", "Reference value", 3702,
+        "DAX value", VAR V = [Duplicate Rows Removed] RETURN V,
+        "Difference", VAR V = [Duplicate Rows Removed] RETURN IF(ISBLANK(V), BLANK(), V - 3702),
+        "Pass/Fail", VAR V = [Duplicate Rows Removed] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 3702) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q11 Raw UTC rows", "Reference value", 102224,
+        "DAX value", VAR V = [UTC Raw Rows] RETURN V,
+        "Difference", VAR V = [UTC Raw Rows] RETURN IF(ISBLANK(V), BLANK(), V - 102224),
+        "Pass/Fail", VAR V = [UTC Raw Rows] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 102224) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q12 Night orders/user free_delivery", "Reference value", 0.746705848896,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.746705848896),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.746705848896) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q12 Night orders/user control", "Reference value", 0.65012917424200001,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.65012917424200001),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.65012917424200001) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Q12 Lift", "Reference value", 0.14854997818945001,
+        "DAX value", VAR V = [Treatment vs Control Lift] RETURN V,
+        "Difference", VAR V = [Treatment vs Control Lift] RETURN IF(ISBLANK(V), BLANK(), V - 0.14854997818945001),
+        "Pass/Fail", VAR V = [Treatment vs Control Lift] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.14854997818945001) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Gross GMV", "Reference value", 97003805.439999998,
+        "DAX value", VAR V = [Gross Merchandise Value] RETURN V,
+        "Difference", VAR V = [Gross Merchandise Value] RETURN IF(ISBLANK(V), BLANK(), V - 97003805.439999998),
+        "Pass/Fail", VAR V = [Gross Merchandise Value] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 97003805.439999998) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Net GMV", "Reference value", 95121024.409999996,
+        "DAX value", VAR V = [Net GMV] RETURN V,
+        "Difference", VAR V = [Net GMV] RETURN IF(ISBLANK(V), BLANK(), V - 95121024.409999996),
+        "Pass/Fail", VAR V = [Net GMV] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 95121024.409999996) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Net revenue", "Reference value", 23403846.329599999,
+        "DAX value", VAR V = [Net Revenue] RETURN V,
+        "Difference", VAR V = [Net Revenue] RETURN IF(ISBLANK(V), BLANK(), V - 23403846.329599999),
+        "Pass/Fail", VAR V = [Net Revenue] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 23403846.329599999) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Rider cost", "Reference value", 6728164,
+        "DAX value", VAR V = [Rider Cost] RETURN V,
+        "Difference", VAR V = [Rider Cost] RETURN IF(ISBLANK(V), BLANK(), V - 6728164),
+        "Pass/Fail", VAR V = [Rider Cost] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 6728164) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Packaging cost", "Reference value", 1216082,
+        "DAX value", VAR V = [Packaging Cost] RETURN V,
+        "Difference", VAR V = [Packaging Cost] RETURN IF(ISBLANK(V), BLANK(), V - 1216082),
+        "Pass/Fail", VAR V = [Packaging Cost] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1216082) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Night store cost", "Reference value", 2060800,
+        "DAX value", VAR V = [Night Store Cost] RETURN V,
+        "Difference", VAR V = [Night Store Cost] RETURN IF(ISBLANK(V), BLANK(), V - 2060800),
+        "Pass/Fail", VAR V = [Night Store Cost] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2060800) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Contribution", "Reference value", 13398800.329600001,
+        "DAX value", VAR V = [Contribution Margin] RETURN V,
+        "Difference", VAR V = [Contribution Margin] RETURN IF(ISBLANK(V), BLANK(), V - 13398800.329600001),
+        "Pass/Fail", VAR V = [Contribution Margin] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 13398800.329600001) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Assigned free_delivery", "Reference value", 21098,
+        "DAX value", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 21098),
+        "Pass/Fail", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 21098) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Night orders free_delivery", "Reference value", 15754,
+        "DAX value", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 15754),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 15754) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment GMV/user free_delivery", "Reference value", 2346.425166840459,
+        "DAX value", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 2346.425166840459),
+        "Pass/Fail", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2346.425166840459) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Contribution/user free_delivery", "Reference value", 315.30395893765603,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 315.30395893765603),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 315.30395893765603) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment conversion free_delivery", "Reference value", 0.21528106929566779,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.21528106929566779),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.21528106929566779) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Assigned control", "Reference value", 20902,
+        "DAX value", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 20902),
+        "Pass/Fail", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 20902) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Night orders control", "Reference value", 13589,
+        "DAX value", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 13589),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders by Experiment Group], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 13589) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment GMV/user control", "Reference value", 2272.4584857908335,
+        "DAX value", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 2272.4584857908335),
+        "Pass/Fail", VAR V = CALCULATE([GMV per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2272.4584857908335) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment Contribution/user control", "Reference value", 322.76898880170955,
+        "DAX value", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 322.76898880170955),
+        "Pass/Fail", VAR V = CALCULATE([Contribution Margin per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 322.76898880170955) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment conversion control", "Reference value", 0.21175007176346761,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.21175007176346761),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.21175007176346761) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Assigned users without launch orders", "Reference value", 4420,
+        "DAX value", VAR V = [Assigned Users without Orders] RETURN V,
+        "Difference", VAR V = [Assigned Users without Orders] RETURN IF(ISBLANK(V), BLANK(), V - 4420),
+        "Pass/Fail", VAR V = [Assigned Users without Orders] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 4420) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Eligible store nights", "Reference value", 896,
+        "DAX value", VAR V = [Eligible Store Nights] RETURN V,
+        "Difference", VAR V = [Eligible Store Nights] RETURN IF(ISBLANK(V), BLANK(), V - 896),
+        "Pass/Fail", VAR V = [Eligible Store Nights] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 896) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Zero-order store nights", "Reference value", 0,
+        "DAX value", VAR V = [Zero Order Store Nights] RETURN V,
+        "Difference", VAR V = [Zero Order Store Nights] RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = [Zero Order Store Nights] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Cleaned duplicate order IDs", "Reference value", 0,
+        "DAX value", VAR V = [Duplicate Order IDs in Cleaned Data] RETURN V,
+        "Difference", VAR V = [Duplicate Order IDs in Cleaned Data] RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = [Duplicate Order IDs in Cleaned Data] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Bengaluru'} orders", "Reference value", 58749,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 58749),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 58749) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Bengaluru'} night", "Reference value", 10070,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 10070),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 10070) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Bengaluru'} net GMV", "Reference value", 32123771.739999998,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 32123771.739999998),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Bengaluru"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 32123771.739999998) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Bengaluru'} on-time orders", "Reference value", 40432,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN IF(ISBLANK(V), BLANK(), V - 40432),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({"Bengaluru"}, DimCity[City])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 40432) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 1} orders", "Reference value", 21954,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 21954),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 21954) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 1} night", "Reference value", 3946,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 3946),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 3946) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 1} net GMV", "Reference value", 12003773.609999999,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 12003773.609999999),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 12003773.609999999) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 1} on-time orders", "Reference value", 15161,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 15161),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 15161) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 8, 'period': 'Night'} orders", "Reference value", 3538,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 3538),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 3538) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 8, 'period': 'Night'} night", "Reference value", 3538,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 3538),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 3538) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 8, 'period': 'Night'} net GMV", "Reference value", 1647989.25,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 1647989.25),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1647989.25) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'week': 8, 'period': 'Night'} on-time orders", "Reference value", 2828,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 2828),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2828) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Hyderabad', 'week': 3, 'period': 'Night'} orders", "Reference value", 656,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 656),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 656) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Hyderabad', 'week': 3, 'period': 'Night'} night", "Reference value", 656,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 656),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 656) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Hyderabad', 'week': 3, 'period': 'Night'} net GMV", "Reference value", 303205.23000000004,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 303205.23000000004),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 303205.23000000004) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'city': 'Hyderabad', 'week': 3, 'period': 'Night'} on-time orders", "Reference value", 524,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN IF(ISBLANK(V), BLANK(), V - 524),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({"Hyderabad"}, DimCity[City]), TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 524) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 4} orders", "Reference value", 0,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({4}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({4}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({4}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 4} night", "Reference value", 0,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({4}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({4}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({4}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 4} net GMV", "Reference value", 0,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({4}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({4}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({4}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 4} on-time orders", "Reference value", 0,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({4}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({4}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({4}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'group': 'control', 'week': 2} orders", "Reference value", 10698,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 10698),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 10698) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'group': 'control', 'week': 2} night", "Reference value", 1649,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 1649),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1649) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'group': 'control', 'week': 2} net GMV", "Reference value", 5869416.7300000004,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 5869416.7300000004),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 5869416.7300000004) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'group': 'control', 'week': 2} on-time orders", "Reference value", 7403,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 7403),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({"control"}, DimExperiment[experiment_group]), TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 7403) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 3} orders", "Reference value", 2963,
+        "DAX value", VAR V = CALCULATE([Delivered Orders], TREATAS({3}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Delivered Orders], TREATAS({3}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 2963),
+        "Pass/Fail", VAR V = CALCULATE([Delivered Orders], TREATAS({3}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2963) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 3} night", "Reference value", 2963,
+        "DAX value", VAR V = CALCULATE([Night Orders], TREATAS({3}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders], TREATAS({3}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 2963),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders], TREATAS({3}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2963) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 3} net GMV", "Reference value", 1368609.79,
+        "DAX value", VAR V = CALCULATE([Net GMV], TREATAS({3}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([Net GMV], TREATAS({3}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 1368609.79),
+        "Pass/Fail", VAR V = CALCULATE([Net GMV], TREATAS({3}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1368609.79) <= 0.01, "PASS", "FAIL"))),
+ROW("Metric", "Filter {'hour': 3} on-time orders", "Reference value", 2371,
+        "DAX value", VAR V = CALCULATE([On-Time Orders], TREATAS({3}, DimTime[Hour])) RETURN V,
+        "Difference", VAR V = CALCULATE([On-Time Orders], TREATAS({3}, DimTime[Hour])) RETURN IF(ISBLANK(V), BLANK(), V - 2371),
+        "Pass/Fail", VAR V = CALCULATE([On-Time Orders], TREATAS({3}, DimTime[Hour])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2371) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Conversion difference", "Reference value", 0.0035309975322001998,
+        "DAX value", VAR V = [Conversion Difference] RETURN V,
+        "Difference", VAR V = [Conversion Difference] RETURN IF(ISBLANK(V), BLANK(), V - 0.0035309975322001998),
+        "Pass/Fail", VAR V = [Conversion Difference] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.0035309975322001998) <= 1e-10, "PASS", "FAIL"))),
+ROW("Metric", "Conversion CI low", "Reference value", -0.0043072363163910998,
+        "DAX value", VAR V = [Conversion Difference CI Low] RETURN V,
+        "Difference", VAR V = [Conversion Difference CI Low] RETURN IF(ISBLANK(V), BLANK(), V - -0.0043072363163910998),
+        "Pass/Fail", VAR V = [Conversion Difference CI Low] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -0.0043072363163910998) <= 1e-10, "PASS", "FAIL"))),
+ROW("Metric", "Conversion CI high", "Reference value", 0.0113692313807916,
+        "DAX value", VAR V = [Conversion Difference CI High] RETURN V,
+        "Difference", VAR V = [Conversion Difference CI High] RETURN IF(ISBLANK(V), BLANK(), V - 0.0113692313807916),
+        "Pass/Fail", VAR V = [Conversion Difference CI High] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.0113692313807916) <= 1e-10, "PASS", "FAIL"))),
+ROW("Metric", "Conversion z p", "Reference value", 0.3772794577213896,
+        "DAX value", VAR V = [Conversion Z P Value] RETURN V,
+        "Difference", VAR V = [Conversion Z P Value] RETURN IF(ISBLANK(V), BLANK(), V - 0.3772794577213896),
+        "Pass/Fail", VAR V = [Conversion Z P Value] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.3772794577213896) <= 1e-10, "PASS", "FAIL"))),
+ROW("Metric", "Novelty change pp", "Reference value", -14.912817894372466,
+        "DAX value", VAR V = [Stage 5 Novelty Change pp] RETURN V,
+        "Difference", VAR V = [Stage 5 Novelty Change pp] RETURN IF(ISBLANK(V), BLANK(), V - -14.912817894372466),
+        "Pass/Fail", VAR V = [Stage 5 Novelty Change pp] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -14.912817894372466) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night boundary 03:59:59", "Reference value", 1,
+        "DAX value", VAR V = IF(HOUR(TIME(3,59,59)) < 4, 1, 0) RETURN V,
+        "Difference", VAR V = IF(HOUR(TIME(3,59,59)) < 4, 1, 0) RETURN IF(ISBLANK(V), BLANK(), V - 1),
+        "Pass/Fail", VAR V = IF(HOUR(TIME(3,59,59)) < 4, 1, 0) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Night boundary 04:00:00", "Reference value", 0,
+        "DAX value", VAR V = IF(HOUR(TIME(4,0,0)) < 4, 1, 0) RETURN V,
+        "Difference", VAR V = IF(HOUR(TIME(4,0,0)) < 4, 1, 0) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = IF(HOUR(TIME(4,0,0)) < 4, 1, 0) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Launch boundary before", "Reference value", 0,
+        "DAX value", VAR V = IF(DATE(2026,9,27) + TIME(23,59,59) >= DATE(2026,9,28), 1, 0) RETURN V,
+        "Difference", VAR V = IF(DATE(2026,9,27) + TIME(23,59,59) >= DATE(2026,9,28), 1, 0) RETURN IF(ISBLANK(V), BLANK(), V - 0),
+        "Pass/Fail", VAR V = IF(DATE(2026,9,27) + TIME(23,59,59) >= DATE(2026,9,28), 1, 0) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Launch boundary at", "Reference value", 1,
+        "DAX value", VAR V = IF(DATE(2026,9,28) + TIME(0,0,0) >= DATE(2026,9,28), 1, 0) RETURN V,
+        "Difference", VAR V = IF(DATE(2026,9,28) + TIME(0,0,0) >= DATE(2026,9,28), 1, 0) RETURN IF(ISBLANK(V), BLANK(), V - 1),
+        "Pass/Fail", VAR V = IF(DATE(2026,9,28) + TIME(0,0,0) >= DATE(2026,9,28), 1, 0) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 1) <= 0, "PASS", "FAIL"))),
+ROW("Metric", "Empty store-night allocation fixture", "Reference value", 2300,
+        "DAX value", VAR V = SUMX(GENERATESERIES(0,3,1), 2300.0/4) RETURN V,
+        "Difference", VAR V = SUMX(GENERATESERIES(0,3,1), 2300.0/4) RETURN IF(ISBLANK(V), BLANK(), V - 2300),
+        "Pass/Fail", VAR V = SUMX(GENERATESERIES(0,3,1), 2300.0/4) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 2300) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Unique customers", "Reference value", 37580,
+        "DAX value", VAR V = [Unique Customers] RETURN V,
+        "Difference", VAR V = [Unique Customers] RETURN IF(ISBLANK(V), BLANK(), V - 37580),
+        "Pass/Fail", VAR V = [Unique Customers] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 37580) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night customers", "Reference value", 8968,
+        "DAX value", VAR V = [Night Customers] RETURN V,
+        "Difference", VAR V = [Night Customers] RETURN IF(ISBLANK(V), BLANK(), V - 8968),
+        "Pass/Fail", VAR V = [Night Customers] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 8968) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night repeat customers", "Reference value", 7687,
+        "DAX value", VAR V = [Night Repeat Customers] RETURN V,
+        "Difference", VAR V = [Night Repeat Customers] RETURN IF(ISBLANK(V), BLANK(), V - 7687),
+        "Pass/Fail", VAR V = [Night Repeat Customers] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 7687) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Average delivery minutes", "Reference value", 9.6949449132542043,
+        "DAX value", VAR V = [Average Delivery Duration] RETURN V,
+        "Difference", VAR V = [Average Delivery Duration] RETURN IF(ISBLANK(V), BLANK(), V - 9.6949449132542043),
+        "Pass/Fail", VAR V = [Average Delivery Duration] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 9.6949449132542043) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Frequency 2–3 orders", "Reference value", 11292,
+        "DAX value", VAR V = CALCULATE([Customers in Frequency Segment], TREATAS({"2–3"}, FrequencyBands[Band])) RETURN V,
+        "Difference", VAR V = CALCULATE([Customers in Frequency Segment], TREATAS({"2–3"}, FrequencyBands[Band])) RETURN IF(ISBLANK(V), BLANK(), V - 11292),
+        "Pass/Fail", VAR V = CALCULATE([Customers in Frequency Segment], TREATAS({"2–3"}, FrequencyBands[Band])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 11292) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night contribution/user free_delivery", "Reference value", -21.245613476790851,
+        "DAX value", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - -21.245613476790851),
+        "Pass/Fail", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -21.245613476790851) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment contribution/order free_delivery", "Reference value", 75.061020317818517,
+        "DAX value", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 75.061020317818517),
+        "Pass/Fail", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 75.061020317818517) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night contribution/user control", "Reference value", -8.7682267948840629,
+        "DAX value", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - -8.7682267948840629),
+        "Pass/Fail", VAR V = CALCULATE([Experiment Night Contribution per Assigned User], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -8.7682267948840629) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Experiment contribution/order control", "Reference value", 79.276593740770764,
+        "DAX value", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 79.276593740770764),
+        "Pass/Fail", VAR V = CALCULATE([Experiment Contribution per Order], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 79.276593740770764) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Stable assigned denominator under filters", "Reference value", 6254,
+        "DAX value", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 6254),
+        "Pass/Fail", VAR V = CALCULATE([Assigned Users by Group], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 6254) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Filtered conversion", "Reference value", 0.065558042852574355,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.065558042852574355),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({"Mumbai"}, DimCity[City]), TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"Night"}, DimTime[Period]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.065558042852574355) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Lift ignores selected arm", "Reference value", 0.14854997818945001,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.14854997818945001),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.14854997818945001) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 1 free_delivery night orders/user", "Reference value", 0.1083989003697032,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.1083989003697032),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.1083989003697032) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 1 free_delivery conversion", "Reference value", 0.085742724428855804,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.085742724428855804),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.085742724428855804) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 1 control night orders/user", "Reference value", 0.079370395177494904,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.079370395177494904),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.079370395177494904) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 1 control conversion", "Reference value", 0.066118074825375503,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.066118074825375503),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({1}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.066118074825375503) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 1 lift", "Reference value", 0.36573466879297056,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.36573466879297056),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({1}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.36573466879297056) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 2 free_delivery night orders/user", "Reference value", 0.1003412645748412,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.1003412645748412),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.1003412645748412) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 2 free_delivery conversion", "Reference value", 0.081429519385723695,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.081429519385723695),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.081429519385723695) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 2 control night orders/user", "Reference value", 0.078891972060089896,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.078891972060089896),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.078891972060089896) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 2 control conversion", "Reference value", 0.067457659554109595,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.067457659554109595),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({2}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.067457659554109595) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 2 lift", "Reference value", 0.27188181451990973,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.27188181451990973),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({2}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.27188181451990973) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 3 free_delivery night orders/user", "Reference value", 0.095364489525073398,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.095364489525073398),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.095364489525073398) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 3 free_delivery conversion", "Reference value", 0.076689733624040093,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.076689733624040093),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.076689733624040093) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 3 control night orders/user", "Reference value", 0.085111472586355305,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.085111472586355305),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.085111472586355305) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 3 control conversion", "Reference value", 0.070854463687685304,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.070854463687685304),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({3}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.070854463687685304) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 3 lift", "Reference value", 0.12046574483028982,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({3}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({3}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.12046574483028982),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({3}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.12046574483028982) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 4 free_delivery night orders/user", "Reference value", 0.090435112332922493,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.090435112332922493),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.090435112332922493) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 4 free_delivery conversion", "Reference value", 0.074841217176983596,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.074841217176983596),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.074841217176983596) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 4 control night orders/user", "Reference value", 0.079035498995311398,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.079035498995311398),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.079035498995311398) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 4 control conversion", "Reference value", 0.067457659554109595,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.067457659554109595),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({4}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.067457659554109595) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 4 lift", "Reference value", 0.14423409078858782,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({4}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({4}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.14423409078858782),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({4}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.14423409078858782) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 5 free_delivery night orders/user", "Reference value", 0.088302208740164895,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.088302208740164895),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.088302208740164895) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 5 free_delivery conversion", "Reference value", 0.073134894302777503,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.073134894302777503),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.073134894302777503) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 5 control night orders/user", "Reference value", 0.080135872165343,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.080135872165343),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.080135872165343) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 5 control conversion", "Reference value", 0.067840398048033601,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.067840398048033601),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({5}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.067840398048033601) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 5 lift", "Reference value", 0.101906129604136,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({5}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({5}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.101906129604136),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({5}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.101906129604136) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 6 free_delivery night orders/user", "Reference value", 0.091667456630960195,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.091667456630960195),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.091667456630960195) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 6 free_delivery conversion", "Reference value", 0.075409991468385604,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.075409991468385604),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.075409991468385604) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 6 control night orders/user", "Reference value", 0.081475456894077106,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.081475456894077106),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.081475456894077106) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 6 control conversion", "Reference value", 0.068892928906324702,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.068892928906324702),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({6}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.068892928906324702) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 6 lift", "Reference value", 0.1250928822667832,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({6}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({6}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.1250928822667832),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({6}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.1250928822667832) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 7 free_delivery night orders/user", "Reference value", 0.087970423736847006,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.087970423736847006),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.087970423736847006) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 7 free_delivery conversion", "Reference value", 0.071902550004739704,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.071902550004739704),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.071902550004739704) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 7 control night orders/user", "Reference value", 0.081858195388001098,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.081858195388001098),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.081858195388001098) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 7 control conversion", "Reference value", 0.067696871112812099,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.067696871112812099),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({7}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.067696871112812099) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 7 lift", "Reference value", 0.074668496170413642,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({7}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({7}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - 0.074668496170413642),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({7}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.074668496170413642) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 8 free_delivery night orders/user", "Reference value", 0.084225992985117001,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.084225992985117001),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.084225992985117001) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 8 free_delivery conversion", "Reference value", 0.0692482699781969,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.0692482699781969),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"free_delivery"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.0692482699781969) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 8 control night orders/user", "Reference value", 0.084250310975026305,
+        "DAX value", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.084250310975026305),
+        "Pass/Fail", VAR V = CALCULATE([Night Orders per Assigned User], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.084250310975026305) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 8 control conversion", "Reference value", 0.071667782987273901,
+        "DAX value", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN V,
+        "Difference", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN IF(ISBLANK(V), BLANK(), V - 0.071667782987273901),
+        "Pass/Fail", VAR V = CALCULATE([Conversion Rate], TREATAS({8}, DimDate[WeekSinceLaunch]), TREATAS({"control"}, DimExperiment[experiment_group])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.071667782987273901) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Week 8 lift", "Reference value", -0.00028863976438563003,
+        "DAX value", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({8}, DimDate[WeekSinceLaunch])) RETURN V,
+        "Difference", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({8}, DimDate[WeekSinceLaunch])) RETURN IF(ISBLANK(V), BLANK(), V - -0.00028863976438563003),
+        "Pass/Fail", VAR V = CALCULATE([Treatment vs Control Lift], TREATAS({8}, DimDate[WeekSinceLaunch])) RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - -0.00028863976438563003) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night lift CI low", "Reference value", 0.099906120515756203,
+        "DAX value", VAR V = [Night Orders Lift CI Low] RETURN V,
+        "Difference", VAR V = [Night Orders Lift CI Low] RETURN IF(ISBLANK(V), BLANK(), V - 0.099906120515756203),
+        "Pass/Fail", VAR V = [Night Orders Lift CI Low] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.099906120515756203) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night lift CI high", "Reference value", 0.19753495759486395,
+        "DAX value", VAR V = [Night Orders Lift CI High] RETURN V,
+        "Difference", VAR V = [Night Orders Lift CI High] RETURN IF(ISBLANK(V), BLANK(), V - 0.19753495759486395),
+        "Pass/Fail", VAR V = [Night Orders Lift CI High] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.19753495759486395) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night difference CI low", "Reference value", 0.066820205195579796,
+        "DAX value", VAR V = [Night Orders Difference CI Low] RETURN V,
+        "Difference", VAR V = [Night Orders Difference CI Low] RETURN IF(ISBLANK(V), BLANK(), V - 0.066820205195579796),
+        "Pass/Fail", VAR V = [Night Orders Difference CI Low] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.066820205195579796) <= 1e-08, "PASS", "FAIL"))),
+ROW("Metric", "Night difference CI high", "Reference value", 0.12577324937933559,
+        "DAX value", VAR V = [Night Orders Difference CI High] RETURN V,
+        "Difference", VAR V = [Night Orders Difference CI High] RETURN IF(ISBLANK(V), BLANK(), V - 0.12577324937933559),
+        "Pass/Fail", VAR V = [Night Orders Difference CI High] RETURN
+            IF(ISBLANK(V), "FAIL", IF(ABS(V - 0.12577324937933559) <= 1e-08, "PASS", "FAIL")))
+)

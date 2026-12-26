@@ -1,0 +1,4 @@
+Treatment vs Control Lift =
+VAR TreatmentValue = [Treatment Night Orders per Assigned User]
+VAR ControlValue = [Control Night Orders per Assigned User]
+RETURN IF(NOT ISBLANK(TreatmentValue) && NOT ISBLANK(ControlValue), DIVIDE(TreatmentValue - ControlValue, ABS(ControlValue)), BLANK())

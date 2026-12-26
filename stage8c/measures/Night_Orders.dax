@@ -1,0 +1,2 @@
+Night Orders =
+CALCULATE([Delivered Orders], KEEPFILTERS(DimTime[Period] = "Night"))

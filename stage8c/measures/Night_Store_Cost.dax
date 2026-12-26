@@ -1,0 +1,2 @@
+Night Store Cost =
+IF([Operational Cost Scope Valid], [Allocated Night Store Cost], BLANK())

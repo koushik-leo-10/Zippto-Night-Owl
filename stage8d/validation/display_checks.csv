@@ -1,0 +1,141 @@
+﻿check,status,detail
+relationship FactOrders.OrderDate,PASS,FactOrders -> DimDate
+relationship FactRefunds.OriginalOrderDate,PASS,FactRefunds -> DimDate
+relationship FactStoreNightCost.ServiceDate,PASS,FactStoreNightCost -> DimDate
+relationship FactFixedCostAllocation.ServiceDate,PASS,FactFixedCostAllocation -> DimDate
+relationship FactOrders.city,PASS,FactOrders -> DimCity
+relationship FactRefunds.original_order_city,PASS,FactRefunds -> DimCity
+relationship FactAssignment.City,PASS,FactAssignment -> DimCity
+relationship FactStoreNightCost.city,PASS,FactStoreNightCost -> DimCity
+relationship FactFixedCostAllocation.city,PASS,FactFixedCostAllocation -> DimCity
+relationship FactOrders.customer_id,PASS,FactOrders -> DimCustomer
+relationship FactRefunds.customer_id,PASS,FactRefunds -> DimCustomer
+relationship FactAssignment.customer_id,PASS,FactAssignment -> DimCustomer
+relationship FactOrders.store_id,PASS,FactOrders -> DimStore
+relationship FactRefunds.store_id,PASS,FactRefunds -> DimStore
+relationship FactStoreNightCost.store_id,PASS,FactStoreNightCost -> DimStore
+relationship FactFixedCostAllocation.store_id,PASS,FactFixedCostAllocation -> DimStore
+relationship FactOrders.rider_id,PASS,FactOrders -> DimRider
+relationship FactRefunds.rider_id,PASS,FactRefunds -> DimRider
+relationship FactOrders.experiment_group,PASS,FactOrders -> DimExperiment
+relationship FactRefunds.experiment_group,PASS,FactRefunds -> DimExperiment
+relationship FactAssignment.experiment_group,PASS,FactAssignment -> DimExperiment
+relationship FactOrders.OrderHour,PASS,FactOrders -> DimTime
+relationship FactRefunds.OriginalOrderHour,PASS,FactRefunds -> DimTime
+relationship FactFixedCostAllocation.OrderHour,PASS,FactFixedCostAllocation -> DimTime
+measure references Delivered Orders All Weeks,PASS,all references found
+measure references Delivered Orders,PASS,all references found
+measure references Gross Merchandise Value,PASS,all references found
+measure references Discount Amount,PASS,all references found
+measure references Delivery Fee Revenue,PASS,all references found
+measure references Refund Amount,PASS,all references found
+measure references Net GMV,PASS,all references found
+measure references Average Order Value,PASS,all references found
+measure references Night Orders,PASS,all references found
+measure references Day Orders,PASS,all references found
+measure references Night Order Share,PASS,all references found
+measure references Net Revenue,PASS,all references found
+measure references Rider Cost,PASS,all references found
+measure references Packaging Cost,PASS,all references found
+measure references Total Variable Costs,PASS,all references found
+measure references Operational Cost Scope Valid,PASS,all references found
+measure references Allocated Night Store Cost,PASS,all references found
+measure references Night Store Cost,PASS,all references found
+measure references Total Variable and Fixed Costs,PASS,all references found
+measure references Contribution Margin,PASS,all references found
+measure references Contribution Margin per Order,PASS,all references found
+measure references Contribution Margin by City,PASS,all references found
+measure references Contribution Margin by Hour Band,PASS,all references found
+measure references Unique Customers,PASS,all references found
+measure references Night Customers,PASS,all references found
+measure references Night Repeat Customers,PASS,all references found
+measure references Night Repeat Rate,PASS,all references found
+measure references Average Orders per Customer,PASS,all references found
+measure references Customers in Frequency Segment,PASS,all references found
+measure references On-Time Orders,PASS,all references found
+measure references On-Time Delivery Percentage,PASS,all references found
+measure references Refund Rate,PASS,all references found
+measure references Average Delivery Duration,PASS,all references found
+measure references Experiment Scope Valid,PASS,all references found
+measure references Assigned Users by Group,PASS,all references found
+measure references Users with at Least One Night Order,PASS,all references found
+measure references Night Orders by Experiment Group,PASS,all references found
+measure references Night Orders per Assigned User,PASS,all references found
+measure references Conversion Rate,PASS,all references found
+measure references GMV per Assigned User,PASS,all references found
+measure references All Assigned Users,PASS,all references found
+measure references Experiment Common Fixed Cost,PASS,all references found
+measure references Contribution Margin per Assigned User,PASS,all references found
+measure references Treatment Assigned Users,PASS,all references found
+measure references Control Assigned Users,PASS,all references found
+measure references Treatment Night Orders per Assigned User,PASS,all references found
+measure references Control Night Orders per Assigned User,PASS,all references found
+measure references Treatment vs Control Lift,PASS,all references found
+measure references Treatment Conversion Rate,PASS,all references found
+measure references Control Conversion Rate,PASS,all references found
+measure references Conversion Difference,PASS,all references found
+measure references Conversion Relative Lift,PASS,all references found
+measure references Conversion Difference SE,PASS,all references found
+measure references Conversion Difference CI Low,PASS,all references found
+measure references Conversion Difference CI High,PASS,all references found
+measure references Conversion Z P Value,PASS,all references found
+measure references Conversion Significant 05,PASS,all references found
+measure references Experiment Variable Margin per Assigned User,PASS,all references found
+measure references Stage 5 Snapshot Scope Valid,PASS,all references found
+measure references Stage 5 Reference Difference,PASS,all references found
+measure references Stage 5 Reference CI Low,PASS,all references found
+measure references Stage 5 Reference CI High,PASS,all references found
+measure references Stage 5 Reference P Value,PASS,all references found
+measure references Stage 5 Reference Holm P,PASS,all references found
+measure references Stage 5 Reference Lift,PASS,all references found
+measure references Stage 5 Reference Lift CI Low,PASS,all references found
+measure references Stage 5 Reference Lift CI High,PASS,all references found
+measure references Stage 5 Weekly Reference Lift,PASS,all references found
+measure references Stage 5 Novelty Change pp,PASS,all references found
+measure references Stage 5 Novelty Change P,PASS,all references found
+measure references Duplicate Rows Removed,PASS,all references found
+measure references UTC Raw Rows,PASS,all references found
+measure references Total Orders per Assigned User,PASS,all references found
+measure references Day Orders per Assigned User,PASS,all references found
+measure references Experiment Night Contribution per Assigned User,PASS,all references found
+measure references Experiment Contribution per Order,PASS,all references found
+measure references Night Orders Difference,PASS,all references found
+measure references Night Orders Lift CI Low,PASS,all references found
+measure references Night Orders Lift CI High,PASS,all references found
+measure references Night Orders Difference CI Low,PASS,all references found
+measure references Night Orders Difference CI High,PASS,all references found
+measure references Night Orders Holm P,PASS,all references found
+measure references Night Orders Significant Holm 05,PASS,all references found
+measure references Stage 5 Weekly Lift CI Low,PASS,all references found
+measure references Stage 5 Weekly Lift CI High,PASS,all references found
+measure references Stage 5 Novelty Change CI Low pp,PASS,all references found
+measure references Stage 5 Novelty Change CI High pp,PASS,all references found
+measure references Eligible Store Nights,PASS,all references found
+measure references Zero Order Store Nights,PASS,all references found
+measure references Assigned Users without Orders,PASS,all references found
+measure references Duplicate Order IDs in Cleaned Data,PASS,all references found
+measure references Night Only Customers,PASS,all references found
+measure references Day Only Customers,PASS,all references found
+measure references Mixed Period Customers,PASS,all references found
+measure references Night Contribution Margin,PASS,all references found
+measure references Day Contribution Margin,PASS,all references found
+measure references Night Variable Contribution,PASS,all references found
+measure references Break-even Night Orders,PASS,all references found
+measure references Additional Night Orders to Break Even,PASS,all references found
+measure references Scheduled Rider Cost per Order,PASS,all references found
+measure references Customers by Period Segment,PASS,all references found
+measure references Waterfall Amount,PASS,all references found
+measure references Order Share by Period,PASS,all references found
+measure references Night Margin per Order,PASS,all references found
+customer period segments,PASS,"{'night': 1228, 'day': 28612, 'both': 7740}"
+segments partition active customers,PASS,37580
+order share Day,PASS,0.8310960938489346
+order share Night,PASS,0.16890390615106546
+break-even reference,PASS,42308
+waterfall all,PASS,13398800.329599999
+waterfall Day,PASS,14030313.7592
+waterfall Night,PASS,-631513.4295999999
+hourly rider cost lookup,PASS,24
+store-night reference cost,PASS,2060800.0
+eligible store-night grid,PASS,896
+empty store-nights retained,PASS,0

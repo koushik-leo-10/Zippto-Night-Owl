@@ -1,0 +1,2 @@
+Eligible Store Nights =
+COALESCE(COUNTROWS(FactStoreNightCost), 0)

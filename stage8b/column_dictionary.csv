@@ -1,0 +1,151 @@
+﻿Table,Column,Type,Description,Key
+FactOrders,order_id,text,Order or refund record identifier,PK
+FactOrders,customer_id,text,Customer identifier,FK or lookup
+FactOrders,store_id,text,Store identifier,FK or lookup
+FactOrders,rider_id,text,Rider identifier,FK or lookup
+FactOrders,city,text,Canonical city,FK or lookup
+FactOrders,created_at_ist,text,Cleaned local timestamp with +0530 offset,
+FactOrders,source_system,text,Source provenance,
+FactOrders,status,text,Cleaned record status,
+FactOrders,gmv,currency,Signed merchandise value in INR,
+FactOrders,discount,currency,Order discount in INR,
+FactOrders,delivery_fee,currency,Delivery fee in INR,
+FactOrders,promo_code,text,Nullable promotion code,
+FactOrders,promised_minutes,int,Promised delivery duration in minutes,
+FactOrders,delivered_minutes,int,Actual delivery duration in minutes; nullable for refunds,
+FactOrders,order_period,text,Stage 2 period on the record timestamp,
+FactOrders,is_since_launch,logical,Stage 2 flag on the record timestamp,
+FactOrders,OrderDateTimeIST,datetime,Parsed IST local clock,
+FactOrders,OrderDate,date,IST order date,FK or lookup
+FactOrders,OrderTime,time,IST local time,
+FactOrders,OrderHour,int,IST hour,FK or lookup
+FactOrders,experiment_group,text,Assigned experiment arm,FK or lookup
+FactOrders,RiderCostPerOrder,currency,Hourly rider cost in INR,
+FactRefunds,order_id,text,Order or refund record identifier,PK
+FactRefunds,customer_id,text,Customer identifier,FK or lookup
+FactRefunds,store_id,text,Store identifier,FK or lookup
+FactRefunds,rider_id,text,Rider identifier,FK or lookup
+FactRefunds,city,text,Canonical city,
+FactRefunds,created_at_ist,text,Cleaned local timestamp with +0530 offset,
+FactRefunds,source_system,text,Source provenance,
+FactRefunds,status,text,Cleaned record status,
+FactRefunds,gmv,currency,Signed merchandise value in INR,
+FactRefunds,discount,currency,Order discount in INR,
+FactRefunds,delivery_fee,currency,Delivery fee in INR,
+FactRefunds,promo_code,text,Nullable promotion code,
+FactRefunds,promised_minutes,int,Promised delivery duration in minutes,
+FactRefunds,delivered_minutes,int,Actual delivery duration in minutes; nullable for refunds,
+FactRefunds,order_period,text,Stage 2 period on the record timestamp,
+FactRefunds,is_since_launch,logical,Stage 2 flag on the record timestamp,
+FactRefunds,original_order_id,text,Delivered order linked to refund,FK or lookup
+FactRefunds,original_order_created_at_ist,text,Original purchase local timestamp,
+FactRefunds,original_order_period,text,Original purchase period,
+FactRefunds,original_order_since_launch,logical,Original purchase launch flag,
+FactRefunds,original_order_city,text,Original purchase city,FK or lookup
+FactRefunds,OriginalDateTimeIST,datetime,Parsed original IST local clock,
+FactRefunds,OriginalOrderDate,date,Original purchase date,FK or lookup
+FactRefunds,OriginalOrderHour,int,Original purchase hour,FK or lookup
+FactRefunds,experiment_group,text,Assigned experiment arm,FK or lookup
+DimCustomer,customer_id,text,Customer identifier,PK
+DimCustomer,city,text,Canonical city,
+DimCustomer,signup_date,date,Customer signup date,
+DimStore,store_id,text,Store identifier,PK
+DimStore,city,text,Canonical city,
+DimStore,night_enabled,logical,Current night eligibility flag,
+DimRider,rider_id,text,Rider identifier,PK
+DimRider,city,text,Canonical city,
+DimCity,City,text,Canonical city or assignment home city,PK
+DimDate,Date,date,Calendar date,PK
+DimDate,WeekStart,date,Monday of calendar week,
+DimDate,WeekSinceLaunch,int,"Monday-based week index, launch week 1",
+DimDate,IsSinceLaunch,logical,Date on or after launch,
+DimTime,Hour,int,Local hour 0–23,PK
+DimTime,HourBand,text,Four-hour band,
+DimTime,Period,text,Night or Day,
+DimExperiment,experiment_group,text,Assigned experiment arm,PK
+FactAssignment,customer_id,text,Customer identifier,PK
+FactAssignment,experiment_group,text,Assigned experiment arm,FK or lookup
+FactAssignment,assigned_at,date,Assignment date,
+FactAssignment,City,text,Canonical city or assignment home city,FK or lookup
+FactStoreNightCost,store_id,text,Store identifier,PK
+FactStoreNightCost,city,text,Canonical city,FK or lookup
+FactStoreNightCost,ServiceDate,date,IST service date,PK
+FactStoreNightCost,NightOrders,int,Count of launch night orders,
+FactStoreNightCost,FixedCostINR,currency,Full fixed cost for eligible store-night,
+FactStoreNightCost,ZeroOrder,logical,No qualifying orders,
+FactFixedCostAllocation,store_id,text,Store identifier,PK
+FactFixedCostAllocation,city,text,Canonical city,FK or lookup
+FactFixedCostAllocation,ServiceDate,date,IST service date,PK
+FactFixedCostAllocation,OrderHour,int,IST hour,PK
+FactFixedCostAllocation,NightOrders,int,Count of launch night orders,
+FactFixedCostAllocation,ZeroOrder,logical,No qualifying orders,
+FactFixedCostAllocation,HourOrders,int,Count of orders in this store-night hour,
+FactFixedCostAllocation,AllocatedFixedCostINR,number,Fixed cost allocated to this hour,
+CostRiderByHour,hour,int,Local hour,PK
+CostRiderByHour,rider_cost_per_order,currency,Rider cost per order in INR,
+CostConfig,gross_margin_on_goods,number,Margin fraction on discounted goods sales,
+CostConfig,packaging_cost_per_order,currency,Packaging INR per order,
+CostConfig,night_store_cost_per_store_per_night_inr,currency,Fixed INR per eligible store-night,
+CityMapping,raw_city,text,Original city spelling,PK
+CityMapping,standard_city,text,Canonical city,
+Stage4CalendarReference,store_id,text,Store identifier,PK
+Stage4CalendarReference,city,text,Canonical city,
+Stage4CalendarReference,service_date,date,Saved service date,PK
+Stage4CalendarReference,orders,int,Saved night orders,
+Stage4CalendarReference,fixed_cost_inr,currency,Saved fixed cost INR,
+Stage4CalendarReference,zero_order,logical,Saved zero-order flag,
+ValidationChecks,Check,text,Check name,
+ValidationChecks,Expected,number,Expected snapshot value,
+ValidationChecks,Actual,number,Computed value,
+ValidationChecks,Status,text,PASS or REVIEW,
+Stage5Statistics,metric,text,metric from Stage 5 reference,PK
+Stage5Statistics,unit,text,unit from Stage 5 reference,
+Stage5Statistics,treatment,number,treatment from Stage 5 reference,
+Stage5Statistics,control,number,control from Stage 5 reference,
+Stage5Statistics,difference,number,difference from Stage 5 reference,
+Stage5Statistics,difference_ci_low,number,difference ci low from Stage 5 reference,
+Stage5Statistics,difference_ci_high,number,difference ci high from Stage 5 reference,
+Stage5Statistics,lift_pct,number,lift pct from Stage 5 reference,
+Stage5Statistics,lift_ci_low,number,lift ci low from Stage 5 reference,
+Stage5Statistics,lift_ci_high,number,lift ci high from Stage 5 reference,
+Stage5Statistics,p_value,number,p value from Stage 5 reference,
+Stage5Statistics,test,text,test from Stage 5 reference,
+Stage5Statistics,holm_p,number,holm p from Stage 5 reference,
+Stage5Statistics,significant_holm_05,logical,significant holm 05 from Stage 5 reference,
+Stage5Statistics,family,text,family from Stage 5 reference,
+Stage5Weekly,week,int,week from Stage 5 reference,PK
+Stage5Weekly,arm,text,arm from Stage 5 reference,PK
+Stage5Weekly,assigned_users,int,assigned users from Stage 5 reference,
+Stage5Weekly,night_orders,int,night orders from Stage 5 reference,
+Stage5Weekly,night_orders_per_user,number,night orders per user from Stage 5 reference,
+Stage5Weekly,night_converters,int,night converters from Stage 5 reference,
+Stage5Weekly,night_conversion,number,night conversion from Stage 5 reference,
+Stage5Weekly,contribution_per_user,number,contribution per user from Stage 5 reference,
+Stage5Weekly,night_contribution_per_user,number,night contribution per user from Stage 5 reference,
+Stage5Weekly,conversion_ci_low,number,conversion ci low from Stage 5 reference,
+Stage5Weekly,conversion_ci_high,number,conversion ci high from Stage 5 reference,
+Stage5Weekly,orders_se,number,orders se from Stage 5 reference,
+Stage5Weekly,margin_se,number,margin se from Stage 5 reference,
+Stage5WeeklyContrasts,week,int,week from Stage 5 reference,PK
+Stage5WeeklyContrasts,night_order_difference,number,night order difference from Stage 5 reference,
+Stage5WeeklyContrasts,difference_ci_low,number,difference ci low from Stage 5 reference,
+Stage5WeeklyContrasts,difference_ci_high,number,difference ci high from Stage 5 reference,
+Stage5WeeklyContrasts,lift_pct,number,lift pct from Stage 5 reference,
+Stage5WeeklyContrasts,lift_ci_low,number,lift ci low from Stage 5 reference,
+Stage5WeeklyContrasts,lift_ci_high,number,lift ci high from Stage 5 reference,
+Stage5WeeklyContrasts,night_order_p,number,night order p from Stage 5 reference,
+Stage5WeeklyContrasts,conversion_difference,number,conversion difference from Stage 5 reference,
+Stage5WeeklyContrasts,conversion_diff_ci_low,number,conversion diff ci low from Stage 5 reference,
+Stage5WeeklyContrasts,conversion_diff_ci_high,number,conversion diff ci high from Stage 5 reference,
+Stage5WeeklyContrasts,conversion_p,number,conversion p from Stage 5 reference,
+Stage5WeeklyContrasts,night_order_holm_p,number,night order holm p from Stage 5 reference,
+Stage3MetricReference,q_no,int,q no from saved reference,PK
+Stage3MetricReference,metric,text,metric from saved reference,PK
+Stage3MetricReference,segment,text,segment from saved reference,PK
+Stage3MetricReference,exact_value_fraction,text,exact value fraction from saved reference,
+Stage3MetricReference,decimal_value_12dp,number,decimal value 12dp from saved reference,
+Stage3MetricReference,unit,text,unit from saved reference,
+Stage2RowFlow,step,text,step from saved reference,PK
+Stage2RowFlow,before,int,before from saved reference,
+Stage2RowFlow,removed_or_routed,int,removed or routed from saved reference,
+Stage2RowFlow,after,int,after from saved reference,

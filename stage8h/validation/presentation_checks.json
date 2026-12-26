@@ -1,0 +1,65 @@
+{
+  "scope": "Local slide outline and PDF text, no Canva rendering",
+  "checks": [
+    {
+      "check": "Slide 7 Night",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 7 Day",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 8 city margins",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 12 free_delivery",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 12 control",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 12 lift",
+      "status": "PASS"
+    },
+    {
+      "check": "Slide 13 early and late",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo night loss",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo night margin",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo day margin",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo city margin",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo lift",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo fixed cost",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo break-even",
+      "status": "PASS"
+    },
+    {
+      "check": "CFO memo repeat",
+      "status": "PASS"
+    }
+  ]
+}

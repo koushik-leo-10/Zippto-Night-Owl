@@ -1,0 +1,18 @@
+{
+  "slope_difference_orders_per_user_per_week": -0.003374659660388613,
+  "slope_ci_low": -0.004253931266334776,
+  "slope_ci_high": -0.0024953880544424495,
+  "slope_p": 5.47793846122572e-14,
+  "early_lift_pct": 22.372313484295915,
+  "late_lift_pct": 7.459495589923448,
+  "late_minus_early_lift_percentage_points": -14.912817894372466,
+  "change_ci_low": -20.216133078213026,
+  "change_ci_high": -9.609502710531904,
+  "change_p": 3.578020319992107e-08,
+  "late_order_difference": 0.024446246670641825,
+  "late_difference_ci_low": 0.007999862507334456,
+  "late_difference_ci_high": 0.040892630833949194,
+  "late_difference_p": 0.0035768768544133705,
+  "late_lift_ci_low": 2.2606450494976906,
+  "late_lift_ci_high": 12.658346130349205
+}

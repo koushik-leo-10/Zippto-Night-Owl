@@ -1,0 +1,14 @@
+{
+  "checks": 4524,
+  "counts": {
+    "pages": 14,
+    "visuals": 185,
+    "slicers": 31,
+    "buttons": 52,
+    "tooltips": 6,
+    "drillthrough": 2
+  },
+  "errors": [],
+  "desktop_interactions": "NOT RUN",
+  "dax_and_m": "NOT RUN"
+}

@@ -1,0 +1,236 @@
+[
+  [
+    "Experiment Scope Valid",
+    "NOT (ISFILTERED(DimStore) || ISFILTERED(DimRider)) && CALCULATE(COUNTROWS(DimDate), KEEPFILTERS(DimDate[IsSinceLaunch] = TRUE())) > 0",
+    "General",
+    "Experiment outcomes require a launch date and no store/rider filters."
+  ],
+  [
+    "Assigned Users by Group",
+    "IF([Experiment Scope Valid], COALESCE(COUNTROWS(FactAssignment), 0), BLANK())",
+    "#,0",
+    "Count assigned users, including those with zero orders."
+  ],
+  [
+    "Users with at Least One Night Order",
+    "IF([Experiment Scope Valid], [Night Customers], BLANK())",
+    "#,0",
+    "Assigned users with at least one selected launch night order; all orders match assignments."
+  ],
+  [
+    "Night Orders by Experiment Group",
+    "IF([Experiment Scope Valid], [Night Orders], BLANK())",
+    "#,0",
+    "Night orders in the selected assigned group."
+  ],
+  [
+    "Night Orders per Assigned User",
+    "DIVIDE([Night Orders by Experiment Group], [Assigned Users by Group])",
+    "0.000000",
+    "Night orders divided by all assigned users in the group."
+  ],
+  [
+    "Conversion Rate",
+    "DIVIDE([Users with at Least One Night Order], [Assigned Users by Group])",
+    "0.00%",
+    "Share of assigned users with at least one selected night order."
+  ],
+  [
+    "GMV per Assigned User",
+    "IF([Experiment Scope Valid], DIVIDE([Gross Merchandise Value], [Assigned Users by Group]), BLANK())",
+    "₹#,0.00",
+    "Gross GMV per assigned user."
+  ],
+  [
+    "All Assigned Users",
+    "CALCULATE(COUNTROWS(FactAssignment), REMOVEFILTERS(DimCity), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimExperiment))",
+    "#,0",
+    "Global assignment denominator for Stage 5 fixed-cost allocation."
+  ],
+  [
+    "Experiment Common Fixed Cost",
+    "CALCULATE([Allocated Night Store Cost], REMOVEFILTERS(DimCity), REMOVEFILTERS(DimStore), REMOVEFILTERS(DimCustomer), REMOVEFILTERS(DimRider), REMOVEFILTERS(DimExperiment), REMOVEFILTERS(DimTime))",
+    "₹#,0.00",
+    "Global fixed footprint for selected dates, allocated equally to all assigned users as in Stage 5."
+  ],
+  [
+    "Contribution Margin per Assigned User",
+    "IF([Experiment Scope Valid] && NOT ISFILTERED(DimTime), DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]) - DIVIDE([Experiment Common Fixed Cost], [All Assigned Users]), BLANK())",
+    "₹#,0.00",
+    "Stage 5 total contribution per assigned user. Time-of-day filtering is unsupported for this metric."
+  ],
+  [
+    "Treatment Assigned Users",
+    "CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+    "#,0",
+    "Treatment sample size, ignoring group selection."
+  ],
+  [
+    "Control Assigned Users",
+    "CALCULATE([Assigned Users by Group], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+    "#,0",
+    "Control sample size, ignoring group selection."
+  ],
+  [
+    "Treatment Night Orders per Assigned User",
+    "CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+    "0.000000",
+    "Treatment night demand per assigned user."
+  ],
+  [
+    "Control Night Orders per Assigned User",
+    "CALCULATE([Night Orders per Assigned User], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+    "0.000000",
+    "Control night demand per assigned user."
+  ],
+  [
+    "Treatment vs Control Lift",
+    "VAR T = [Treatment Night Orders per Assigned User]\nVAR C = [Control Night Orders per Assigned User]\nRETURN IF(NOT ISBLANK(T) && NOT ISBLANK(C), DIVIDE(T - C, ABS(C)), BLANK())",
+    "0.00%",
+    "Relative lift in night orders per assigned user."
+  ],
+  [
+    "Treatment Conversion Rate",
+    "CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"free_delivery\")",
+    "0.00%",
+    "Treatment night conversion."
+  ],
+  [
+    "Control Conversion Rate",
+    "CALCULATE([Conversion Rate], REMOVEFILTERS(DimExperiment), DimExperiment[experiment_group] = \"control\")",
+    "0.00%",
+    "Control night conversion."
+  ],
+  [
+    "Conversion Difference",
+    "IF(NOT ISBLANK([Treatment Conversion Rate]) && NOT ISBLANK([Control Conversion Rate]), [Treatment Conversion Rate] - [Control Conversion Rate], BLANK())",
+    "0.00%",
+    "Absolute difference in proportions; multiply by 100 for percentage points."
+  ],
+  [
+    "Conversion Relative Lift",
+    "DIVIDE([Conversion Difference], ABS([Control Conversion Rate]))",
+    "0.00%",
+    "Relative change in night conversion."
+  ],
+  [
+    "Conversion Difference SE",
+    "VAR T = [Treatment Conversion Rate] VAR C = [Control Conversion Rate]\nVAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]\nRETURN IF(NT > 1 && NC > 1, SQRT(DIVIDE(T * (1-T), NT-1) + DIVIDE(C * (1-C), NC-1)), BLANK())",
+    "0.000000",
+    "Unpooled sample-variance standard error, matching Stage 5's ddof=1 calculation."
+  ],
+  [
+    "Conversion Difference CI Low",
+    "IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] - 1.959963984540054 * [Conversion Difference SE], BLANK())",
+    "0.00%",
+    "Lower 95% unpooled normal interval for absolute conversion difference."
+  ],
+  [
+    "Conversion Difference CI High",
+    "IF(NOT ISBLANK([Conversion Difference SE]), [Conversion Difference] + 1.959963984540054 * [Conversion Difference SE], BLANK())",
+    "0.00%",
+    "Upper 95% unpooled normal interval for absolute conversion difference."
+  ],
+  [
+    "Conversion Z P Value",
+    "VAR NT = [Treatment Assigned Users] VAR NC = [Control Assigned Users]\nVAR P = DIVIDE([Treatment Conversion Rate] * NT + [Control Conversion Rate] * NC, NT + NC)\nVAR SE = SQRT(P * (1-P) * (DIVIDE(1, NT) + DIVIDE(1, NC)))\nVAR Z = DIVIDE([Conversion Difference], SE)\nRETURN IF(NT > 0 && NC > 0 && SE > 0, 2 * NORM.S.DIST(-ABS(Z), TRUE()), BLANK())",
+    "0.000000E+00",
+    "Two-sided pooled two-proportion z test, unadjusted."
+  ],
+  [
+    "Conversion Significant 05",
+    "IF(ISBLANK([Conversion Z P Value]), BLANK(), [Conversion Z P Value] < 0.05)",
+    "General",
+    "Unadjusted 5% test only; use Stage 5 Holm p for the primary family."
+  ],
+  [
+    "Experiment Variable Margin per Assigned User",
+    "IF([Experiment Scope Valid], DIVIDE([Net Revenue] - [Total Variable Costs], [Assigned Users by Group]), BLANK())",
+    "₹#,0.00",
+    "Variable contribution per assigned user before shared fixed cost."
+  ],
+  [
+    "Stage 5 Snapshot Scope Valid",
+    "NOT (ISFILTERED(DimDate) || ISFILTERED(DimCity) || ISFILTERED(DimTime) || ISFILTERED(DimStore) || ISFILTERED(DimRider) || ISFILTERED(DimCustomer))",
+    "General",
+    "Full experiment reference only; group comparison is already treatment versus control."
+  ],
+  [
+    "Stage 5 Reference Difference",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference]), BLANK())",
+    "0.000000",
+    "Select one Stage5Statistics metric to show its saved difference."
+  ],
+  [
+    "Stage 5 Reference CI Low",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_low]), BLANK())",
+    "0.000000",
+    "Saved 95% lower difference interval, in the selected metric's units."
+  ],
+  [
+    "Stage 5 Reference CI High",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[difference_ci_high]), BLANK())",
+    "0.000000",
+    "Saved 95% upper difference interval."
+  ],
+  [
+    "Stage 5 Reference P Value",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[p_value]), BLANK())",
+    "0.000000E+00",
+    "Saved unadjusted test p-value."
+  ],
+  [
+    "Stage 5 Reference Holm P",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Statistics[holm_p]), BLANK())",
+    "0.000000E+00",
+    "Saved Holm-adjusted p-value for the primary family."
+  ],
+  [
+    "Stage 5 Reference Lift",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_pct]), 100), BLANK())",
+    "0.00%",
+    "Saved relative lift, converted from percentage points to a fraction."
+  ],
+  [
+    "Stage 5 Reference Lift CI Low",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_low]), 100), BLANK())",
+    "0.00%",
+    "Saved lower relative-lift interval."
+  ],
+  [
+    "Stage 5 Reference Lift CI High",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5Statistics[lift_ci_high]), 100), BLANK())",
+    "0.00%",
+    "Saved upper relative-lift interval."
+  ],
+  [
+    "Stage 5 Weekly Reference Lift",
+    "IF([Stage 5 Snapshot Scope Valid], DIVIDE(SELECTEDVALUE(Stage5WeeklyContrasts[lift_pct]), 100), BLANK())",
+    "0.00%",
+    "Saved weekly lift; group by disconnected Stage5WeeklyContrasts[week]."
+  ],
+  [
+    "Stage 5 Novelty Change pp",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[late_minus_early_lift_percentage_points]), BLANK())",
+    "0.00",
+    "Late minus early lift in percentage points."
+  ],
+  [
+    "Stage 5 Novelty Change P",
+    "IF([Stage 5 Snapshot Scope Valid], SELECTEDVALUE(Stage5Novelty[change_p]), BLANK())",
+    "0.000000E+00",
+    "Saved paired user-influence comparison of early and late lift."
+  ],
+  [
+    "Duplicate Rows Removed",
+    "CALCULATE(SUM(Stage2RowFlow[removed_or_routed]), REMOVEFILTERS(Stage2RowFlow), Stage2RowFlow[step] IN {\"exact_duplicate\", \"equivalent_order_id\"})",
+    "#,0",
+    "Raw audit snapshot of removed exact and equivalent-ID duplicates; ignores report filters."
+  ],
+  [
+    "UTC Raw Rows",
+    "CALCULATE(MAX(Stage3MetricReference[decimal_value_12dp]), REMOVEFILTERS(Stage3MetricReference), Stage3MetricReference[q_no] = 11, Stage3MetricReference[metric] = \"utc_raw_rows\")",
+    "#,0",
+    "Raw UTC count from Stage 3 reference; not derivable from cleaned orders."
+  ]
+]

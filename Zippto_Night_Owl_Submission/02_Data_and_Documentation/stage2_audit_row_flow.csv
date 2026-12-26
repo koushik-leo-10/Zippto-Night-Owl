@@ -1,0 +1,6 @@
+step,before,removed_or_routed,after
+exact_duplicate,340249,1133,339116
+equivalent_order_id,339116,2569,336547
+test,336547,900,335647
+cancelled,335647,8661,326986
+split_refunds_to_separate_table,326986,10005,316981
